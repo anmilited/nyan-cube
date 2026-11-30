@@ -1,4 +1,4 @@
-export const VERSION='0.2.1';
+export const VERSION='0.2.2';
 export const COLORS=['#dc927b','#77b9c6','#e8bd68','#9db989','#b5a0d0','#d6a27c','#83a59e','#d9a5b2'];
 export const STAGES=[
  {name:'はじめての組み木',cells:[[[0,2,0],[0,2,1],[1,2,0],[1,2,1],[2,2,0],[2,2,1],[2,1,1],[2,1,0],[2,1,2],[2,0,2]],[[0,1,1],[0,1,0],[0,0,1],[1,0,1],[1,0,0],[1,1,0],[2,0,1],[0,1,2],[0,0,2],[0,0,0],[1,0,2],[2,0,0]],[[0,2,2],[1,2,2],[1,1,2],[2,2,2]]],screws:[]},
@@ -19,6 +19,9 @@ export function faceVisible(s,piece,cell,normal){if(!s.pos[piece])return false;c
 function gateStops(g,next,out){return !g||out||dot(next,g.dir)>g.at}
 export function canUseScrew(s,i){const v=STAGES[s.stage].screws[i];return !!v&&(v.piece===undefined||faceVisible(s,v.piece,v.cell,v.normal))}
 export function canUseColor(s,k,i){const v=colorLocks(STAGES[s.stage])[k];return !!v&&(!STAGES[s.stage].practice||faceVisible(s,v.piece,v.cells[i],v.normal))}
+export function canOpenColor(s,k){const l=colorLocks(STAGES[s.stage])[k];return !!l&&!!s.pos[l.piece]&&!s.done&&!s.screws[l.screw]&&l.cells.some((_,i)=>canUseColor(s,k,i))}
+export function colorReady(s,k){const l=colorLocks(STAGES[s.stage])[k];return !!l&&l.target.every((v,i)=>v===s.colorStates[k][i])}
+export function turnColorPanel(s,i,k=0){if(!canOpenColor(s,k)||!Number.isInteger(i)||i<0||i>=colorLocks(STAGES[s.stage])[k].cells.length)return false;return cycleColor(s,i,k)}
 export function canUsePicross(s,k){const v=picrossLocks(STAGES[s.stage])[k];return !!v&&(!STAGES[s.stage].practice||faceVisible(s,v.piece,v.cell,v.normal))}
 export function fresh(i){return migrate({stage:i,pos:STAGES[i].cells.map(()=>[0,0,0]),screws:STAGES[i].screws.map(()=>false),colors:STAGES[i].colorLock?.initial.slice()??[0,0,0],colorVersion:2,picross:{grid:Array(9).fill(0),open:false,blasts:0},moves:0,ms:0,done:false})}
 export function step(s,i,d){
@@ -45,7 +48,8 @@ export function helpExit(s,i){
  return {ok:false,why:'あと1手で安全に抜けるピースだけ使えるよ'};
 }
 export function useHelp(s,i){const check=helpExit(s,i);if(!check.ok)return check;const r=step(s,i,check.dir);if(!r.ok||!r.out)return {ok:false,why:'今は取り除けないよ'};s.helpLeft--;return r}
-export function turnColor(s,i,k=0){const lock=colorLocks(STAGES[s.stage])[k];if(!lock||s.done||s.screws[lock.screw]||!Number.isInteger(i)||i<0||i>=lock.cells.length||!canUseColor(s,k,i))return false;s.colorStates[k]=s.colorStates[k].map((v,j)=>Math.abs(i-j)<=1?(v+1)%3:v);if(k===0)s.colors=s.colorStates[0];s.moves++;return true}
+export function turnColor(s,i,k=0){const lock=colorLocks(STAGES[s.stage])[k];if(!lock||s.done||s.screws[lock.screw]||!Number.isInteger(i)||i<0||i>=lock.cells.length||!canUseColor(s,k,i))return false;return cycleColor(s,i,k)}
+function cycleColor(s,i,k){s.colorStates[k]=s.colorStates[k].map((v,j)=>Math.abs(i-j)<=1?(v+1)%3:v);if(k===0)s.colors=s.colorStates[0];s.moves++;return true}
 export function migrate(s){if(s.colorVersion!==2){if(s.stage===2)s.colors=s.screws[0]?[0,0,0]:STAGES[2].colorLock.initial.slice();s.colorVersion=2}if(!s.picross)s.picross=newPic();const st=STAGES[s.stage];if(st.practice)s.helpLeft=Number.isInteger(s.helpLeft)?Math.max(0,Math.min(HELP_LIMIT,s.helpLeft)):HELP_LIMIT;if(!Array.isArray(s.colorStates))s.colorStates=colorLocks(st).map((l,k)=>st.colorLock&&k===0?s.colors.slice():l.initial.slice());if(!Array.isArray(s.picrossStates))s.picrossStates=picrossLocks(st).map((l,k)=>st.picross&&k===0?s.picross:newPic(l.size??3));if(s.colorStates.length)s.colors=s.colorStates[0];if(s.picrossStates.length)s.picross=s.picrossStates[0];return s}
 export function unscrew(s,i){const st=STAGES[s.stage],v=st.screws[i];if(!v||s.done||s.screws[i]||!canUseScrew(s,i))return false;const locks=colorLocks(st);if(locks.some((l,k)=>l.screw===i&&!l.target.every((x,j)=>x===s.colorStates[k][j])))return false;s.screws[i]=true;s.moves++;return true}
 export function clues(line){const runs=[];let count=0;for(const v of [...line,0]){if(v)count++;else if(count){runs.push(count);count=0}}return runs.length?runs:[0]}

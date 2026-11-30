@@ -1,4 +1,4 @@
-import {STAGES,DIRS,setPractice,fresh,step,turnColor,unscrew,tapPicross,picrossClues} from './puzzle.mjs?v=0.2.1';
+import {STAGES,DIRS,setPractice,fresh,step,turnColor,unscrew,tapPicross,picrossClues} from './puzzle.mjs?v=0.2.2';
 const N=10,K=c=>c.join(','),A=(a,b,t=1)=>a.map((x,i)=>x+b[i]*t),inside=c=>c.every(x=>x>=0&&x<N);
 const rng=seed=>{let h=2166136261;for(let c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return n=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return Math.floor(h/4294967296*n)}};
 const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=r(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
