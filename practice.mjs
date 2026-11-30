@@ -1,4 +1,4 @@
-import {STAGES,DIRS,setPractice,fresh,step,turnColor,unscrew,tapPicross,picrossClues} from './puzzle.mjs?v=0.2.0';
+import {STAGES,DIRS,setPractice,fresh,step,turnColor,unscrew,tapPicross,picrossClues} from './puzzle.mjs?v=0.2.1';
 const N=10,K=c=>c.join(','),A=(a,b,t=1)=>a.map((x,i)=>x+b[i]*t),inside=c=>c.every(x=>x>=0&&x<N);
 const rng=seed=>{let h=2166136261;for(let c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return n=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return Math.floor(h/4294967296*n)}};
 const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=r(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -39,7 +39,7 @@ export function generatePractice(level,seed,{verify=true}={}){
  }
  // Fixed interlocking core is transformed by the seed. All shell pieces are reverse-extractable.
  const shellCount=cells.length,cores=origins.map(o=>{const perm=shuffle([0,1,2],r),sign=perm.map((v,j)=>o[j]===3?(r(2)?1:-1):(o[j]===0?-1:1)*(v===0?1:-1)),transform=c=>perm.map((v,j)=>o[j]+(sign[j]>0?c[v]:3-c[v])),dirTransform=d=>perm.map((v,j)=>d[v]*sign[j]),start=cells.length;STAGES[4].cells.forEach(p=>cells.push(p.map(transform)));return {start,dirTransform}});
- const st={name:'実践 Lv.'+level,size:N,practice:true,level,seed,code:seedCode(level,seed),cells,screws:[],colorLocks:[],picrossLocks:[]};
+ const st={name:'実践 Lv.'+level,size:N,practice:true,level,seed,code:seedCode(level,seed),shellCount,cells,screws:[],colorLocks:[],picrossLocks:[]};
  setPractice(st);const s=fresh(5),plan=[];const doMove=(i,d)=>{const v=step(s,i,d);if(!v.ok)throw Error('geometry '+i+' '+v.why);plan.push(['move',i,d]);return v};
  // Use a geometry-only temporary state; locks are added after the route is laid out.
  const specs=[];

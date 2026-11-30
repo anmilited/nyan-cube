@@ -1,4 +1,4 @@
-export const VERSION='0.2.0';
+export const VERSION='0.2.1';
 export const COLORS=['#dc927b','#77b9c6','#e8bd68','#9db989','#b5a0d0','#d6a27c','#83a59e','#d9a5b2'];
 export const STAGES=[
  {name:'はじめての組み木',cells:[[[0,2,0],[0,2,1],[1,2,0],[1,2,1],[2,2,0],[2,2,1],[2,1,1],[2,1,0],[2,1,2],[2,0,2]],[[0,1,1],[0,1,0],[0,0,1],[1,0,1],[1,0,0],[1,1,0],[2,0,1],[0,1,2],[0,0,2],[0,0,0],[1,0,2],[2,0,0]],[[0,2,2],[1,2,2],[1,1,2],[2,2,2]]],screws:[]},
@@ -13,6 +13,7 @@ export const colorLocks=st=>st.colorLocks??(st.colorLock?[{...st.colorLock,targe
 export const picrossLocks=st=>st.picrossLocks??(st.picross?[st.picross]:[]);
 const newPic=(n=3)=>({grid:Array(n*n).fill(0),open:false,blasts:0});
 export function setPractice(st){STAGES[5]=st}
+export const HELP_LIMIT=5;
 export const dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0);
 export function faceVisible(s,piece,cell,normal){if(!s.pos[piece])return false;const st=STAGES[s.stage],at=add(cell,s.pos[piece]);const occupied=new Set();st.cells.forEach((p,i)=>{if(s.pos[i])p.forEach(c=>occupied.add(key(add(c,s.pos[i]))))});for(let t=1;t<=3*(st.size??3)+2;t++)if(occupied.has(key(add(at,normal.map(v=>v*t)))))return false;return true}
 function gateStops(g,next,out){return !g||out||dot(next,g.dir)>g.at}
@@ -34,8 +35,18 @@ export function step(s,i,d){
  if(!out&&next.some(v=>Math.abs(v)>size))return {ok:false,why:'これ以上は動かせないよ'};
  s.pos[i]=out?null:next;s.moves++;s.done=s.pos.every(v=>!v);return {ok:true,out,next};
 }
+// Assistance never bypasses a lock or the normal collision / extraction test.
+export function helpExit(s,i){
+ const st=STAGES[s.stage];
+ if(!st?.practice||s.done||!Number.isInteger(i)||!s.pos[i]||!(s.helpLeft>0))return {ok:false,why:'お助けを使えないよ'};
+ if(i>=st.shellCount||s.pos.filter(Boolean).length<=1)return {ok:false,why:'最深部の組み木は自力で解こう！'};
+ if(st.screws.some((v,j)=>!s.screws[j]&&(v.locks.includes(i)||v.piece===i))||picrossLocks(st).some((v,j)=>v.piece===i&&!s.picrossStates[j].open)||colorLocks(st).some((v,j)=>v.piece===i&&(!s.screws[v.screw]||!v.target.every((x,k)=>x===s.colorStates[j][k]))))return {ok:false,why:'先にこのピースのギミックを解除してね'};
+ for(const d of DIRS){const trial={...s,pos:s.pos.slice()};const r=step(trial,i,d);if(r.ok&&r.out)return {ok:true,dir:d.slice()}}
+ return {ok:false,why:'あと1手で安全に抜けるピースだけ使えるよ'};
+}
+export function useHelp(s,i){const check=helpExit(s,i);if(!check.ok)return check;const r=step(s,i,check.dir);if(!r.ok||!r.out)return {ok:false,why:'今は取り除けないよ'};s.helpLeft--;return r}
 export function turnColor(s,i,k=0){const lock=colorLocks(STAGES[s.stage])[k];if(!lock||s.done||s.screws[lock.screw]||!Number.isInteger(i)||i<0||i>=lock.cells.length||!canUseColor(s,k,i))return false;s.colorStates[k]=s.colorStates[k].map((v,j)=>Math.abs(i-j)<=1?(v+1)%3:v);if(k===0)s.colors=s.colorStates[0];s.moves++;return true}
-export function migrate(s){if(s.colorVersion!==2){if(s.stage===2)s.colors=s.screws[0]?[0,0,0]:STAGES[2].colorLock.initial.slice();s.colorVersion=2}if(!s.picross)s.picross=newPic();const st=STAGES[s.stage];if(!Array.isArray(s.colorStates))s.colorStates=colorLocks(st).map((l,k)=>st.colorLock&&k===0?s.colors.slice():l.initial.slice());if(!Array.isArray(s.picrossStates))s.picrossStates=picrossLocks(st).map((l,k)=>st.picross&&k===0?s.picross:newPic(l.size??3));if(s.colorStates.length)s.colors=s.colorStates[0];if(s.picrossStates.length)s.picross=s.picrossStates[0];return s}
+export function migrate(s){if(s.colorVersion!==2){if(s.stage===2)s.colors=s.screws[0]?[0,0,0]:STAGES[2].colorLock.initial.slice();s.colorVersion=2}if(!s.picross)s.picross=newPic();const st=STAGES[s.stage];if(st.practice)s.helpLeft=Number.isInteger(s.helpLeft)?Math.max(0,Math.min(HELP_LIMIT,s.helpLeft)):HELP_LIMIT;if(!Array.isArray(s.colorStates))s.colorStates=colorLocks(st).map((l,k)=>st.colorLock&&k===0?s.colors.slice():l.initial.slice());if(!Array.isArray(s.picrossStates))s.picrossStates=picrossLocks(st).map((l,k)=>st.picross&&k===0?s.picross:newPic(l.size??3));if(s.colorStates.length)s.colors=s.colorStates[0];if(s.picrossStates.length)s.picross=s.picrossStates[0];return s}
 export function unscrew(s,i){const st=STAGES[s.stage],v=st.screws[i];if(!v||s.done||s.screws[i]||!canUseScrew(s,i))return false;const locks=colorLocks(st);if(locks.some((l,k)=>l.screw===i&&!l.target.every((x,j)=>x===s.colorStates[k][j])))return false;s.screws[i]=true;s.moves++;return true}
 export function clues(line){const runs=[];let count=0;for(const v of [...line,0]){if(v)count++;else if(count){runs.push(count);count=0}}return runs.length?runs:[0]}
 export function picrossClues(solution){const n=Math.sqrt(solution.length),idx=Array.from({length:n},(_,i)=>i);return {rows:idx.map(i=>clues(solution.slice(i*n,i*n+n))),cols:idx.map(i=>clues(idx.map(j=>solution[i+j*n])))}}
