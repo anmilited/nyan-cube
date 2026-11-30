@@ -1,0 +1,28 @@
+export const VERSION='0.1.0';
+export const COLORS=['#dc927b','#77b9c6','#e8bd68','#9db989','#b5a0d0'];
+export const STAGES=[
+ {name:'はじめての組み木',cells:[[[0,2,0],[0,2,1],[1,2,0],[1,2,1],[2,2,0],[2,2,1],[2,1,1],[2,1,0],[2,1,2],[2,0,2]],[[0,1,1],[0,1,0],[0,0,1],[1,0,1],[1,0,0],[1,1,0],[2,0,1],[0,1,2],[0,0,2],[0,0,0],[1,0,2],[2,0,0]],[[0,2,2],[1,2,2],[1,1,2],[2,2,2]]],screws:[]},
+ {name:'ねじねじ組み木',cells:[[[0,0,1],[0,0,0],[0,1,1],[0,0,2],[0,1,0],[1,0,2],[1,0,1],[1,0,0]],[[2,2,1],[2,2,0],[2,1,0],[1,2,1],[2,2,2],[1,2,2],[0,2,2],[0,2,1]],[[2,1,1],[2,1,2],[2,0,1],[1,1,2],[2,0,2],[0,1,2],[2,0,0]],[[1,1,0],[1,2,0],[0,2,0]]],screws:[{cell:[1,1,0],normal:[0,0,-1],locks:[3],color:'#df9d66'},{cell:[0,0,0],normal:[-1,0,0],locks:[0],color:'#a8aeba'}]},
+ {name:'いろいろ組み木',cells:[[[2,1,0],[2,2,0],[2,0,0],[2,0,1],[1,0,1],[2,1,1],[1,2,0]],[[0,2,2],[0,2,1],[1,2,1],[0,2,0],[1,2,2]],[[0,0,1],[0,1,1],[0,1,2]],[[1,1,0],[0,1,0],[0,0,0],[1,0,0]],[[2,0,2],[2,1,2],[1,1,2],[1,0,2],[0,0,2],[2,2,2],[2,2,1]]],screws:[{cell:[0,2,1],normal:[0,1,0],locks:[1],color:'#e4a34c',combo:true},{cell:[0,0,1],normal:[-1,0,0],locks:[2],color:'#9db5cc'}],combo:[2,0,1]}
+];
+export const DIRS=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+const add=(a,b)=>a.map((v,i)=>v+b[i]), key=a=>a.join(',');
+export function fresh(i){return {stage:i,pos:STAGES[i].cells.map(()=>[0,0,0]),screws:STAGES[i].screws.map(()=>false),colors:[0,0,0],moves:0,ms:0,done:false}}
+export function step(s,i,d){
+ const stage=STAGES[s.stage];if(s.done||!s.pos[i]||!DIRS.some(v=>key(v)===key(d)))return {ok:false,why:'動かせないよ'};
+ if(stage.screws.some((v,j)=>!s.screws[j]&&v.locks.includes(i)))return {ok:false,why:'ネジが固定しているよ'};
+ const other=new Set();stage.cells.forEach((p,j)=>{if(j!==i&&s.pos[j])p.forEach(c=>other.add(key(add(c,s.pos[j]))))});
+ const next=add(s.pos[i],d),cells=stage.cells[i].map(c=>add(c,next));
+ if(cells.some(c=>other.has(key(c))))return {ok:false,why:'ほかのピースに引っかかった！'};
+ const axis=d.findIndex(Boolean),sign=d[axis];
+ let out=cells.every(c=>sign>0?c[axis]>=3:c[axis]<0);
+ if(out)for(let l=1;l<=9;l++)if(cells.some(c=>other.has(key(add(c,d.map(v=>v*l)))))){out=false;break}
+ if(!out&&next.some(v=>Math.abs(v)>3))return {ok:false,why:'これ以上は動かせないよ'};
+ s.pos[i]=out?null:next;s.moves++;s.done=s.pos.every(v=>!v);return {ok:true,out,next};
+}
+export function turnColor(s,i){if(!STAGES[s.stage].combo||s.done||s.screws[0])return false;s.colors[i]=(s.colors[i]+1)%3;s.moves++;return true}
+export function unscrew(s,i){const v=STAGES[s.stage].screws[i];if(!v||s.done||s.screws[i])return false;if(v.combo&&!STAGES[s.stage].combo.every((x,j)=>x===s.colors[j]))return false;s.screws[i]=true;s.moves++;return true}
+export function selfTest(){
+ const paths=[[[2,4],[0,0],[0,0],[0,0],[1,0],[1,0],[1,0]],[[3,5],[0,1],[0,1],[1,0],[1,0],[1,0],[2,0],[2,0],[2,0]],[[1,2],[2,1],[3,5],[0,0],[0,0],[4,0],[4,0],[4,0]]];
+ for(let i=0;i<3;i++){let s=fresh(i);if(i===2){if(unscrew(s,0))throw Error('color lock');turnColor(s,0);turnColor(s,0);turnColor(s,2)}for(let j=0;j<s.screws.length;j++){if(!unscrew(s,j))throw Error('screw')};for(const [p,d] of paths[i])if(!step(s,p,DIRS[d]).ok)throw Error('path '+i);if(!s.done)throw Error('clear '+i)}return true
+}
