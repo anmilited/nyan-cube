@@ -1,2 +1,2 @@
 import {generateMaou} from './maou.mjs?v=0.4.0';
-self.onmessage=e=>{const seed=e.data?.seed;try{const st=generateMaou(seed,p=>self.postMessage({progress:p}));self.postMessage({st})}catch(error){self.postMessage({error:String(error.message||error)})}};
+self.onmessage=e=>{const seed=e.data?.seed,floor=e.data?.debugFloor;try{let checkpoint=null;const wanted=Number.isInteger(floor)&&floor>=0&&floor<=4?floor:null;const st=generateMaou(seed,p=>self.postMessage({progress:p}),(_,s)=>{if(wanted!==null&&s.floor===wanted)checkpoint=structuredClone(s)});if(wanted!==null&&!checkpoint)throw Error('checkpoint unavailable');self.postMessage({st,checkpoint})}catch(error){self.postMessage({error:String(error.message||error)})}};
