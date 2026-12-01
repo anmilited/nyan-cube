@@ -1,4 +1,4 @@
-export const VERSION='0.2.2';
+export const VERSION='0.2.6';
 export const COLORS=['#dc927b','#77b9c6','#e8bd68','#9db989','#b5a0d0','#d6a27c','#83a59e','#d9a5b2'];
 export const STAGES=[
  {name:'はじめての組み木',cells:[[[0,2,0],[0,2,1],[1,2,0],[1,2,1],[2,2,0],[2,2,1],[2,1,1],[2,1,0],[2,1,2],[2,0,2]],[[0,1,1],[0,1,0],[0,0,1],[1,0,1],[1,0,0],[1,1,0],[2,0,1],[0,1,2],[0,0,2],[0,0,0],[1,0,2],[2,0,0]],[[0,2,2],[1,2,2],[1,1,2],[2,2,2]]],screws:[]},
@@ -15,7 +15,9 @@ const newPic=(n=3)=>({grid:Array(n*n).fill(0),open:false,blasts:0});
 export function setPractice(st){STAGES[5]=st}
 export const HELP_LIMIT=5;
 export const dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0);
-export function faceVisible(s,piece,cell,normal){if(!s.pos[piece])return false;const st=STAGES[s.stage],at=add(cell,s.pos[piece]);const occupied=new Set();st.cells.forEach((p,i)=>{if(s.pos[i])p.forEach(c=>occupied.add(key(add(c,s.pos[i]))))});for(let t=1;t<=3*(st.size??3)+2;t++)if(occupied.has(key(add(at,normal.map(v=>v*t)))))return false;return true}
+// A surface is accessible when its adjacent voxel is empty. A distant
+// obstacle along the normal does not cover the plate when viewed obliquely.
+export function faceVisible(s,piece,cell,normal){if(!s.pos[piece])return false;const st=STAGES[s.stage],at=add(cell,s.pos[piece]),front=key(add(at,normal));return !st.cells.some((p,i)=>s.pos[i]&&p.some(c=>key(add(c,s.pos[i]))===front))}
 function gateStops(g,next,out){return !g||out||dot(next,g.dir)>g.at}
 export function canUseScrew(s,i){const v=STAGES[s.stage].screws[i];return !!v&&(v.piece===undefined||faceVisible(s,v.piece,v.cell,v.normal))}
 export function canUseColor(s,k,i){const v=colorLocks(STAGES[s.stage])[k];return !!v&&(!STAGES[s.stage].practice||faceVisible(s,v.piece,v.cells[i],v.normal))}
