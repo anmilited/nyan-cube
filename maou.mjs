@@ -44,7 +44,7 @@ const fk=f=>K(f.cell)+'/'+K(f.normal);
 function pic(r,n){const counts=Array.from({length:n},()=>1+r(n));if(counts.every(v=>v===n))counts[0]=n-1;
  // Nested row sets have uniquely determined binary margins, even after row/column permutations.
  const cols=shuffle(Array.from({length:n},(_,i)=>i),r);const solution=counts.flatMap(v=>cols.map(x=>+(x<v)));return solution}
-export function generateMaou(seed,progress=()=>{}){
+export function generateMaou(seed,progress=()=>{},checkpoint=()=>{}){
  if(!/^[A-Z0-9]{4,16}$/.test(seed))throw Error('invalid seed');
  const r=rng('M1-'+seed),st={name:'魔王の封印箱',size:N,practice:true,maou:true,seed,code:'M1-'+seed,cells:[],floors:[],meta:[],screws:[],colorLocks:[],picrossLocks:[],byPiece:[],cores:0},plan=[],groups=[],reserved=new Map(),left=new Map();
  const depth=c=>Math.min(4,Math.floor(Math.min(...c,...c.map(v=>19-v))/2));
@@ -61,7 +61,7 @@ export function generateMaou(seed,progress=()=>{}){
   while(targetCells.size){
    let d,start;for(const v of shuffle(DIRS,r)){const pool=[];for(const k of targetCells){const c=left.get(k);if(visible(c,v,new Set()))pool.push(c)}if(pool.length){d=v;start=pool[r(pool.length)];break}}
    if(!start)throw Error('shell stuck floor '+f);
-   const p=[start],chosen=new Set([K(start)]),target=17+r(11);
+   const p=[start],chosen=new Set([K(start)]),target=25+r(12);
    while(p.length<target){const opts=new Map();for(const c of p)for(const v of DIRS){const q=A(c,v),k=K(q);if(targetCells.has(k)&&!chosen.has(k)&&visible(q,d,chosen))opts.set(k,q)}if(!opts.size)break;const q=[...opts.values()][r(opts.size)];p.push(q);chosen.add(K(q))}
    for(const c of p){left.delete(K(c));targetCells.delete(K(c))}
    const i=add(p,f,{dir:d,bounds});plan.push({i,d,shell:true});
@@ -94,11 +94,11 @@ export function generateMaou(seed,progress=()=>{}){
  for(const a of plan){if(a.shell){const f=st.floors[a.i];initialFaces.set(a.i,new Set(faces(st,s,a.i).map(fk)));let t=0,done=false;
   while(!done){if(t===0||t<=2&&r(100)<20+f*10){const kind=f===0?(r(5)===0?'pic':'screw'):['screw','color','pic','screw'][r(4)];addSeal(a.i,t,kind,f);if(f>=2&&r(100)<35+f*7)addSeal(a.i,t,['color','pic','screw'][r(3)],f)}
    done=move(a.i,a.d).out;if(++t>40)throw Error('shell exit')}
- }else{const {group,start}=a;for(let k=0;k<corePath.length;k++){const [j,di]=corePath[k],i=start+j,d=group.dir(DIRS[di]);if(!s.pos[i])continue;if(!st.byPiece[i].screw.length&&!st.byPiece[i].pic.length){addSeal(i,0,group.floor===0?'screw':['pic','color','screw'][r(3)],group.floor)}
+ }else{const {group,start}=a;for(let k=0;k<corePath.length;k++){const [j,di]=corePath[k],i=start+j,d=group.dir(DIRS[di]);if(!s.pos[i])continue;if(!st.byPiece[i].screw.length&&!st.byPiece[i].pic.length){addSeal(i,0,group.floor===0?'screw':['pic','color','screw'][r(3)],group.floor);if(group.floor===4){for(let q=1;q<4;q++)addSeal(i,0,['pic','color','screw'][r(3)],4)}}
   let v=move(i,d);if(exits.has(k))for(let t=0;!v.out&&t<24;t++)v=move(i,d);if(exits.has(k)&&!v.out)throw Error('core exit '+i)}
  } }
  if(!s.done)throw Error('planning incomplete');progress(80);
- const replay=freshMaou(st);for(const a of actions){let ok;if(a[0]==='move')ok=maouStep(st,replay,a[1],a[2]).ok;else if(a[0]==='screw')ok=maouScrew(st,replay,a[1]);else if(a[0]==='color')ok=maouColor(st,replay,a[2],a[1]);else ok=maouPic(st,replay,a[2],a[1])!=='ignored';if(!ok||replay.failed)throw Error('verified path rejected '+a[0]+' '+a[1])}
+ const replay=freshMaou(st);checkpoint(st,replay);let priorFloor=0;for(const a of actions){let ok;if(a[0]==='move')ok=maouStep(st,replay,a[1],a[2]).ok;else if(a[0]==='screw')ok=maouScrew(st,replay,a[1]);else if(a[0]==='color')ok=maouColor(st,replay,a[2],a[1]);else ok=maouPic(st,replay,a[2],a[1])!=='ignored';if(!ok||replay.failed)throw Error('verified path rejected '+a[0]+' '+a[1]);if(replay.floor!==priorFloor){priorFloor=replay.floor;checkpoint(st,replay)}}
  if(!replay.done)throw Error('replay incomplete');progress(100);return st;
 }
 export function validMaou(st,s){if(!s||s.stage!==6||s.generator!==1||s.seed!==st.seed||s.failed||!Number.isFinite(s.ms)||!Number.isInteger(s.moves)||typeof s.resultId!=='string'||!Array.isArray(s.pos)||s.pos.length!==st.cells.length||!s.pos.every(p=>p===null||Array.isArray(p)&&p.length===3&&p.every(v=>Number.isInteger(v)&&Math.abs(v)<=20))||!Array.isArray(s.screws)||s.screws.length!==st.screws.length||!Array.isArray(s.colorStates)||s.colorStates.length!==st.colorLocks.length||!Array.isArray(s.picrossStates)||s.picrossStates.length!==st.picrossLocks.length)return false;
