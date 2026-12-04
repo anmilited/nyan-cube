@@ -1,3 +1,4 @@
+import {validPaw} from './miracle-paw.mjs?v=0.5.0';
 import {STAGES,DIRS,picrossClues} from './puzzle.mjs?v=0.2.6';
 export const FLOORS=['魔王城の門','呪われた書庫','封印の機関室','絶望の回廊','魔王の玉座'];
 export const QUOTES=['よく来たにゃ。帰れると思うにゃよ？','まだ入口みたいなものにゃ。','そろそろ後悔してきたかにゃ？','ここからが本番にゃ♡','……ちょっと待つにゃ。本当にここまで来たのかにゃ？'];
@@ -103,4 +104,4 @@ export function generateMaou(seed,progress=()=>{},checkpoint=()=>{}){
 }
 export function validMaou(st,s){if(!s||s.stage!==6||s.generator!==1||s.seed!==st.seed||s.failed||!Number.isFinite(s.ms)||!Number.isInteger(s.moves)||typeof s.resultId!=='string'||!Array.isArray(s.pos)||s.pos.length!==st.cells.length||!s.pos.every(p=>p===null||Array.isArray(p)&&p.length===3&&p.every(v=>Number.isInteger(v)&&Math.abs(v)<=20))||!Array.isArray(s.screws)||s.screws.length!==st.screws.length||!Array.isArray(s.colorStates)||s.colorStates.length!==st.colorLocks.length||!Array.isArray(s.picrossStates)||s.picrossStates.length!==st.picrossLocks.length)return false;
  if(!s.colorStates.every(v=>Array.isArray(v)&&v.length===5&&v.every(x=>Number.isInteger(x)&&x>=0&&x<4))||!s.picrossStates.every((v,i)=>v&&typeof v.open==='boolean'&&Array.isArray(v.grid)&&v.grid.length===st.picrossLocks[i].solution.length&&v.grid.every(x=>x===0||x===1)))return false;
- try{index(st,s)}catch{return false}return s.floor===maouFloor(st,s)&&s.done===(s.floor===5)}
+ try{index(st,s);if(!validPaw(s,st))return false}catch{return false}return s.floor===maouFloor(st,s)&&s.done===(s.floor===5)}
