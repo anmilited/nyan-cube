@@ -1,3 +1,4 @@
+import {savedGenerator,validGenerator,validFailedMarker} from './generation-version.mjs?v=0.6.0';
 import {validPaw} from './miracle-paw.mjs?v=0.5.0';
 // Explicit key allowlist, never upload debug, guest names or ranking queues.
 export function cubeSlots(prefix){
@@ -8,13 +9,14 @@ export function cubeSlots(prefix){
  const positions=x=>Array.isArray(x)&&x.length<=5000&&x.every(p=>p===null||Array.isArray(p)&&p.length===3&&p.every(v=>int(v,-100,100)));
  const validateRun=(v,uid,stage,level)=>{
   if(!v||!result(v.resultId)||v.uid!=null&&v.uid!==uid)throw Error('CUBE_OWNER_OR_ID');
-  if(stage===6&&v.failed===true){if(!seed(v.seed)||!seed(v.nextSeed)||v.generator!==1)throw Error('CUBE_FAILED_MARKER');return}
+  if(stage===6&&v.failed===true){if(!seed(v.seed)||!seed(v.nextSeed)||!validFailedMarker(v))throw Error('CUBE_FAILED_MARKER');return}
   if(!int(v.stage,stage===0?0:stage,stage===0?4:stage)||!positions(v.pos)||!Array.isArray(v.screws)||!int(v.moves,0,Number.MAX_SAFE_INTEGER)||!Number.isFinite(v.ms)||v.ms<0||typeof v.done!=='boolean')throw Error('CUBE_RUN');
-  if(stage===5&&(!seed(v.seed)||v.level!==level||!Array.isArray(v.history)||v.history.length>20))throw Error('CUBE_PRACTICE');
-  if(stage===6&&(!seed(v.seed)||v.generator!==1||!int(v.floor,0,5)||v.failed!==false||!Array.isArray(v.picrossStates)||!validPaw(v)))throw Error('CUBE_MAOU');
+  if(stage===5&&(!validGenerator(savedGenerator(v))||!seed(v.seed)||v.level!==level||!Array.isArray(v.history)||v.history.length>20))throw Error('CUBE_PRACTICE');
+  if(stage===6&&(!seed(v.seed)||!validGenerator(savedGenerator(v))||!int(v.floor,0,5)||v.failed!==false||!Array.isArray(v.picrossStates)||!validPaw(v)))throw Error('CUBE_MAOU');
  };
- const pawForward=(oldData,newData)=>{if(!has(oldData,'maou'))return true;const a=parse(oldData,'maou'),p=a.miraclePaw;if(!p)return true;if(!has(newData,'maou'))return false;const b=parse(newData,'maou');if(b.resultId!==a.resultId||b.failed===true)return true;const q=b.miraclePaw;if(!q||q.revision<p.revision)return false;return q.revision!==p.revision||JSON.stringify(q)===JSON.stringify(p)};
- const run=(suffix,stage,level)=>({...(stage===6?{forward:pawForward,blockConflict:true}:{}),keys:[k(suffix)],validate:(d,u)=>{if(has(d,suffix))validateRun(parse(d,suffix),u,stage,level)},terminal:d=>stage===6&&has(d,suffix)&&parse(d,suffix).failed===true,critical:d=>has(d,suffix)&&(parse(d,suffix).done===true||stage===6&&!!parse(d,suffix).miraclePaw?.pendingRevive)});
+ const pawForward=(oldData,newData)=>{if(!has(oldData,'maou'))return true;const a=parse(oldData,'maou'),p=a.miraclePaw;if(!has(newData,'maou'))return !p;const b=parse(newData,'maou');if(b.resultId===a.resultId&&(savedGenerator(a)!==savedGenerator(b)||a.seed!==b.seed))return false;if(!p)return true;if(b.resultId!==a.resultId||b.failed===true)return true;const q=b.miraclePaw;if(!q||q.revision<p.revision)return false;return q.revision!==p.revision||JSON.stringify(q)===JSON.stringify(p)};
+ const versionForward=suffix=>(oldData,newData)=>{if(!has(oldData,suffix)||!has(newData,suffix))return true;const a=parse(oldData,suffix),b=parse(newData,suffix);return a.resultId!==b.resultId||(a.seed===b.seed&&savedGenerator(a)===savedGenerator(b))};
+ const run=(suffix,stage,level)=>({...(stage===6?{forward:pawForward,blockConflict:true}:stage===5?{forward:versionForward(suffix),blockConflict:true}:{}),keys:[k(suffix)],validate:(d,u)=>{if(has(d,suffix))validateRun(parse(d,suffix),u,stage,level)},terminal:d=>stage===6&&has(d,suffix)&&parse(d,suffix).failed===true,critical:d=>has(d,suffix)&&(parse(d,suffix).done===true||stage===6&&!!parse(d,suffix).miraclePaw?.pendingRevive)});
  return {
   settings:{keys:[k('maou-low'),k('maou-mute')],validate:d=>{for(const v of Object.values(d))if(typeof JSON.parse(v)!=='boolean')throw Error('CUBE_SETTING')}},
   records:{keys:['unlocked','tutorial-clear','maou-unlocked','active'].map(k),validate:d=>{

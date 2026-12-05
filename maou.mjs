@@ -1,3 +1,5 @@
+import {generatePicrossV2} from './picross-generation-v2.mjs?v=0.6.0';
+import {parseMaouSeed,savedGenerator,validGenerator} from './generation-version.mjs?v=0.6.0';
 import {validPaw} from './miracle-paw.mjs?v=0.5.0';
 import {STAGES,DIRS,picrossClues} from './puzzle.mjs?v=0.2.6';
 export const FLOORS=['魔王城の門','呪われた書庫','封印の機関室','絶望の回廊','魔王の玉座'];
@@ -7,12 +9,12 @@ const corePath=[[1,3],[3,0],[0,0],[0,0],[0,0],[2,0],[2,3],[2,0],[2,0],[2,0],[4,0
 const exits=new Set([0,1,4,9,11,13,16,20]);
 const rng=seed=>{let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return n=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return Math.floor(h/4294967296*n)}};
 const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-export const parseMaou=v=>/^M1-([A-Z0-9]{4,16})$/.exec(v.trim().toUpperCase())?.[1]??null;
+export const parseMaou=parseMaouSeed;
 export const setMaou=st=>STAGES[6]=st;
 export const maouFloor=(st,s)=>{for(let f=0;f<5;f++)if(st.floors.some((v,i)=>v===f&&s.pos[i]))return f;return 5};
 const indexes=new WeakMap();
 function index(st,s){let ix=indexes.get(s);if(!ix||ix.st!==st){const occ=new Map();st.cells.forEach((p,i)=>{if(s.pos[i])for(const c of p){const k=K(A(c,s.pos[i]));if(occ.has(k))throw Error('overlap');occ.set(k,i)}});ix={st,occ};indexes.set(s,ix)}return ix.occ}
-export function freshMaou(st){return {stage:6,seed:st.seed,generator:1,pos:st.cells.map(()=>[0,0,0]),screws:st.screws.map(()=>false),colorStates:st.colorLocks.map(l=>l.initial.slice()),picrossStates:st.picrossLocks.map(l=>({grid:Array(l.size*l.size).fill(0),open:false,blasts:0})),moves:0,ms:0,done:false,failed:false,undoLeft:0,helpLeft:0,floor:0}}
+export function freshMaou(st){return {stage:6,seed:st.seed,generator:savedGenerator(st),pos:st.cells.map(()=>[0,0,0]),screws:st.screws.map(()=>false),colorStates:st.colorLocks.map(l=>l.initial.slice()),picrossStates:st.picrossLocks.map(l=>({grid:Array(l.size*l.size).fill(0),open:false,blasts:0})),moves:0,ms:0,done:false,failed:false,undoLeft:0,helpLeft:0,floor:0}}
 function active(st,s,i){return !s.failed&&!s.done&&!!s.pos[i]&&st.floors[i]===s.floor}
 export function maouFace(st,s,i,c,n){return active(st,s,i)&&!index(st,s).has(K(A(A(c,s.pos[i]),n)))}
 const depOK=(s,deps=[])=>deps.every(d=>d.type==='pic'?s.picrossStates[d.id]?.open:s.screws[d.id]);
@@ -45,9 +47,9 @@ const fk=f=>K(f.cell)+'/'+K(f.normal);
 function pic(r,n){const counts=Array.from({length:n},()=>1+r(n));if(counts.every(v=>v===n))counts[0]=n-1;
  // Nested row sets have uniquely determined binary margins, even after row/column permutations.
  const cols=shuffle(Array.from({length:n},(_,i)=>i),r);const solution=counts.flatMap(v=>cols.map(x=>+(x<v)));return solution}
-export function generateMaou(seed,progress=()=>{},checkpoint=()=>{}){
- if(!/^[A-Z0-9]{4,16}$/.test(seed))throw Error('invalid seed');
- const r=rng('M1-'+seed),st={name:'魔王の封印箱',size:N,practice:true,maou:true,seed,code:'M1-'+seed,cells:[],floors:[],meta:[],screws:[],colorLocks:[],picrossLocks:[],byPiece:[],cores:0},plan=[],groups=[],reserved=new Map(),left=new Map();
+export function generateMaou(seed,progress=()=>{},checkpoint=()=>{},generator=1){
+ if(!validGenerator(generator)||!/^[A-Z0-9]{4,16}$/.test(seed))throw Error('invalid seed');
+ const r=rng('M1-'+seed),st={name:'魔王の封印箱',size:N,practice:true,maou:true,seed,code:'M'+generator+'-'+seed,...(generator===2?{generator}:{}),cells:[],floors:[],meta:[],screws:[],colorLocks:[],picrossLocks:[],byPiece:[],cores:0},plan=[],groups=[],reserved=new Map(),left=new Map();
  const depth=c=>Math.min(4,Math.floor(Math.min(...c,...c.map(v=>19-v))/2));
  for(let x=0;x<N;x++)for(let y=0;y<N;y++)for(let z=0;z<N;z++){const c=[x,y,z];left.set(K(c),c)}
  const base=STAGES[4].cells;
@@ -87,7 +89,7 @@ export function generateMaou(seed,progress=()=>{},checkpoint=()=>{}){
    st.colorLocks.push({piece:i,cells:marks.map(v=>v.cell),normals:marks.map(v=>v.normal),normal:marks[0].normal,clueCell:clue.cell,clueNormal:clue.normal,target,initial,screw:j,deps});s.screws.push(false);s.colorStates.push(initial.slice());
    for(const a of scramble.slice().reverse())for(let b=0;b<3;b++){if(!maouColor(st,s,a,k))throw Error('color route');actions.push(['color',k,a])}screw(j);return true;
   }
-  const face=take();if(kind==='pic'){const n=[10,10,12,15,15][f],solution=pic(r,n),bombs=shuffle(solution.map((v,j)=>v?-1:j).filter(j=>j>=0),r).slice(0,2+f*2),k=st.picrossLocks.length;st.picrossLocks.push({...face,piece:i,size:n,solution,bombs,at,deps});st.byPiece[i].pic.push(k);s.picrossStates.push({grid:Array(n*n).fill(0),open:false,blasts:0});
+  const face=take();if(kind==='pic'){const n=[10,10,12,15,15][f],legacy=pic(r,n),legacyBombs=shuffle(legacy.map((v,j)=>v?-1:j).filter(j=>j>=0),r).slice(0,2+f*2),k=st.picrossLocks.length,v2=generator===2?generatePicrossV2(n,st.code+'/'+k,legacyBombs.length,{tier:f>=3?3:2}):null,solution=v2?.solution??legacy,bombs=v2?.bombs??legacyBombs;st.picrossLocks.push({...face,piece:i,size:n,solution,bombs,at,deps});st.byPiece[i].pic.push(k);s.picrossStates.push({grid:Array(n*n).fill(0),open:false,blasts:0});
    for(let j=0;j<solution.length;j++)if(solution[j]){if(maouPic(st,s,j,k)==='ignored')throw Error('pic route');actions.push(['pic',k,j])}last={type:'pic',id:k};return true;
   }
   const k=st.screws.length;st.screws.push({...face,piece:i,locks:[i],color:'#c2b0a0',at,deps});st.byPiece[i].screw.push(k);s.screws.push(false);screw(k);return true;
@@ -102,6 +104,6 @@ export function generateMaou(seed,progress=()=>{},checkpoint=()=>{}){
  const replay=freshMaou(st);checkpoint(st,replay);let priorFloor=0;for(const a of actions){let ok;if(a[0]==='move')ok=maouStep(st,replay,a[1],a[2]).ok;else if(a[0]==='screw')ok=maouScrew(st,replay,a[1]);else if(a[0]==='color')ok=maouColor(st,replay,a[2],a[1]);else ok=maouPic(st,replay,a[2],a[1])!=='ignored';if(!ok||replay.failed)throw Error('verified path rejected '+a[0]+' '+a[1]);if(replay.floor!==priorFloor){priorFloor=replay.floor;checkpoint(st,replay)}}
  if(!replay.done)throw Error('replay incomplete');progress(100);return st;
 }
-export function validMaou(st,s){if(!s||s.stage!==6||s.generator!==1||s.seed!==st.seed||s.failed||!Number.isFinite(s.ms)||!Number.isInteger(s.moves)||typeof s.resultId!=='string'||!Array.isArray(s.pos)||s.pos.length!==st.cells.length||!s.pos.every(p=>p===null||Array.isArray(p)&&p.length===3&&p.every(v=>Number.isInteger(v)&&Math.abs(v)<=20))||!Array.isArray(s.screws)||s.screws.length!==st.screws.length||!Array.isArray(s.colorStates)||s.colorStates.length!==st.colorLocks.length||!Array.isArray(s.picrossStates)||s.picrossStates.length!==st.picrossLocks.length)return false;
+export function validMaou(st,s){if(!s||s.stage!==6||!validGenerator(savedGenerator(st))||savedGenerator(s)!==savedGenerator(st)||s.seed!==st.seed||s.failed||!Number.isFinite(s.ms)||!Number.isInteger(s.moves)||typeof s.resultId!=='string'||!Array.isArray(s.pos)||s.pos.length!==st.cells.length||!s.pos.every(p=>p===null||Array.isArray(p)&&p.length===3&&p.every(v=>Number.isInteger(v)&&Math.abs(v)<=20))||!Array.isArray(s.screws)||s.screws.length!==st.screws.length||!Array.isArray(s.colorStates)||s.colorStates.length!==st.colorLocks.length||!Array.isArray(s.picrossStates)||s.picrossStates.length!==st.picrossLocks.length)return false;
  if(!s.colorStates.every(v=>Array.isArray(v)&&v.length===5&&v.every(x=>Number.isInteger(x)&&x>=0&&x<4))||!s.picrossStates.every((v,i)=>v&&typeof v.open==='boolean'&&Array.isArray(v.grid)&&v.grid.length===st.picrossLocks[i].solution.length&&v.grid.every(x=>x===0||x===1)))return false;
  try{index(st,s);if(!validPaw(s,st))return false}catch{return false}return s.floor===maouFloor(st,s)&&s.done===(s.floor===5)}
