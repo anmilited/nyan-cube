@@ -1,0 +1,52 @@
+/* Native app-modal top layer: no clipping by the 3D canvas or browser toolbar. */
+html.picross-open,html.picross-open body{overflow:hidden;overscroll-behavior:none}
+#picross.pic-full{position:fixed;inset:auto;left:var(--pic-vx,0px);top:var(--pic-vy,0px);margin:0;width:100%;width:var(--pic-vw,100dvw);height:100%;height:var(--pic-vh,100dvh);max-width:none;max-height:none;border:0;border-radius:0;padding:0;overflow:hidden;background:#fff3df;color:#654334;display:block;touch-action:manipulation;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#picross.pic-full[hidden],#picross.pic-full:not([open]){display:none!important}
+#picross.pic-full::backdrop{background:#251b2c}
+#picross .pic-panel.smart-panel{width:100%;height:100%;max-width:none;max-height:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;margin:0;border:0;border-radius:0;box-shadow:none;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:linear-gradient(145deg,#fff9ed,#f0d7b8);color:#654334;overflow:hidden}
+#picross .smart-head{display:flex;align-items:center;gap:8px;justify-content:space-between;text-align:left;border-bottom:1px solid #cfae85;padding-bottom:5px;min-width:0}
+#picross .smart-head h2{margin:0;font-size:clamp(15px,4vw,21px);color:#9c5364;line-height:1.2}
+#picross .smart-head small{font-size:11px;display:block;margin-top:3px;font-weight:700}
+#picross #pic-close{flex-shrink:0;min-height:38px;padding:5px 12px;font-size:13px}
+#picross #pic-viewport{position:relative;min-width:0;min-height:0;overflow:hidden;touch-action:none;overscroll-behavior:none;border-radius:9px;background:#ba916a22;border:1px solid #b58d69;isolation:isolate}
+#picross #pic-viewport *{touch-action:none}
+#picross .smart-pane,#picross #pic-corner{position:absolute;overflow:hidden}
+#picross #pic-corner{display:grid;place-items:center;font-size:clamp(8px,2vw,14px);background:#eacdaf;color:#754c36;font-weight:900;border:1px solid #b9926f;white-space:nowrap}
+#picross #pic-grid,#picross #pic-row-track,#picross #pic-col-track{position:absolute;top:0;left:0;transform-origin:0 0;margin:0;will-change:transform}
+#picross #pic-grid{display:grid;gap:0;justify-content:start;align-items:stretch;padding:0}
+#picross #pic-row-track,#picross #pic-col-track{display:flex}
+#picross #pic-row-track{flex-direction:column}
+#picross .smart-clue{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:0;background:#eddbc3;color:#684533;font-size:16px;font-weight:850;border:0;border-right:1px solid #bba184;border-bottom:1px solid #bba184;line-height:1;white-space:nowrap}
+#picross .smart-row{padding:0 4px}#picross .smart-row span{min-width:25px;text-align:center}
+#picross .smart-col{flex-direction:column;padding:4px 0}#picross .smart-col span{min-height:21px;display:grid;place-items:center}
+#picross #pic-grid button.smart-cell{width:40px;height:40px;min-width:0;min-height:0;padding:0;border:0;border-right:1px solid #c5aa8e;border-bottom:1px solid #c5aa8e;border-radius:0;box-shadow:none;background:#fffdf3;color:#80563c;font-size:22px;line-height:1}
+#picross #pic-grid button.filled{background:#ac7955;color:#fff1d4}
+#picross #pic-grid button.tentative{background:#f1d3ff;color:#67337f;outline:2px solid #bf73d0;outline-offset:-3px}
+#picross #pic-grid button.filled.tentative{background:#8968a4;color:#fff6e9}
+#picross #pic-grid button.major-r,#picross .smart-col.major{border-right:2.5px solid #896a54}
+#picross #pic-grid button.major-b,#picross .smart-row.major{border-bottom:2.5px solid #896a54}
+#picross #pic-grid button:focus-visible{outline:3px solid #468ca2;outline-offset:-4px}
+#picross .smart-footer{display:grid;gap:5px;min-width:0}
+#picross .smart-controls,#picross #maou-pic-tools{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin:0}
+#picross .smart-controls button,#picross #maou-pic-tools button{min-height:36px;flex:1 1 auto;padding:5px 8px;font-size:13px;white-space:nowrap}
+#picross #pic-fit[aria-pressed=true]{background:#e7efc9;border-color:#a0ae74}
+#picross #pic-msg{margin:0;min-height:1.3em;line-height:1.35;font-size:12px;overflow-wrap:anywhere}
+#picross #pic-zoom-label{font-size:11px;min-width:39px;font-variant-numeric:tabular-nums}
+#picross .smart-help{font-size:10px;line-height:1.2;margin:0}
+.maou-theme #picross .smart-panel{background:linear-gradient(150deg,#4d365d,#291d37);color:#f8e2c9}
+.maou-theme #picross .smart-head{border-color:#b48c66}
+.maou-theme #picross .smart-head h2{color:#ffd391}
+.maou-theme #picross #pic-viewport{background:#21162e;border-color:#a57e66}
+.maou-theme #picross #pic-corner,.maou-theme #picross .smart-clue{background:#63496e;color:#fff1cf;border-color:#a389a0}
+.maou-theme #picross #pic-grid button.smart-cell{background:#fff2df;border-color:#b89a9f}
+.maou-theme #picross #pic-grid button.filled{background:#9674a9;color:#fff7e7}
+.maou-theme #picross #pic-grid button.tentative{background:#e9c5fc;color:#6a347e;outline:2px solid #c77de1;outline-offset:-3px}
+.maou-theme #picross #pic-grid button.filled.tentative{background:#7c5290;color:#fff}
+.maou-theme #picross #pic-grid button.major-r,.maou-theme #picross .smart-col.major{border-right-color:#694c78}
+.maou-theme #picross #pic-grid button.major-b,.maou-theme #picross .smart-row.major{border-bottom-color:#694c78}
+@media(max-height:480px) and (orientation:landscape){#picross .pic-panel.smart-panel{gap:3px;padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom))}#picross .smart-head{padding-bottom:2px}#picross .smart-head h2{font-size:15px}#picross .smart-head small{display:inline;margin:0 8px}#picross .smart-footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px;align-items:center}#picross .smart-controls button,#picross #maou-pic-tools button,#picross #pic-close{min-height:32px;font-size:12px;padding:3px 7px}#picross #pic-msg{grid-column:1/-1;grid-row:2}#picross .smart-help{display:none}}
+/* Do not shake the entire modal: the visible board remains inside safe areas. */
+#picross .smart-panel.shake #pic-viewport{animation:smart-bomb .3s ease}
+#picross .smart-panel.shake{animation:none}
+@keyframes smart-bomb{50%{box-shadow:inset 0 0 0 4px #e77b6d}}
+@media(prefers-reduced-motion:reduce){#picross .smart-panel.shake #pic-viewport{animation:none}}
