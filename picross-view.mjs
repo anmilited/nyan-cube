@@ -2,10 +2,10 @@
 export const CELL=40;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function metrics(n,hints){
- return {n,left:Math.max(1,...hints.rows.map(v=>v.length))*25+8,top:Math.max(1,...hints.cols.map(v=>v.length))*21+8,side:n*CELL};
+ return {n,left:Math.max(1,...hints.rows.map(v=>v.length))*25+10,top:Math.max(1,...hints.cols.map(v=>v.length))*21+10,side:n*CELL};
 }
 export function limits(m,w,h){
- const fit=Math.max(.01,Math.min(w/(m.left+m.side),h/(m.top+m.side),1.6));
+ const fit=Math.max(.0001,Math.min(w/(m.left+m.side),h/(m.top+m.side),1.6));
  // Keep both hint strips readable and leave room for at least two cells.
  const max=Math.max(fit,Math.min(Math.max(fit*3,1.2),w/(m.left+2*CELL),h/(m.top+2*CELL),3));
  return {fit,max};
@@ -46,7 +46,7 @@ export function createGesture({tap,change,pan,now=()=>performance.now()}){
  };
 }
 export function createPicrossView({dialog,viewport,grid,rowTrack,colTrack,corner,rowsPane,colsPane,cellsPane,fitButton,minus,plus,zoomLabel,onTap,onClose,canTap}){
- let model=null,geo=null,fitMode=true,raf=0,resizeRaf=0,observer=null,opened=false,key=null,buttons=[],lastPointer=-Infinity,focusBefore=null;
+ let model=null,geo=null,fitMode=true,raf=0,resizeRaf=0,observer=null,opened=false,key=null,buttons=[],lastPointer=-Infinity,focusBefore=null,controlBlocked=false,controlUntil=-Infinity;const controlIds=new Set();
  const pos=e=>{const b=viewport.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top}};
  const cellOf=target=>{const b=target?.closest?.('[data-pic-cell]');return b&&grid.contains(b)?Number(b.dataset.picCell):null};
  const active=()=>opened&&dialog.open&&canTap();
@@ -80,7 +80,7 @@ export function createPicrossView({dialog,viewport,grid,rowTrack,colTrack,corner
   geo=reanchor(model,w(),h(),old,z,center(old),center(next));fitMode=Math.abs(z-l.fit)<.0001;schedule();
  }
  function resize(){if(!resizeRaf)resizeRaf=requestAnimationFrame(()=>{resizeRaf=0;measure()})}
- function releaseAll(){gesture.reset();lastPointer=-Infinity}
+ function releaseAll(){gesture.reset();controlIds.clear();controlBlocked=false;controlUntil=-Infinity;lastPointer=-Infinity}
  function build(n,hints){
   model=metrics(n,hints);const m=model;grid.replaceChildren();rowTrack.replaceChildren();colTrack.replaceChildren();buttons=[];
   grid.style.width=m.side+'px';grid.style.height=m.side+'px';grid.style.gridTemplateColumns='repeat('+n+','+CELL+'px)';grid.style.gridTemplateRows='repeat('+n+','+CELL+'px)';
@@ -99,21 +99,26 @@ export function createPicrossView({dialog,viewport,grid,rowTrack,colTrack,corner
  // Capture a second finger even when it lands outside the board. All fingers
  // must be released before another tap. Only deliberate mouse shift/middle drag pans.
  dialog.addEventListener('pointerdown',e=>{
-  if(!active()||(!viewport.contains(e.target)&&!gesture.active))return;
+  if(!active())return;
   if(e.pointerType==='mouse'&&![0,1].includes(e.button))return;
+  if(!viewport.contains(e.target)&&!gesture.active){controlIds.add(e.pointerId);if(controlIds.size>1){controlBlocked=true;controlUntil=performance.now()+450;e.preventDefault()}return}
+  if(gesture.active||controlIds.size){controlBlocked=true;controlUntil=performance.now()+450}
   e.preventDefault();e.stopPropagation();lastPointer=performance.now();const cell=cellOf(e.target);
-  gesture.down(e.pointerId,pos(e),cell,e.pointerType==='mouse'&&(e.shiftKey||e.button===1));
+  gesture.down(e.pointerId,pos(e),cell,e.pointerType==='mouse'&&(e.shiftKey||e.button===1));if(controlIds.size)gesture.invalidate();
   try{viewport.setPointerCapture(e.pointerId)}catch{}
  },true);
  viewport.addEventListener('pointermove',e=>{if(!gesture.has(e.pointerId))return;e.preventDefault();gesture.move(e.pointerId,pos(e))});
- function end(e){if(!gesture.has(e.pointerId))return;e.preventDefault();lastPointer=performance.now();gesture.up(e.pointerId,pos(e),cellOf(document.elementFromPoint(e.clientX,e.clientY)),e.type!=='pointerup'||!active())}
+ function finishControl(e){if(!controlIds.delete(e.pointerId))return;if(controlBlocked){controlUntil=performance.now()+450;e.preventDefault()}if(!controlIds.size&&!gesture.active)controlBlocked=false}
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])dialog.addEventListener(event,finishControl,true);
+ function end(e){if(!gesture.has(e.pointerId))return;e.preventDefault();lastPointer=performance.now();if(controlBlocked)controlUntil=performance.now()+450;gesture.up(e.pointerId,pos(e),cellOf(document.elementFromPoint(e.clientX,e.clientY)),e.type!=='pointerup'||!active()||controlIds.size>0);if(!gesture.active&&!controlIds.size)controlBlocked=false}
  for(const name of ['pointerup','pointercancel','lostpointercapture'])viewport.addEventListener(name,end);
  dialog.addEventListener('click',e=>{
+  if(!viewport.contains(e.target)&&(gesture.active||controlBlocked||performance.now()<controlUntil)&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();return}
   if(gesture.active||viewport.contains(e.target)){e.preventDefault();e.stopImmediatePropagation();const i=cellOf(e.target);if(!gesture.active&&active()&&i!==null&&e.detail===0&&!e.pointerType&&performance.now()-lastPointer>500)onTap(i)}
  },true);
  viewport.addEventListener('keydown',e=>{if(!active()||gesture.active)return;const i=cellOf(e.target);if(i!==null&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!e.repeat)onTap(i)}});
  viewport.addEventListener('wheel',e=>{if(!active())return;e.preventDefault();gesture.invalidate();zoom(Math.exp(-e.deltaY*.002),pos(e))},{passive:false});
  dialog.addEventListener('cancel',e=>{e.preventDefault();if(active()&&!gesture.active)onClose()});
  fitButton.onclick=()=>{if(active()&&!gesture.active)fit()};minus.onclick=()=>{if(active()&&!gesture.active)zoom(1/1.25)};plus.onclick=()=>{if(active()&&!gesture.active)zoom(1.25)};
- return {open,close,render,get gesturing(){return gesture.active}};
+ return {open,close,render,get gesturing(){return gesture.active||controlBlocked}};
 }

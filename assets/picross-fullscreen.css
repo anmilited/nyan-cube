@@ -50,3 +50,5 @@ html.picross-open,html.picross-open body{overflow:hidden;overscroll-behavior:non
 #picross .smart-panel.shake{animation:none}
 @keyframes smart-bomb{50%{box-shadow:inset 0 0 0 4px #e77b6d}}
 @media(prefers-reduced-motion:reduce){#picross .smart-panel.shake #pic-viewport{animation:none}}
+
+@media(max-height:480px) and (orientation:landscape){#picross .smart-controls{flex-wrap:nowrap}#picross .smart-controls button{flex:1 1 0;min-width:0}#picross #pic-zoom-label{min-width:32px}#picross #maou-pic-tools{flex-wrap:nowrap}}
