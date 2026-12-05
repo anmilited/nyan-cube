@@ -16,9 +16,11 @@ html.picross-open,html.picross-open body{overflow:hidden;overscroll-behavior:non
 #picross #pic-grid{display:grid;gap:0;justify-content:start;align-items:stretch;padding:0}
 #picross #pic-row-track,#picross #pic-col-track{display:flex}
 #picross #pic-row-track{flex-direction:column}
-#picross .smart-clue{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:0;background:#eddbc3;color:#684533;font-size:16px;font-weight:850;border:0;border-right:1px solid #bba184;border-bottom:1px solid #bba184;line-height:1;white-space:nowrap}
-#picross .smart-row{padding:0 4px}#picross .smart-row span{min-width:25px;text-align:center}
-#picross .smart-col{flex-direction:column;padding:4px 0}#picross .smart-col span{min-height:21px;display:grid;place-items:center}
+#picross .smart-clue{box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:flex-end;gap:var(--hint-gap,3px);background:#eddbc3;color:#684533;font-size:16px;font-weight:850;border:0;border-right:1px solid #bba184;border-bottom:1px solid #bba184;line-height:1;white-space:nowrap}
+#picross .smart-row{padding:0 var(--hint-padding,5px)}
+#picross .smart-col{flex-direction:column;padding:var(--hint-padding,5px) 0}
+#picross .smart-hint-chip{box-sizing:border-box;flex:none;display:grid;place-items:center;border:1px solid #b9926f;border-radius:6px;background:#fffaf0;color:#593b2b;font-size:16px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;pointer-events:none;text-shadow:none}
+.maou-theme #picross .smart-hint-chip{background:#f5e1b8;border-color:#c6a36f;color:#422d4a}
 #picross #pic-grid button.smart-cell{width:40px;height:40px;min-width:0;min-height:0;padding:0;border:0;border-right:1px solid #c5aa8e;border-bottom:1px solid #c5aa8e;border-radius:0;box-shadow:none;background:#fffdf3;color:#80563c;font-size:22px;line-height:1}
 #picross #pic-grid button.filled{background:#ac7955;color:#fff1d4}
 #picross #pic-grid button.tentative{background:#f1d3ff;color:#67337f;outline:2px solid #bf73d0;outline-offset:-3px}

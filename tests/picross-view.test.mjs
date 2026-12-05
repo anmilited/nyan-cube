@@ -1,4 +1,4 @@
-import {metrics,limits,layout,reanchor,createGesture} from '../picross-view.mjs';
+import {metrics,limits,layout,reanchor,createGesture,HINT_CHIP,hintChipWidth,hintRunExtent,appendHintChips} from '../picross-view.mjs';
 function assert(ok,label){if(!ok)throw Error(label)}
 export function testPicrossView(){
  let fitCases=0,anchorCases=0;
@@ -27,6 +27,21 @@ export function testPicrossView(){
  g.down(6,p(0,0),7);t=700;g.up(6,p(0,0),7);assert(taps.length===1,'long press');
  g.down(6,p(0,0),7);g.up(6,p(0,0),8);assert(taps.length===1,'wrong cell');
  g.down(6,p(0,0),7);g.up(6,p(0,0),7);assert(taps.join()==='3,7','fresh tap');
- return {fitCases,anchorCases,gestureTests:true};
+ let chipCases=0;
+ for(const values of [[12],[1,2],[1,12],[12,1],[15],[0],[1,1,1,1,1,1,1,1],[10,1,2]]){
+  const original=JSON.stringify(values),parent={children:[],append(chip){this.children.push(chip)}};
+  appendHintChips(parent,values,()=>({style:{}}));
+  assert(parent.children.length===values.length,'one chip per run');
+  assert(parent.children.every((c,i)=>c.className==='smart-hint-chip'&&c.textContent===String(values[i])&&parseFloat(c.style.width)===hintChipWidth(values[i])&&parseFloat(c.style.height)===HINT_CHIP.height),'chip labels and geometry');
+  assert(JSON.stringify(values)===original,'hint values untouched');
+  const c=HINT_CHIP;
+  assert(hintRunExtent(values)===parent.children.reduce((s,v)=>s+parseFloat(v.style.width),0)+(values.length-1)*c.gap+2*c.padding+c.border,'row width');
+  assert(hintRunExtent(values,true)===values.length*c.height+(values.length-1)*c.gap+2*c.padding+c.border,'column height');
+  assert(parent.children.every(v=>parseFloat(v.style.width)<=40-2.5),'column fits major divider');chipCases++;
+ }
+ const mixed={rows:[[12],[1,2],[1,12]],cols:[[12],[1,2],[1,12]]},m=metrics(15,mixed);
+ assert(m.left>=hintRunExtent([1,12])&&m.top>=hintRunExtent([1,12],true),'mixed double-digit metrics');
+ assert(hintChipWidth(12)>hintChipWidth(1)&&hintRunExtent([12])<hintRunExtent([1,2]),'distinguish 12 and 1 2');
+ return {fitCases,anchorCases,chipCases,gestureTests:true};
 }
 console.log(testPicrossView());

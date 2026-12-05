@@ -1,8 +1,21 @@
 // Picross viewport only. No game state, storage, solution or bomb access.
 export const CELL=40;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// One run = one chip. Keep dimension math and rendered geometry in sync.
+export const HINT_CHIP={single:24,double:34,height:22,gap:3,padding:5,border:2};
+export function hintChipWidth(value){return String(value).length>1?HINT_CHIP.double:HINT_CHIP.single}
+export function hintRunExtent(values,vertical=false){
+ const count=values.length,c=HINT_CHIP;
+ return (vertical?count*c.height:values.reduce((sum,v)=>sum+hintChipWidth(v),0))+Math.max(0,count-1)*c.gap+2*c.padding+c.border;
+}
 export function metrics(n,hints){
- return {n,left:Math.max(1,...hints.rows.map(v=>v.length))*25+10,top:Math.max(1,...hints.cols.map(v=>v.length))*21+10,side:n*CELL};
+ return {n,left:Math.max(hintRunExtent([0]),...hints.rows.map(v=>hintRunExtent(v))),top:Math.max(hintRunExtent([0],true),...hints.cols.map(v=>hintRunExtent(v,true))),side:n*CELL};
+}
+export function appendHintChips(parent,values,create=()=>document.createElement('span')){
+ for(const v of values){
+  const chip=create();chip.className='smart-hint-chip';chip.textContent=String(v);
+  chip.style.width=hintChipWidth(v)+'px';chip.style.height=HINT_CHIP.height+'px';parent.append(chip);
+ }
 }
 export function limits(m,w,h){
  const fit=Math.max(.0001,Math.min(w/(m.left+m.side),h/(m.top+m.side),1.6));
@@ -85,7 +98,8 @@ export function createPicrossView({dialog,viewport,grid,rowTrack,colTrack,corner
   model=metrics(n,hints);const m=model;grid.replaceChildren();rowTrack.replaceChildren();colTrack.replaceChildren();buttons=[];
   grid.style.width=m.side+'px';grid.style.height=m.side+'px';grid.style.gridTemplateColumns='repeat('+n+','+CELL+'px)';grid.style.gridTemplateRows='repeat('+n+','+CELL+'px)';
   rowTrack.style.width=m.left+'px';rowTrack.style.height=m.side+'px';colTrack.style.width=m.side+'px';colTrack.style.height=m.top+'px';
-  const clue=(values,vertical,i)=>{const e=document.createElement('div');e.className='smart-clue '+(vertical?'smart-col':'smart-row')+(n>=10&&(i+1)%5===0?' major':'');e.style[vertical?'width':'height']=CELL+'px';e.style[vertical?'height':'width']=(vertical?m.top:m.left)+'px';for(const v of values){const t=document.createElement('span');t.textContent=String(v);e.append(t)}return e};
+  for(const track of [rowTrack,colTrack]){track.style.setProperty('--hint-gap',HINT_CHIP.gap+'px');track.style.setProperty('--hint-padding',HINT_CHIP.padding+'px')}
+  const clue=(values,vertical,i)=>{const e=document.createElement('div');e.className='smart-clue '+(vertical?'smart-col':'smart-row')+(n>=10&&(i+1)%5===0?' major':'');e.style[vertical?'width':'height']=CELL+'px';e.style[vertical?'height':'width']=(vertical?m.top:m.left)+'px';appendHintChips(e,values);return e};
   hints.rows.forEach((v,i)=>rowTrack.append(clue(v,false,i)));hints.cols.forEach((v,i)=>colTrack.append(clue(v,true,i)));
   for(let i=0;i<n*n;i++){const b=document.createElement('button');b.type='button';b.dataset.picCell=String(i);b.className='smart-cell'+(n>=10&&(i%n+1)%5===0?' major-r':'')+(n>=10&&(Math.floor(i/n)+1)%5===0?' major-b':'');b.setAttribute('aria-label',(Math.floor(i/n)+1)+'行 '+(i%n+1)+'列');grid.append(b);buttons.push(b)}
   corner.textContent=n+'×'+n;
