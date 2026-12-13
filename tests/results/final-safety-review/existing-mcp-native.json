@@ -1,0 +1,344 @@
+{
+  "node": "v22.22.0",
+  "synthetic": true,
+  "network": "none",
+  "results": [
+    {
+      "id": "T01",
+      "name": "strict validator rejects promises and invalid archives",
+      "status": "PASS"
+    },
+    {
+      "id": "T02",
+      "name": "legacy clear scoped dirty and remote midpoint archive but no adoption",
+      "status": "PASS"
+    },
+    {
+      "id": "T03",
+      "name": "higher remote revision cannot beat a clear",
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "name": "clear locations bitmask 1",
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "name": "clear locations bitmask 2",
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "name": "clear locations bitmask 3",
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "name": "clear locations bitmask 4",
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "name": "clear locations bitmask 5",
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "name": "clear locations bitmask 6",
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "name": "clear locations bitmask 7",
+      "status": "PASS"
+    },
+    {
+      "id": "T05",
+      "name": "seed is not silently adopted",
+      "status": "PASS"
+    },
+    {
+      "id": "T05",
+      "name": "generator is not silently adopted",
+      "status": "PASS"
+    },
+    {
+      "id": "T05",
+      "name": "owner is not silently adopted",
+      "status": "PASS"
+    },
+    {
+      "id": "T05",
+      "name": "guest is not silently adopted",
+      "status": "PASS"
+    },
+    {
+      "id": "T05",
+      "name": "different ID is not silently adopted",
+      "status": "PASS"
+    },
+    {
+      "id": "T05",
+      "name": "different completion is not silently adopted",
+      "status": "PASS"
+    },
+    {
+      "id": "T06",
+      "name": "official codec plain packed malformed checksums and limits",
+      "status": "PASS"
+    },
+    {
+      "id": "T07",
+      "name": "real engine replay generator 1",
+      "status": "PASS"
+    },
+    {
+      "id": "T07",
+      "name": "real engine replay generator 2",
+      "status": "PASS"
+    },
+    {
+      "id": "T07",
+      "name": "legacy failure marker is retained but not assigned to UID",
+      "status": "PASS"
+    },
+    {
+      "id": "T08",
+      "name": "reversible position and unconfirmed picross do not cause rollback rejection",
+      "status": "PASS"
+    },
+    {
+      "id": "T08",
+      "name": "irreversible screws and locks and paw revision cannot regress",
+      "status": "PASS"
+    },
+    {
+      "id": "T08",
+      "name": "paw consume revive reward and failed marker forward",
+      "status": "PASS"
+    },
+    {
+      "id": "T09",
+      "name": "semantic duplicate retains original bytes; conflicts are quarantined",
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "name": "final gate new",
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "name": "final gate seed",
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "name": "final gate restart",
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "name": "final gate failed-retry",
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "name": "final gate auto-resume",
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "name": "final gate direct-save",
+      "status": "PASS"
+    },
+    {
+      "id": "T11",
+      "name": "archive quota blocks replacement",
+      "status": "PASS"
+    },
+    {
+      "id": "T11",
+      "name": "archive noop blocks replacement",
+      "status": "PASS"
+    },
+    {
+      "id": "T11",
+      "name": "archive mismatch blocks replacement",
+      "status": "PASS"
+    },
+    {
+      "id": "T12",
+      "name": "termination at PREPARED then restart",
+      "status": "PASS"
+    },
+    {
+      "id": "T12",
+      "name": "termination at ARCHIVED then restart",
+      "status": "PASS"
+    },
+    {
+      "id": "T12",
+      "name": "termination at APPLIED then restart",
+      "status": "PASS"
+    },
+    {
+      "id": "T12",
+      "name": "termination at VERIFIED then restart",
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "name": "unconfirmed remote offline",
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "name": "unconfirmed remote unavailable",
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "name": "unconfirmed remote changed_retry",
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "name": "unconfirmed remote conflict",
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "name": "unconfirmed remote CLOUD_HTTP_401",
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "name": "unconfirmed remote CLOUD_HTTP_403",
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "name": "unconfirmed remote timeout",
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "name": "dirty blocks adoption",
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "name": "barriers blocks adoption",
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "name": "pending blocks adoption",
+      "status": "PASS"
+    },
+    {
+      "id": "T14",
+      "name": "no lock auth switch double prepare and third party change",
+      "status": "PASS"
+    },
+    {
+      "id": "T15",
+      "name": "rollback retains clear and quarantines forward-breaking before",
+      "status": "PASS"
+    },
+    {
+      "id": "T15",
+      "name": "rollback newly created target to null and reject third party",
+      "status": "PASS"
+    },
+    {
+      "id": "T15",
+      "name": "quota during rollback leaves journal before and after",
+      "status": "PASS"
+    },
+    {
+      "id": "T17",
+      "name": "mock recovery reconcile new run save restart history roundtrip",
+      "status": "PASS"
+    },
+    {
+      "id": "T20",
+      "name": "other slots untouched validators and settings records tutorial",
+      "status": "PASS"
+    },
+    {
+      "id": "T23",
+      "name": "backup roundtrip official formats invalid owners and injected strings",
+      "status": "PASS"
+    },
+    {
+      "id": "T24",
+      "name": "mandatory preflight blocks hydrate flush edit and accept bypass",
+      "status": "PASS"
+    },
+    {
+      "id": "T24",
+      "name": "SDK missing read-only inspection fails closed before hydrate",
+      "status": "PASS"
+    },
+    {
+      "id": "T24",
+      "name": "snapshot is durable before inspect and remote races reject",
+      "status": "PASS"
+    },
+    {
+      "id": "T24",
+      "name": "clean confirmed store archives clear then allows authorized new run",
+      "status": "PASS"
+    },
+    {
+      "id": "T12",
+      "name": "every durable write boundary survives crash and restart",
+      "status": "PASS"
+    },
+    {
+      "id": "T14",
+      "name": "busy lock and corrupt operation identity reject writes",
+      "status": "PASS"
+    },
+    {
+      "id": "T24",
+      "name": "authorized cloud run survives restart with stale archived legacy clear",
+      "status": "PASS"
+    },
+    {
+      "id": "T24",
+      "name": "post-hydrate changed payload is blocked without active adoption or stage",
+      "status": "PASS"
+    },
+    {
+      "id": "T07",
+      "name": "cleared color seals and opened picross must match actual definitions",
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "name": "owned failure marker permits explicit fresh challenge with new ID",
+      "status": "PASS"
+    },
+    {
+      "id": "T24",
+      "name": "raw legacy change after preparation blocks both editing and flushing",
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "name": "all 19 clear/midpoint/missing arrangements preserve bytes and prevent regression",
+      "status": "PASS"
+    },
+    {
+      "id": "T24",
+      "name": "read-only navigation suspends timers edits prepare and every flush",
+      "status": "PASS"
+    }
+  ],
+  "passed": 67,
+  "failed": 0
+}

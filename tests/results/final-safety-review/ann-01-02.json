@@ -1,0 +1,153 @@
+{
+  "node": "v22.22.0",
+  "synthetic": true,
+  "results": [
+    {
+      "id": "ANN-01",
+      "name": "after null refused before journal or original mutation",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-01",
+      "name": "legacy deletion journal cannot resume at PREPARED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-01",
+      "name": "legacy deletion journal cannot resume at ARCHIVED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-01",
+      "name": "legacy deletion journal cannot resume at APPLIED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-01",
+      "name": "legacy deletion journal cannot resume at VERIFIED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-01",
+      "name": "authorized rollback of a created target uses separate removal only",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at journal:PREPARED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at journal:ARCHIVED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at legacy:write",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at journal:LEGACY_APPLIED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at scoped:write",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at journal:SCOPED_APPLIED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at cloud:write",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at journal:CLOUD_APPLIED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at journal:VERIFIED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "every durable storage boundary restarts without lost originals or duplicate cloud write",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "lost cloud acknowledgement resumes exact operation without resend",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "offline cloud is never confirmed and does not enable new challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "new challenge interruption retains one planned ID at journal:PREPARED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "new challenge interruption retains one planned ID at legacy:write",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "new challenge interruption retains one planned ID at scoped:write",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "new challenge interruption retains one planned ID at cloud:write",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "new challenge interruption retains one planned ID at journal:VERIFIED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "no new operation can bypass an incomplete parent even if locals match",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "third party cloud or local change is not overwritten",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "lock loss and auth switch stop at asynchronous cloud boundary",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "normal entry and final-save gates cannot bypass a partial three-region operation",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-01",
+      "name": "malformed three-region deletion proposal is rejected without mutation",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "a changed operation journal is not overwritten after asynchronous validation",
+      "status": "PASS"
+    }
+  ],
+  "passed": 29,
+  "failed": 0
+}

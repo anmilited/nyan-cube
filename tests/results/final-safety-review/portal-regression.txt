@@ -1,0 +1,33 @@
+✔ six legacy formats and ownership allowlist (13.114358ms)
+✔ bulk migration imports only empty slots, repeat safe, protects existing data (5.200968ms)
+✔ shared receipts are UID-bound, snapshot-specific and never certify blocked data (14.10333ms)
+✔ bounded history keeps recent time bands and deduplicates acknowledged revisions (30.326366ms)
+✔ validations, terminal records, owner scope, export integrity and summary privacy (2.731717ms)
+✔ confirmed saves only, lost ack, no extra transport requests and failed history cannot block sync (6.313505ms)
+✔ remote adoption captures old and new confirmed base but not pending conflict (2.282114ms)
+✔ ranking catalog and rule match four new metrics; other 51 preserved (7.142156ms)
+✔ only 29 current-UID allowlisted keys (0.963011ms)
+✔ metadata match is not inferred without remote read (3.673175ms)
+✔ pending, conflict and lost acknowledgement are distinct (0.520788ms)
+✔ invalid/missing/unavailable local and remote are not healthy (0.754269ms)
+✔ compressed advanced envelope and report redaction (11.434839ms)
+✔ local journal, device handoff, conflict and explicit remote choice (8.398305ms)
+✔ lost ack, tombstone and stale resurrection refusal (1.540806ms)
+✔ offline, dedupe, throttle, failed write and stale tokens (8.05114ms)
+✔ rules and SDK enumerate identical slots; no parent read grant (11.510194ms)
+✔ lossless local envelope compression with Unicode and corruption protection (58.595704ms)
+✔ same-UID raw backup restore is non-overwriting and idempotent (5.133629ms)
+✔ backup quota failure rolls back only newly restored keys (0.419875ms)
+✔ terminal waits for associated result confirmation (9.385004ms)
+✔ MCP read-only inspection never clears pending or writes transport/history (2.430276ms)
+✔ MCP offline and changing remote are not an empty confirmed save (2.478637ms)
+✔ individual cube diagnostic links do not launch game; receipts and BETA_PENDING retained (1.674164ms)
+✔ actual portal owner assertion observes auth switches synchronously (3.457684ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 404.461163

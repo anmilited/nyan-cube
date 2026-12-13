@@ -1,0 +1,87 @@
+{
+  "dateJST": "2026-12-13",
+  "repos": {
+    "cube": {
+      "base": "c53ad55b8d59d84022f35aa74246e944a723eeaa",
+      "main": "ba3d2432dbe33b7438f56ec8a2faceddcc0b5ec8",
+      "pages": {
+        "build_type": "legacy",
+        "source": {
+          "branch": "main",
+          "path": "/"
+        }
+      },
+      "recentDeployments": [
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        }
+      ],
+      "inheritedEvidenceFilesUnchanged": 23
+    },
+    "portal": {
+      "base": "729f423baefe7b86703d2ae175c1d8ebc8d64f47",
+      "main": "ce70b476cacffbf04835af29c92693e0bc2cbbe2",
+      "pages": {
+        "build_type": "legacy",
+        "source": {
+          "branch": "main",
+          "path": "/"
+        }
+      },
+      "recentDeployments": [
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        }
+      ],
+      "inheritedEvidenceFilesUnchanged": 0
+    }
+  },
+  "prohibitedActions": {
+    "mainIntegration": 0,
+    "deploymentCommands": 0,
+    "realFirebaseWrites": 0,
+    "realRankingWrites": 0,
+    "realPlayerRecovery": 0,
+    "realPlayerDataUsed": 0,
+    "realPlayerDataCommitted": 0
+  },
+  "portalRulesBulkReceiptsRankingUnchanged": true,
+  "galaxy": {
+    "sha": "aeb21c5fa801d2d482926fe171902c113a50231f",
+    "clean": true
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "dateJST": "2026-12-13",
+  "cubeSourceSHA": "4d318837b855acc269b08d09a3ce5fd67c33839d",
+  "portalSourceSHA": "b666a3b3560c77bd8a1b67eda47970e9fb829e24",
+  "decision": "NEXUS decides final acceptance and production approval",
+  "syntheticOnly": true,
+  "suites": [
+    {
+      "name": "ann-01-02",
+      "passed": 29,
+      "failed": 0,
+      "sha256": "e3d166f203378fbefee3d14adb307e67895ff2cfbb1ea1818c7b1e0212e30c99"
+    },
+    {
+      "name": "ann-03-store",
+      "passed": 26,
+      "failed": 0,
+      "sha256": "3915a6a49b40d6091c04e9e07d5233af117ca72e4844360dc1e2733ce30c7fc1"
+    },
+    {
+      "name": "ann-03-core",
+      "passed": 53,
+      "failed": 0,
+      "sha256": "4ba71d83ef1a96ae0be1d71efc9bc6adc3a69a004a2bc63af4a62092dafadb1e"
+    },
+    {
+      "name": "ann-browser-chromium",
+      "passed": 10,
+      "failed": 0,
+      "sha256": "18bf0d659b3dab60e1de78e008673dff7f903ea9fc0629f54e0e53197f2af957"
+    },
+    {
+      "name": "existing-mcp-native",
+      "passed": 67,
+      "failed": 0,
+      "sha256": "de4a76344952df9d53d626a7c777c39de680b2287204d690041a1afeeb461a97"
+    },
+    {
+      "name": "existing-mcp-browser",
+      "passed": 21,
+      "failed": 0,
+      "sha256": "8c082bde58068e5f37249baf3f91e8edf36b3b4916ba76aa00b4b5afd4eafd00"
+    }
+  ],
+  "legacyCorePassed": 19,
+  "portalRegressionPassed": 25,
+  "unverified": [
+    {
+      "name": "Firebase Rules Emulator",
+      "reason": "Artifact download denied 403; test body not run"
+    },
+    {
+      "name": "WebKit",
+      "reason": "Browser installation denied 403; tests not run"
+    },
+    {
+      "name": "iPhone Safari",
+      "reason": "Manual plan supplied; device test not performed"
+    }
+  ],
+  "realFirebaseWrites": 0,
+  "realRankingWrites": 0,
+  "realPlayerDataUsed": false
+}

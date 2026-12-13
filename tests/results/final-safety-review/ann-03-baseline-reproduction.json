@@ -1,0 +1,15 @@
+{
+  "baseSHA": "729f423baefe7b86703d2ae175c1d8ebc8d64f47",
+  "syntheticOnly": true,
+  "defect": "ANN-03",
+  "result": {
+    "outcome": {
+      "ok": false,
+      "error": "Lock broken by another request with the 'steal' option."
+    },
+    "puts": 1,
+    "pending": false,
+    "attempted": false,
+    "operationId": "3cdd5350-5ce3-4da4-b643-9546499043cd"
+  }
+}

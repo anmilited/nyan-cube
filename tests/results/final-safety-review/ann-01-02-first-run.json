@@ -1,0 +1,152 @@
+{
+  "node": "v22.22.0",
+  "synthetic": true,
+  "results": [
+    {
+      "id": "ANN-01",
+      "name": "after null refused before journal or original mutation",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-01",
+      "name": "legacy deletion journal cannot resume at PREPARED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-01",
+      "name": "legacy deletion journal cannot resume at ARCHIVED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-01",
+      "name": "legacy deletion journal cannot resume at APPLIED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-01",
+      "name": "legacy deletion journal cannot resume at VERIFIED",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-01",
+      "name": "authorized rollback of a created target uses separate removal only",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at journal:PREPARED",
+      "status": "FAIL",
+      "error": "TypeError: Cannot read properties of undefined (reading 'resultId')\n    at file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:1129\n    at async test (file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:10:54)\n    at async file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:194"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at journal:ARCHIVED",
+      "status": "FAIL",
+      "error": "TypeError: Cannot read properties of undefined (reading 'resultId')\n    at file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:1129\n    at async test (file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:10:54)\n    at async file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:194"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at legacy:write",
+      "status": "FAIL",
+      "error": "TypeError: Cannot read properties of undefined (reading 'resultId')\n    at file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:1129\n    at async test (file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:10:54)\n    at async file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:194"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at journal:LEGACY_APPLIED",
+      "status": "FAIL",
+      "error": "TypeError: Cannot read properties of undefined (reading 'resultId')\n    at file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:1129\n    at async test (file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:10:54)\n    at async file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:194"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at scoped:write",
+      "status": "FAIL",
+      "error": "TypeError: Cannot read properties of undefined (reading 'resultId')\n    at file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:1129\n    at async test (file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:10:54)\n    at async file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:194"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at journal:SCOPED_APPLIED",
+      "status": "FAIL",
+      "error": "TypeError: Cannot read properties of undefined (reading 'resultId')\n    at file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:1129\n    at async test (file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:10:54)\n    at async file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:194"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at cloud:write",
+      "status": "FAIL",
+      "error": "TypeError: Cannot read properties of undefined (reading 'resultId')\n    at file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:1129\n    at async test (file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:10:54)\n    at async file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:194"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at journal:CLOUD_APPLIED",
+      "status": "FAIL",
+      "error": "TypeError: Cannot read properties of undefined (reading 'resultId')\n    at file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:1129\n    at async test (file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:10:54)\n    at async file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:194"
+    },
+    {
+      "id": "ANN-02",
+      "name": "three-region interruption at journal:VERIFIED",
+      "status": "FAIL",
+      "error": "TypeError: Cannot read properties of undefined (reading 'resultId')\n    at file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:1129\n    at async test (file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:10:54)\n    at async file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:20:194"
+    },
+    {
+      "id": "ANN-02",
+      "name": "every durable storage boundary restarts without lost originals or duplicate cloud write",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "lost cloud acknowledgement resumes exact operation without resend",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "offline cloud is never confirmed and does not enable new challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "new challenge interruption retains one planned ID at journal:PREPARED",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /synthetic termination/. Input:\n\n'CUBE_RUN'\n\n    at file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:24:620\n    at async test (file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:10:54)\n    at async file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:24:101"
+    },
+    {
+      "id": "ANN-02",
+      "name": "new challenge interruption retains one planned ID at legacy:write",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /synthetic termination/. Input:\n\n'CUBE_RUN'\n\n    at file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:24:620\n    at async test (file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:10:54)\n    at async file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:24:101"
+    },
+    {
+      "id": "ANN-02",
+      "name": "new challenge interruption retains one planned ID at scoped:write",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /synthetic termination/. Input:\n\n'CUBE_RUN'\n\n    at file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:24:620\n    at async test (file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:10:54)\n    at async file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:24:101"
+    },
+    {
+      "id": "ANN-02",
+      "name": "new challenge interruption retains one planned ID at cloud:write",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /synthetic termination/. Input:\n\n'CUBE_RUN'\n\n    at file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:24:620\n    at async test (file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:10:54)\n    at async file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:24:101"
+    },
+    {
+      "id": "ANN-02",
+      "name": "new challenge interruption retains one planned ID at journal:VERIFIED",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /synthetic termination/. Input:\n\n'CUBE_RUN'\n\n    at file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:24:620\n    at async test (file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:10:54)\n    at async file:///workspace/nyan-cube/tests/mcp-final-safety.test.mjs:24:101"
+    },
+    {
+      "id": "ANN-02",
+      "name": "no new operation can bypass an incomplete parent even if locals match",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "third party cloud or local change is not overwritten",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "lock loss and auth switch stop at asynchronous cloud boundary",
+      "status": "PASS"
+    }
+  ],
+  "passed": 12,
+  "failed": 14
+}

@@ -1,0 +1,208 @@
+{
+  "cubeBase": "c53ad55b8d59d84022f35aa74246e944a723eeaa",
+  "cubeImplementation": "4d318837b855acc269b08d09a3ce5fd67c33839d",
+  "portalBase": "729f423baefe7b86703d2ae175c1d8ebc8d64f47",
+  "portalImplementation": "b666a3b3560c77bd8a1b67eda47970e9fb829e24",
+  "portalDelivery": "b1507fefe8e4cc8dfe1f9aaea6df79350235cd6e",
+  "cubeFiles": [
+    {
+      "file": "MCP_1_5_FINAL_SAFETY_REVIEW.md",
+      "reason": "NEXUS review handoff"
+    },
+    {
+      "file": "MCP_1_5_IPHONE_SAFARI_TEST_PLAN.md",
+      "reason": "iPhone Safari manual test plan"
+    },
+    {
+      "file": "cloud-advanced-preview.mjs",
+      "reason": "Guards at asynchronous boundaries and protected SDK capability"
+    },
+    {
+      "file": "index.html",
+      "reason": "Invalidate native session lease and stop Maou ranking continuation after loss"
+    },
+    {
+      "file": "maou-protection.mjs",
+      "reason": "Integrate recovery and final-save safety gates"
+    },
+    {
+      "file": "maou-recovery-coordinator.mjs",
+      "reason": "One durable three-region operation and shared incomplete-operation gate"
+    },
+    {
+      "file": "maou-recovery-state.mjs",
+      "reason": "One durable three-region operation and shared incomplete-operation gate"
+    },
+    {
+      "file": "maou-recovery-transaction.mjs",
+      "reason": "Reject after:null, separate rollback removal, journal CAS and lock lifetime"
+    },
+    {
+      "file": "maou-recovery-ui.mjs",
+      "reason": "Integrate recovery and final-save safety gates"
+    },
+    {
+      "file": "scripts/serve-mcp-safety.mjs",
+      "reason": "Synthetic-only regression, browser or manual QA tooling"
+    },
+    {
+      "file": "tests/mcp-browser.test.mjs",
+      "reason": "Synthetic-only regression, browser or manual QA tooling"
+    },
+    {
+      "file": "tests/mcp-final-safety-browser.test.mjs",
+      "reason": "Synthetic-only regression, browser or manual QA tooling"
+    },
+    {
+      "file": "tests/mcp-final-safety.test.mjs",
+      "reason": "Synthetic-only regression, browser or manual QA tooling"
+    },
+    {
+      "file": "tests/mcp-final-sync.test.mjs",
+      "reason": "Synthetic-only regression, browser or manual QA tooling"
+    },
+    {
+      "file": "tests/mcp-regression.test.mjs",
+      "reason": "Synthetic-only regression, browser or manual QA tooling"
+    },
+    {
+      "file": "tests/mcp-safari-sdk-probe.mjs",
+      "reason": "Synthetic-only regression, browser or manual QA tooling"
+    },
+    {
+      "file": "tests/mcp-safety-server.mjs",
+      "reason": "Synthetic-only regression, browser or manual QA tooling"
+    },
+    {
+      "file": "tests/results/final-safety-review/ann-01-02-first-run.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/ann-01-02.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/ann-01-baseline-reproduction.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/ann-03-baseline-reproduction.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/ann-03-core.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/ann-03-store.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/ann-browser-chromium.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/change-manifest.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/existing-mcp-browser.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/existing-mcp-native.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/existing-source-audit.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/existing-ui/completed-view-390.png",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/existing-ui/history-390.png",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/existing-ui/recovery-320.png",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/existing-ui/recovery-375.png",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/existing-ui/recovery-390.png",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/existing-ui/recovery-430.png",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/existing-ui/recovery-768.png",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/fixed-cube-commands.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/fixed-portal-regression.txt",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/fixed-source-verification.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/portal-emulator.txt",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/portal-first-run.txt",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/portal-regression.txt",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/release-safety.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/retest-history.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/safari-harness-chromium-smoke.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/screenshots/ann-02-interrupted-390.png",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/screenshots/ann-02-verified-390.png",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/summary.json",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    },
+    {
+      "file": "tests/results/final-safety-review/webkit-install.txt",
+      "reason": "Synthetic test results, reproduction, readback, screenshots or safety audit"
+    }
+  ],
+  "portalFiles": [
+    "MCP_1_5_FINAL_SAFETY_REVIEW.md",
+    "cloud-save-core.mjs",
+    "cloud-save-sdk.js",
+    "tests/mcp-async-safety.test.mjs",
+    "tests/results/mcp-async-safety.json"
+  ]
+}

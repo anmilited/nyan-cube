@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: six legacy formats and ownership allowlist
+ok 1 - six legacy formats and ownership allowlist
+  ---
+  duration_ms: 7.939849
+  type: 'test'
+  ...
+# Subtest: bulk migration imports only empty slots, repeat safe, protects existing data
+ok 2 - bulk migration imports only empty slots, repeat safe, protects existing data
+  ---
+  duration_ms: 5.1714
+  type: 'test'
+  ...
+# Subtest: shared receipts are UID-bound, snapshot-specific and never certify blocked data
+ok 3 - shared receipts are UID-bound, snapshot-specific and never certify blocked data
+  ---
+  duration_ms: 17.257666
+  type: 'test'
+  ...
+# Subtest: bounded history keeps recent time bands and deduplicates acknowledged revisions
+ok 4 - bounded history keeps recent time bands and deduplicates acknowledged revisions
+  ---
+  duration_ms: 14.219493
+  type: 'test'
+  ...
+# Subtest: validations, terminal records, owner scope, export integrity and summary privacy
+ok 5 - validations, terminal records, owner scope, export integrity and summary privacy
+  ---
+  duration_ms: 3.937716
+  type: 'test'
+  ...
+# Subtest: confirmed saves only, lost ack, no extra transport requests and failed history cannot block sync
+ok 6 - confirmed saves only, lost ack, no extra transport requests and failed history cannot block sync
+  ---
+  duration_ms: 9.295797
+  type: 'test'
+  ...
+# Subtest: remote adoption captures old and new confirmed base but not pending conflict
+ok 7 - remote adoption captures old and new confirmed base but not pending conflict
+  ---
+  duration_ms: 2.292535
+  type: 'test'
+  ...
+# Subtest: ranking catalog and rule match four new metrics; other 51 preserved
+ok 8 - ranking catalog and rule match four new metrics; other 51 preserved
+  ---
+  duration_ms: 7.742411
+  type: 'test'
+  ...
+# Subtest: only 29 current-UID allowlisted keys
+ok 9 - only 29 current-UID allowlisted keys
+  ---
+  duration_ms: 0.638486
+  type: 'test'
+  ...
+# Subtest: metadata match is not inferred without remote read
+ok 10 - metadata match is not inferred without remote read
+  ---
+  duration_ms: 2.68561
+  type: 'test'
+  ...
+# Subtest: pending, conflict and lost acknowledgement are distinct
+ok 11 - pending, conflict and lost acknowledgement are distinct
+  ---
+  duration_ms: 1.122019
+  type: 'test'
+  ...
+# Subtest: invalid/missing/unavailable local and remote are not healthy
+ok 12 - invalid/missing/unavailable local and remote are not healthy
+  ---
+  duration_ms: 0.716463
+  type: 'test'
+  ...
+# Subtest: compressed advanced envelope and report redaction
+ok 13 - compressed advanced envelope and report redaction
+  ---
+  duration_ms: 10.448408
+  type: 'test'
+  ...
+# Subtest: local journal, device handoff, conflict and explicit remote choice
+ok 14 - local journal, device handoff, conflict and explicit remote choice
+  ---
+  duration_ms: 8.306539
+  type: 'test'
+  ...
+# Subtest: lost ack, tombstone and stale resurrection refusal
+ok 15 - lost ack, tombstone and stale resurrection refusal
+  ---
+  duration_ms: 2.109604
+  type: 'test'
+  ...
+# Subtest: offline, dedupe, throttle, failed write and stale tokens
+ok 16 - offline, dedupe, throttle, failed write and stale tokens
+  ---
+  duration_ms: 4.601252
+  type: 'test'
+  ...
+# Subtest: rules and SDK enumerate identical slots; no parent read grant
+ok 17 - rules and SDK enumerate identical slots; no parent read grant
+  ---
+  duration_ms: 4.653734
+  type: 'test'
+  ...
+# Subtest: lossless local envelope compression with Unicode and corruption protection
+ok 18 - lossless local envelope compression with Unicode and corruption protection
+  ---
+  duration_ms: 24.753674
+  type: 'test'
+  ...
+# Subtest: same-UID raw backup restore is non-overwriting and idempotent
+ok 19 - same-UID raw backup restore is non-overwriting and idempotent
+  ---
+  duration_ms: 1.985488
+  type: 'test'
+  ...
+# Subtest: backup quota failure rolls back only newly restored keys
+ok 20 - backup quota failure rolls back only newly restored keys
+  ---
+  duration_ms: 0.549945
+  type: 'test'
+  ...
+# Subtest: terminal waits for associated result confirmation
+ok 21 - terminal waits for associated result confirmation
+  ---
+  duration_ms: 11.140963
+  type: 'test'
+  ...
+# Subtest: MCP read-only inspection never clears pending or writes transport/history
+ok 22 - MCP read-only inspection never clears pending or writes transport/history
+  ---
+  duration_ms: 3.408069
+  type: 'test'
+  ...
+# Subtest: MCP offline and changing remote are not an empty confirmed save
+ok 23 - MCP offline and changing remote are not an empty confirmed save
+  ---
+  duration_ms: 2.104389
+  type: 'test'
+  ...
+# Subtest: individual cube diagnostic links do not launch game; receipts and BETA_PENDING retained
+ok 24 - individual cube diagnostic links do not launch game; receipts and BETA_PENDING retained
+  ---
+  duration_ms: 1.345363
+  type: 'test'
+  ...
+# Subtest: actual portal owner assertion observes auth switches synchronously
+ok 25 - actual portal owner assertion observes auth switches synchronously
+  ---
+  duration_ms: 2.692626
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 328.807481

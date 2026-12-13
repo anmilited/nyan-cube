@@ -1,0 +1,14 @@
+{
+  "syntheticOnly": true,
+  "baselineReproductions": [
+    {"id":"ANN-01","sha":"c53ad55b8d59d84022f35aa74246e944a723eeaa","observed":"after:null deleted the current mock save and reached VERIFIED","fixed":"prepare, read and resume reject deletion; legitimate rollback has a separate removal path"},
+    {"id":"ANN-03","sha":"729f423baefe7b86703d2ae175c1d8ebc8d64f47","observed":"native Web Locks steal rejected the request, but the surviving callback issued one synthetic PUT and cleared pending","fixed":"request rejection invalidates the lease, guarded token continuation issues zero PUT and retains pending"}
+  ],
+  "developmentRuns": [
+    {"suite":"ANN-01/02 initial","passed":12,"failed":14,"reason":"Test setup object was confused with the generated fixture; incorrect clear/fresh references","evidence":"ann-01-02-first-run.json"},
+    {"suite":"ANN-01/02 corrected selectors","passed":26,"failed":0,"change":"Correct fixture selection; no protection or expectation relaxation"},
+    {"suite":"ANN-01/02 final","passed":29,"failed":0,"change":"Add normal-route bypass, malformed multi-region proposal, and changed-journal CAS cases"}
+  ],
+  "fixedSourceRuns":{"cube":"4d318837b855acc269b08d09a3ce5fd67c33839d","portal":"b666a3b3560c77bd8a1b67eda47970e9fb829e24","record":"fixed-cube-commands.json and fixed-source-verification.json"},
+  "notRun":["Firebase Rules Emulator: official artifact download denied 403", "WebKit: official browser download denied 403", "iPhone Safari: manual plan created, device test not performed"]
+}

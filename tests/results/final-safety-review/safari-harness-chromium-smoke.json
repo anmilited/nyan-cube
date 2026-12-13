@@ -1,0 +1,11 @@
+{
+  "cubeSHA": "4d318837b855acc269b08d09a3ce5fd67c33839d",
+  "portalSHA": "b666a3b3560c77bd8a1b67eda47970e9fb829e24",
+  "browser": "156.0.8078.79",
+  "scope": "Manual Safari harness verified in Chromium only; not Safari evidence",
+  "syntheticOnly": true,
+  "ready": true,
+  "threeRegionReconcile": true,
+  "errors": [],
+  "external": []
+}

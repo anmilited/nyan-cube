@@ -1,0 +1,9 @@
+{
+  "baseSHA": "c53ad55b8d59d84022f35aa74246e944a723eeaa",
+  "syntheticOnly": true,
+  "defect": "ANN-01",
+  "afterNullAccepted": true,
+  "activeDeleted": true,
+  "stage": "VERIFIED",
+  "historyRetained": true
+}
