@@ -12,7 +12,7 @@
  const prefix=h=>GEN+h.id+':',slot=(h,k)=>prefix(h)+encodeURIComponent(k);
  function keys(){for(let i=0;i<3;i++){const h=head();if(!h)return [];const p=prefix(h),out=nativeKeys().filter(k=>k.startsWith(p)).map(k=>decodeURIComponent(k.slice(p.length))).sort();if(nativeStorage.getItem(HEAD)===h.raw)return out}throw Error('QA_STATE_CHANGED')}
  function read(k){for(let i=0;i<3;i++){const h=head();if(!h)return null;const physical=slot(h,k),value=nativeStorage.getItem(physical);if(nativeStorage.getItem(HEAD)===h.raw)return decode(physical,value)}throw Error('QA_STATE_CHANGED')}
- function get(){for(let i=0;i<3;i++){const h=head();if(!h)return {schema:1,revision:0,data:{}};const data=Object.fromEntries(keys().map(k=>{const physical=slot(h,k);return [k,decode(physical,nativeStorage.getItem(physical))]}).filter(([,v])=>v!==null));if(nativeStorage.getItem(HEAD)===h.raw)return {schema:1,revision:h.revision,data}}throw Error('QA_STATE_CHANGED')}
+ function get(selected=null){for(let i=0;i<3;i++){const h=head();if(!h)return {schema:1,revision:0,data:{}};const data=Object.fromEntries((selected??keys()).map(k=>{const physical=slot(h,k);return [k,decode(physical,nativeStorage.getItem(physical))]}).filter(([,v])=>v!==null));if(nativeStorage.getItem(HEAD)===h.raw)return {schema:1,revision:h.revision,data}}throw Error('QA_STATE_CHANGED')}
  const raw=()=>head()===null?null:JSON.stringify(get());
  function replace(expected,next){
   assertOpen();
@@ -72,7 +72,7 @@
  const realmNonce=location.hash??'';const announce=()=>{if(window.parent&&window.parent!==window)window.parent.postMessage({channel:'mcp-product-qa-frame-v1',nonce:realmNonce,closed,productMockFlag:!!window.__NYAN_MCP_MOCK__},location.origin)};
  if(window.parent&&window.parent!==window){announce();document.addEventListener('DOMContentLoaded',announce);setInterval(announce,1000)}
  nativeAdd('pagehide',shutdown);nativeAdd('pageshow',e=>{if(e.persisted&&closed)location.reload()});
- window.__PRODUCT_QA__=Object.freeze({PREFIX,UID,LEGACY,storage,getState:get,raw,checkpoint:()=>head()?.checkpoint??null,audit:()=>JSON.parse(nativeStorage.getItem(AUDIT)||'[]'),log,
+ window.__PRODUCT_QA__=Object.freeze({PREFIX,UID,LEGACY,storage,getState:()=>get(),selectState:names=>get(names),raw,checkpoint:()=>head()?.checkpoint??null,audit:()=>JSON.parse(nativeStorage.getItem(AUDIT)||'[]'),log,
   session,shutdown,isClosed:()=>closed,
   replace,
   resetDB:()=>{assertOpen();return new Promise((resolve,reject)=>{const r=nativeIDB.deleteDatabase(dbName);r.onsuccess=resolve;r.onerror=r.onblocked=()=>reject(Error('QA_DB_RESET_BLOCKED'))})},

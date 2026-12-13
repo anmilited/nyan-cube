@@ -1,0 +1,37 @@
+{
+  "results": [
+    {
+      "id": "pinned-product-loads-on-separate-https-origin",
+      "status": "PASS"
+    },
+    {
+      "id": "start-maou-through-real-product-buttons",
+      "status": "PASS"
+    },
+    {
+      "id": "real-product-rotation-selection-and-xray",
+      "status": "PASS"
+    },
+    {
+      "id": "pause-resume-retains-challenge-and-progress",
+      "status": "PASS"
+    },
+    {
+      "id": "verified-complete-fixture-read-only-with-no-ranking-send",
+      "status": "PASS"
+    },
+    {
+      "id": "clear-reload-and-real-product-history-navigation-preserve-original",
+      "status": "PASS"
+    },
+    {
+      "id": "three-region-mismatch-blocks-product-without-reversion",
+      "status": "PASS"
+    },
+    {
+      "id": "dedicated-product-recovery-screen-is-read-only-on-public-origin",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

@@ -2,7 +2,7 @@
 
 2026-12-14 JST（2026-12-13着手）。開発ブランチ：`development/mcp-product-integration-qa`。
 
-CEO/NEXUSから前工程のiPhone Safari 23/23合格（2026-12-13 21:18 JST）を受領し、製品画面を使う次工程を構築した。本工程のiPhone Safari実機評価は未実施。最終合格・本番承認はNEXUSが判断する。
+CEO/NEXUSから前工程のiPhone Safari 23/23合格（2026-12-13 21:18 JST）を受領し、製品画面を使う次工程を構築した。本工程のiPhone Safari実機評価は未実施。**現状は配備・実機評価への引継ぎであり、WebKitの全体試験は未合格。**最終合格・本番承認はNEXUSが判断する。
 
 ## 固定入力と変更範囲
 
@@ -11,7 +11,7 @@ CEO/NEXUSから前工程のiPhone Safari 23/23合格（2026-12-13 21:18 JST）�
 - Safari QA：`2349fe47cc12d39c15d2eb9100e478a514672299`
 - 変更は `qa/product-integration/` の新規追加のみ。製品ルート、前工程Safari QA、ポータルrepo、GALAXYを変更しない。main統合・製品デプロイ・実データ操作なし。
 - 38個の固定元ファイルと生成器由来fixtureを原本として保存。製品モジュール・素材は公開コピーもバイト同一。ゲームinline script bodyも同一バイトで外出しする。HTMLのQAホスト生成変更は `public/host-build.json` に宣言。
-- ソースSHA-256と元SHAは `public/manifest.json`。最終成果SHAとGitHub再読結果は提出時の固定SHA・再読記録で特定する。自己参照SHAをファイルに埋め込まない。
+- ソースSHA-256と元SHAは `public/manifest.json`。実行ソースの固定SHAとバイト照合結果は最終の `FIXED_SOURCE_VERIFICATION.json` に示す。途中のチェックポイントfb378b1の再読は履歴として保存し、その後の変更と区別する。最終成果SHAとGitHub再読結果は提出時の固定SHA・再読記録で特定する。自己参照SHAをファイルに埋め込まない。
 
 ## 構築した環境
 
@@ -29,14 +29,18 @@ CEO/NEXUSから前工程のiPhone Safari 23/23合格（2026-12-13 21:18 JST）�
 | --- | --- | --- |
 | Node22.22.0 | 9/9合格 | `results/node.json` |
 | Chromium156 | 22/22合格 | `results/browser-chromium.json` |
-| WebKit26.0 | 同じ実装で再試験中 | 完了後の証跡を別コミットで保存 |
+| WebKit全体（build2248） | 13合格／3失敗／6未実行・未完了 | `results/browser-webkit.json` |
+| WebKit個別（読込・QA初期化・外向き通信） | 3/3合格（全体合格の代用にはしない） | `results/targeted-webkit.json` |
 
 - Nodeは三領域それぞれの更新後中断・再開、全領域確認前の新規挑戦拒否、重複resumeによる書込0、完全クリア原本一致、履歴保持、新規ID、架空UID・seed・キーの境界、原本のバイト一致、私有ファイル非公開を検証。
 - QA画面の終了時に製品の同期保存を一度だけ行い、その画面の模擬認証・書込・通信を失効させ、その画面が取得したQA用ロックだけを解放することをVM試験で確認。終了後の遅延書込・送信を拒否し、他画面のロックを奪わない。
 - UTF-8の複数バイト文字を通信チャンクの境界で分割して送信し、圧縮保存文字列が完全に保持されることも検証。
 - ブラウザーは製品DOMでの開始・回転・選択・透視、中断・再開、完全クリア閲覧、製品の履歴ボタン、不一致時の保護停止、専用復旧画面、操作中断→ページ再読→ブラウザープロセスの正常終了・再起動→復旧再開、新規挑戦、履歴維持、再読時のランキング誤呼出0、JSON保存、幅320/390/430px、QA領域だけの初期化を検証。
 - 別HTTPS originはPlaywright routeでローカルQAへ配送する。公開配備ではない。ブラウザーの外向きリクエスト、未捕捉例外、意図しないHTTPエラーを独立観測する。
+- WebKitはLinuxの実エンジン26.0。ユーザー領域へ用意した共有ライブラリで起動し、Playwrightのホスト依存検査だけを `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1` で省略した。DOM/Canvas・native保存・実通信遮断のassertionを省略していない。
 - Linux Chromium/WebKitはiPhone Safari実機ではない。OSによる強制終了を自動合格にしない。自己申告ボタンは `SELF_REPORTED` としてJSONへ記録し、NEXUS判断と区別。
+
+WebKit全体の最終試験では、復旧再開・原本保持・重複resumeまでは13項目を通過した。新規挑戦後のゲーム表示がタイムアウトし、その後の再読・検証ボタンもタイムアウトしたため3失敗。残る6項目は実行せず、所有する試験プロセスだけを終了した。生の途中結果から未実行を明示して集計したもので、自動全体集計の完了やPASSを主張しない。原因は未特定で、Linux WebKitで観測した停止がiPhoneにも起こるかは未確認。
 
 証跡：`results/node.json`、`results/browser-*.json`、`results/export-*.json`、`results/screenshots/`。試験対象と結果件数は各JSONを正とする。前工程23ケースやEmulator60チェックの証跡は前工程ディレクトリにそのまま継承し、本工程で再実行したものと混同しない。
 
@@ -53,6 +57,8 @@ CEO/NEXUSから前工程のiPhone Safari 23/23合格（2026-12-13 21:18 JST）�
 
 8. WebKitの全体試験の一回ではログに21合格／1失敗が残り（`results/initial-failure/webkit-21-pass-reset-failure.log`）、最後の初期化時に終了iframeのQAロックが残った。QA capabilityに明示的な終了処理を追加し、製品の同期pagehide保存後に模擬認証・書込・通信を失効させて、その画面自身が保持するQA用leaseだけを終了する。製品のロック処理や復旧ガードは変更しない。追加Node境界試験は合格。その後の全体再試験では復旧中断後の画面待機がタイムアウトし、未完了として中断・原記録を保存。該当経路の限定再試験は合格。復旧途中の再読ではゲームを経由せず、QAホストが専用復旧画面を直接開くよう改善した。環境停止をまたいだ試験と終了中の旧プロセスが同じログに書いた試験は未完了として保存し、合格集計に使わない。さらに新規挑戦の遷移で、複製して置き換えたiframeがabout:blankのまま停止する失敗を記録。終了処理は維持したうえで、既存iframeのabout:blankへの遷移完了を待ち、同じiframeで次画面へ進める方式へ変更した。通常遷移と再起動を含む短い新規挑戦プローブは合格したが、全体試験で遷移時の停止が残り、QAパネルが子画面を同期参照していたため、QAパネルのmockフラグ表示を子画面の非同期通知へ分離。送信元・origin・画面ごとのnonceを照合し、未受信をfalseと扱わない。製品のコードや復旧権限は変更しない。非同期通知版の全体試験は21合格／1失敗で、新規挑戦・再読を含む遷移は通過した。残る初期化試験は一時的なtask-finally診断ログが初期化直後に監査へ1件追記するため失敗。診断ログを除去し、初期化の空監査assertionは維持した。最終全体試験の結果は上表とJSONで示す。
 
+9. 固定チェックポイントfb378b1の再読コピーでNodeは9/9だったが、WebKit全体の再試験が復旧中断後の遷移で再び停止したため未完了として保存。QAメトリクスが全journalを含むsnapshotを繰り返し読み出していたため、表示は必要な領域・履歴のキーだけへ限定し、scoped保存の元文字列が同じ場合だけ表示用復号結果を再使用する。復旧操作・JSON出力・明示的な状態検証は全データを読むままとし、元の `assertRecoverySettled` によるjournal検査を追加した。選択読取で使わない値を省略しても全データ検証で破損を検出することをNode試験で確認。製品codec・保存・判定は変更していない。
+
 中断した探索試験を合格として集計しない。初期失敗・中断の原記録は `results/initial-failure/` と `results/attempts.json` に保存。
 
 ## 隔離確認
@@ -66,6 +72,8 @@ CEO/NEXUSから前工程のiPhone Safari 23/23合格（2026-12-13 21:18 JST）�
 ## 配備・未検証
 
 Vercel APIへの通信は可能だが、認証トークン不足の403。配備接続を確認できず、**未配備／実機URL・deployment ID未発行**。`DEPLOY_HANDOFF.md` の新規QAプロジェクト配備だけをNEXUSへ引き継ぐ。
+
+残存未合格：Linux WebKitの長い全体シーケンス（新規挑戦への画面遷移と以降の操作）。個別試験の合格で置き換えない。
 
 未検証：実配備先のfunction packaging・cold start・ヘッダー・URL到達性、iPhone Safariの製品統合操作、native touch pinch、合法ピース移動のCanvas経由自動確認、iPhoneの強制終了・OS再起動、クラウドopt-in経路で未確認保存が残った通常プレイの自動復帰、実Firebase／実ランキング／実観戦（禁止対象）。
 

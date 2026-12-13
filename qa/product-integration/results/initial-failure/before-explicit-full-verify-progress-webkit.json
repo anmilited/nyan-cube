@@ -1,0 +1,21 @@
+{
+  "results": [
+    {
+      "id": "pinned-product-loads-on-separate-https-origin",
+      "status": "PASS"
+    },
+    {
+      "id": "start-maou-through-real-product-buttons",
+      "status": "PASS"
+    },
+    {
+      "id": "real-product-rotation-selection-and-xray",
+      "status": "PASS"
+    },
+    {
+      "id": "pause-resume-retains-challenge-and-progress",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

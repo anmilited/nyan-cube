@@ -1,0 +1,53 @@
+{
+  "dateJST": "2026-12-14",
+  "branch": "development/mcp-product-integration-qa",
+  "status": "HANDOFF_WITH_KNOWN_FAILURES_NOT_DEPLOYED",
+  "bases": {
+    "cube": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+    "portal": "b1507fefe8e4cc8dfe1f9aaea6df79350235cd6e",
+    "safariQA": "2349fe47cc12d39c15d2eb9100e478a514672299"
+  },
+  "sourceReadback": "FIXED_SOURCE_VERIFICATION.json",
+  "tests": {
+    "node": {
+      "passed": 9,
+      "failed": 0
+    },
+    "chromium": {
+      "passed": 22,
+      "failed": 0
+    },
+    "webkitFull": {
+      "passed": 13,
+      "failed": 3,
+      "notRun": 6,
+      "status": "INCOMPLETE_WITH_FAILURES"
+    },
+    "webkitTargeted": {
+      "passed": 3,
+      "failed": 0,
+      "scope": "Initial product load, reset/retest, outgoing-services/browser-error observation only"
+    }
+  },
+  "iPhoneProductQA": "UNVERIFIED",
+  "deployment": {
+    "status": "NOT_DEPLOYED",
+    "authHTTP": 403,
+    "url": null,
+    "deploymentId": null,
+    "projectId": null
+  },
+  "remaining": [
+    "WebKit full new-run transition and following actions unresolved",
+    "iPhone Safari product flow, physical termination/restart, pinch and legal piece translation unverified",
+    "Vercel function packaging/cold start/headers/URL unverified until deployment"
+  ],
+  "safety": {
+    "realPlayerDataUsed": false,
+    "realFirebaseRankingSpectateWrites": false,
+    "mainMerged": false,
+    "productGuardRelaxed": false,
+    "galaxyChanged": false
+  },
+  "finalAcceptance": "NEXUS"
+}

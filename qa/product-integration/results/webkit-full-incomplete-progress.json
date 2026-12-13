@@ -1,0 +1,87 @@
+{
+  "results": [
+    {
+      "id": "pinned-product-loads-on-separate-https-origin",
+      "status": "PASS"
+    },
+    {
+      "id": "start-maou-through-real-product-buttons",
+      "status": "PASS"
+    },
+    {
+      "id": "real-product-rotation-selection-and-xray",
+      "status": "PASS"
+    },
+    {
+      "id": "pause-resume-retains-challenge-and-progress",
+      "status": "PASS"
+    },
+    {
+      "id": "verified-complete-fixture-read-only-with-no-ranking-send",
+      "status": "PASS"
+    },
+    {
+      "id": "clear-reload-and-real-product-history-navigation-preserve-original",
+      "status": "PASS"
+    },
+    {
+      "id": "three-region-mismatch-blocks-product-without-reversion",
+      "status": "PASS"
+    },
+    {
+      "id": "dedicated-product-recovery-screen-is-read-only-on-public-origin",
+      "status": "PASS"
+    },
+    {
+      "id": "recovery-plan-and-update-interruption-remain-durable",
+      "status": "PASS"
+    },
+    {
+      "id": "new-challenge-refused-before-all-regions-verify",
+      "status": "PASS"
+    },
+    {
+      "id": "browser-process-close-and-restart-keeps-interrupted-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "resume-verifies-all-regions-and-keeps-original-history",
+      "status": "PASS"
+    },
+    {
+      "id": "duplicate-resume-does-not-resend-mock-cloud",
+      "status": "PASS"
+    },
+    {
+      "id": "new-challenge-starts-with-preserved-clear-history",
+      "status": "FAIL",
+      "error": "page.waitForFunction: Timeout 120000ms exceeded.\n    at click (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:9:66)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:35:308\n    at async test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:111)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:35:1",
+      "url": "https://mcp-product-qa.test/",
+      "frames": [
+        "https://mcp-product-qa.test/",
+        "about:blank"
+      ]
+    },
+    {
+      "id": "new-challenge-reload-keeps-previous-history-and-no-wrong-send",
+      "status": "FAIL",
+      "error": "page.reload: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:36:94\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:117)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:36:7",
+      "url": "https://mcp-product-qa.test/",
+      "frames": [
+        "https://mcp-product-qa.test/",
+        "about:blank"
+      ]
+    },
+    {
+      "id": "result-json-export-contains-synthetic-evidence-and-scope",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#verify')\u001b[22m\n\n    at click (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:9:50)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:37:87\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:117)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:37:7",
+      "url": "https://mcp-product-qa.test/",
+      "frames": [
+        "https://mcp-product-qa.test/",
+        "about:blank"
+      ]
+    }
+  ],
+  "errors": []
+}

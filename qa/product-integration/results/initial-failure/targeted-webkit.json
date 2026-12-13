@@ -1,0 +1,38 @@
+{
+  "engine": "webkit",
+  "runtime": "v22.22.0",
+  "browser": "26.0",
+  "filter": "pinned|three-region|dedicated-product|recovery-plan",
+  "origin": "https://mcp-product-qa.test",
+  "transport": "Playwright routes to local QA; not a deployment",
+  "physicalIPhone": false,
+  "unverified": [
+    "Physical Safari force termination/restart",
+    "Native touch pinch",
+    "Legal piece translation through Canvas; no puzzle solution injected"
+  ],
+  "forceOSRestart": "UNVERIFIED; automated restart is graceful browser-process closure",
+  "external": [],
+  "errors": [],
+  "unexpectedHTTP": [],
+  "results": [
+    {
+      "id": "pinned-product-loads-on-separate-https-origin",
+      "status": "PASS"
+    },
+    {
+      "id": "three-region-mismatch-blocks-product-without-reversion",
+      "status": "PASS"
+    },
+    {
+      "id": "dedicated-product-recovery-screen-is-read-only-on-public-origin",
+      "status": "PASS"
+    },
+    {
+      "id": "recovery-plan-and-update-interruption-remain-durable",
+      "status": "PASS"
+    }
+  ],
+  "passed": 4,
+  "failed": 0
+}

@@ -1,0 +1,19 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+[MCP-QA] lock:start
+[MCP-QA] lock:acquired
+[MCP-QA] scoped-decode:0ms:95chars
+PASS pinned-product-loads-on-separate-https-origin
+[MCP-QA] shutdown:/:pagehide
+[MCP-QA] shutdown:/product/index.html:pagehide
+[MCP-QA] scoped-decode:0ms:95chars
+[MCP-QA] frame-stop:start
+[MCP-QA] shutdown:/product/index.html:explicit
+[MCP-QA] frame-stop:done
+[MCP-QA] lock:start
+[MCP-QA] lock:acquired
+[MCP-QA] scoped-decode:0ms:11chars
+[MCP-QA] lock:start
+[MCP-QA] lock:acquired
+[MCP-QA] scoped-decode:0ms:95chars
+PASS reset-only-qa-and-retest
+PASS real-services-and-browser-errors-remain-zero

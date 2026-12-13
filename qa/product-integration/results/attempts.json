@@ -140,6 +140,46 @@
       "reason": "All product/recovery/new-run paths passed. Reset assertion expected empty audit, but a temporary task-finally trace appended one audit row immediately after reset.",
       "fix": "Remove temporary task-finally diagnostic phase; do not weaken reset assertion. Product code unchanged.",
       "evidence": "initial-failure/webkit-post-reset-trace-failure.json"
+    },
+    {
+      "trial": "Fixed GitHub source fb378b1 WebKit full repeat",
+      "status": "INCOMPLETE_UNRESPONSIVE",
+      "completedPasses": 8,
+      "reason": "Repeat stalled on the interrupted-recovery transition after page reload. It is not credited as a full pass. Fixed-source Node passed 9/9.",
+      "evidence": [
+        "initial-failure/fixed-fb378b1-incomplete-progress-webkit.json",
+        "initial-failure/fixed-fb378b1-incomplete-webkit-fixed-source-run.log"
+      ],
+      "followUp": "Cache QA display decoding by exact current scoped-envelope bytes; retain the original decoder and detect every raw change. No product save or decoder change."
+    },
+    {
+      "trial": "Routine QA metrics loading full operation journals",
+      "status": "DISPLAY_IO_OPTIMIZED",
+      "change": "Routine metrics and active-run diagnostics now read only needed regional and history keys under a stable generation pointer. Cache original scoped-envelope decoding by exact raw bytes. Explicit verify, operations and export still materialize all data; explicit verify uses original assertRecoverySettled. Selected reads cannot hide corrupted values from full-state verification; covered in Node boundary test.",
+      "interruptedExploratoryRuns": [
+        "initial-failure/before-selected-display-progress-webkit.json",
+        "initial-failure/before-explicit-full-verify-progress-webkit.json"
+      ]
+    },
+    {
+      "trial": "Final selected-read display full WebKit sequence",
+      "status": "INCOMPLETE_WITH_FAILURES",
+      "passed": 13,
+      "failed": 3,
+      "notRun": 6,
+      "reason": "New-run game transition timed out, followed by reload and verify-button timeouts. Remaining six cases were not run; no aggregate PASS. Cause remains unresolved.",
+      "evidence": [
+        "browser-webkit.json",
+        "webkit-full-incomplete-progress.json",
+        "webkit-final-selected-state-run.log"
+      ],
+      "targetedRetest": {
+        "passed": 3,
+        "failed": 0,
+        "scope": "Only initial product load, QA reset/retest, external-service/browser-error observation",
+        "evidence": "targeted-webkit.json"
+      },
+      "resolution": "Unresolved full WebKit issue explicitly retained for NEXUS review; iPhone behavior not inferred."
     }
   ],
   "lastUpdateJST": "2026-12-14"

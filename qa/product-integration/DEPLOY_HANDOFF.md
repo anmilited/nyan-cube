@@ -9,6 +9,10 @@
 5. QA rootで `vercel deploy` を実行してpreviewを作成。`--prod`、製品への昇格、公開範囲の変更はしない。QAプロジェクトの閲覧設定だけを整え、iPhoneからURLを開けるようにする。製品・GALAXYの認証保護は維持。
 6. originが製品の `https://anmilited.github.io` と既存製品Vercelのいずれとも完全に異なることを確認。GitHub Pagesの別パスは代替にしない。
 
+## 既知の未合格
+
+Linux WebKit全体試験は新規挑戦への遷移で停止し、13合格／3失敗／6未実行。原因は未特定。個別の初期化試験やChromiumの合格を全体のWebKit／iPhone合格と読み替えない。配備後はこの遷移と復旧再開を重点確認し、実機結果を記録する。
+
 ## 配備先での確認（現環境では未検証）
 
 - URL、Project ID、Team ID、deployment ID、Vercel参照Git SHAを記録。
