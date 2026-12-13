@@ -1,0 +1,6 @@
+.vercel/
+node_modules/
+*.pem
+*.key
+*-debug.log
+results/progress-*.json

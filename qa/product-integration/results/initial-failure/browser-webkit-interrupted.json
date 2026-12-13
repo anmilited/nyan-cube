@@ -1,0 +1,125 @@
+{
+  "engine": "webkit",
+  "runtime": "v22.22.0",
+  "browser": "26.0",
+  "origin": "https://mcp-product-qa.test",
+  "transport": "Playwright routes to local QA; not a deployment",
+  "physicalIPhone": false,
+  "forceOSRestart": "UNVERIFIED; automated restart is graceful browser-process closure",
+  "external": [],
+  "errors": [],
+  "unexpectedHTTP": [],
+  "results": [
+    {
+      "id": "pinned-product-loads-on-separate-https-origin",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:15:250\n    at async test (file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:32)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:15:1"
+    },
+    {
+      "id": "start-maou-through-real-product-buttons",
+      "status": "FAIL",
+      "error": "TypeError: Cannot read properties of null (reading 'stage')\n    at file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:16:383\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:453:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async test (file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:32)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:16:1"
+    },
+    {
+      "id": "real-product-rotation-selection-xray-and-piece-move",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#product').contentFrame().locator('#axes button').first()\u001b[22m\n\u001b[2m    - locator resolved to <button disabled title=\"選択ピースを X＋ 方向へ\">X＋</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    47 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:19:515\n    at async test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:32)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:17:1"
+    },
+    {
+      "id": "pause-resume-retains-challenge-and-progress",
+      "status": "FAIL",
+      "error": "page.waitForFunction: Target page, context or browser has been closed\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:23:178\n    at async test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:32)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:23:1"
+    },
+    {
+      "id": "verified-complete-fixture-read-only-with-no-ranking-send",
+      "status": "FAIL",
+      "error": "locator.click: Target page, context or browser has been closed\n    at click (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:9:50)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:24:87\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:24:7"
+    },
+    {
+      "id": "clear-reload-and-real-product-history-navigation-preserve-original",
+      "status": "FAIL",
+      "error": "page.reload: Target page, context or browser has been closed\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:25:99\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:25:7"
+    },
+    {
+      "id": "three-region-mismatch-blocks-product-without-reversion",
+      "status": "FAIL",
+      "error": "locator.click: Target page, context or browser has been closed\n    at click (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:9:50)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:26:85\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:26:7"
+    },
+    {
+      "id": "dedicated-product-recovery-screen-is-read-only-on-public-origin",
+      "status": "FAIL",
+      "error": "locator.click: Target page, context or browser has been closed\n    at click (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:9:50)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:27:94\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:27:7"
+    },
+    {
+      "id": "recovery-plan-and-update-interruption-remain-durable",
+      "status": "FAIL",
+      "error": "locator.click: Target page, context or browser has been closed\n    at click (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:9:50)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:28:83\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:28:7"
+    },
+    {
+      "id": "new-challenge-refused-before-all-regions-verify",
+      "status": "FAIL",
+      "error": "page.evaluate: Target page, context or browser has been closed\n    at data (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:10:32)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:29:91\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:29:7"
+    },
+    {
+      "id": "browser-process-close-and-restart-keeps-interrupted-recovery",
+      "status": "FAIL",
+      "error": "page.evaluate: Target page, context or browser has been closed\n    at data (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:10:32)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:31:99\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:31:7"
+    },
+    {
+      "id": "resume-verifies-all-regions-and-keeps-original-history",
+      "status": "FAIL",
+      "error": "locator.click: Target page, context or browser has been closed\n    at click (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:9:50)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:32:85\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:32:7"
+    },
+    {
+      "id": "duplicate-resume-does-not-resend-mock-cloud",
+      "status": "FAIL",
+      "error": "page.evaluate: Target page, context or browser has been closed\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:33:89\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:33:7"
+    },
+    {
+      "id": "new-challenge-starts-with-preserved-clear-history",
+      "status": "FAIL",
+      "error": "locator.click: Target page, context or browser has been closed\n    at click (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:9:50)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:35:80\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:35:7"
+    },
+    {
+      "id": "new-challenge-reload-keeps-previous-history-and-no-wrong-send",
+      "status": "FAIL",
+      "error": "page.reload: Target page, context or browser has been closed\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:36:94\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:36:7"
+    },
+    {
+      "id": "result-json-export-contains-synthetic-evidence-and-scope",
+      "status": "FAIL",
+      "error": "locator.click: Target page, context or browser has been closed\n    at click (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:9:50)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:37:87\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:37:7"
+    },
+    {
+      "id": "mobile-width-320",
+      "status": "FAIL",
+      "error": "page.setViewportSize: Target page, context or browser has been closed\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:38:85\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:38:40"
+    },
+    {
+      "id": "mobile-width-390",
+      "status": "FAIL",
+      "error": "page.setViewportSize: Target page, context or browser has been closed\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:38:85\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:38:40"
+    },
+    {
+      "id": "mobile-width-430",
+      "status": "FAIL",
+      "error": "page.setViewportSize: Target page, context or browser has been closed\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:38:85\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:38:40"
+    },
+    {
+      "id": "physical-storage-and-idb-are-qa-namespaced",
+      "status": "FAIL",
+      "error": "page.evaluate: Target page, context or browser has been closed\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:39:83\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:39:7"
+    },
+    {
+      "id": "reset-only-qa-and-retest",
+      "status": "FAIL",
+      "error": "page.evaluate: Target page, context or browser has been closed\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:40:57\n    at test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:38)\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:40:7"
+    },
+    {
+      "id": "real-services-and-browser-errors-remain-zero",
+      "status": "PASS"
+    }
+  ],
+  "passed": 1,
+  "failed": 21
+}

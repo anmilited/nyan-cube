@@ -1,0 +1,40 @@
+{
+  "runtime": "v22.22.0",
+  "synthetic": true,
+  "results": [
+    {
+      "id": "fixed-coordinator-interrupt-restart-legacy",
+      "status": "PASS"
+    },
+    {
+      "id": "fixed-coordinator-interrupt-restart-scoped",
+      "status": "PASS"
+    },
+    {
+      "id": "fixed-coordinator-interrupt-restart-cloud",
+      "status": "PASS"
+    },
+    {
+      "id": "request-boundary-rejects-nonfictional-and-unknown-inputs",
+      "status": "PASS"
+    },
+    {
+      "id": "pinned-product-portal-and-extracted-script-byte-identity",
+      "status": "PASS"
+    },
+    {
+      "id": "qa-storage-cache-detects-other-context-and-retains-original-on-failed-write",
+      "status": "PASS"
+    },
+    {
+      "id": "http-split-utf8-preserves-compressed-save-bytes",
+      "status": "PASS"
+    },
+    {
+      "id": "http-refuses-private-data-method-and-extra-arguments",
+      "status": "PASS"
+    }
+  ],
+  "passed": 8,
+  "failed": 0
+}

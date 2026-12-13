@@ -1,0 +1,279 @@
+{
+  "build": "mcp-product-integration-qa-v1",
+  "cube": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+  "portal": "b1507fefe8e4cc8dfe1f9aaea6df79350235cd6e",
+  "safariQA": "2349fe47cc12d39c15d2eb9100e478a514672299",
+  "files": [
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "index.html",
+      "vendor": "vendor/cube/index.html",
+      "sha256": "e5783dd7f90e2dd199a682ac4e8be7181566476594a95a6fb40c55991d56b5f2"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-save-validation.mjs",
+      "vendor": "vendor/cube/maou-save-validation.mjs",
+      "sha256": "3b0363f1f0c250fc0a98be3269962a60d01acb757442fac49a93b4b5fbe7f742"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou.mjs",
+      "vendor": "vendor/cube/maou.mjs",
+      "sha256": "5b92b13fec372478966b04330bb3cafd5296f04e1e204d83609e9fd7ce129149"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "picross-generation-v2.mjs",
+      "vendor": "vendor/cube/picross-generation-v2.mjs",
+      "sha256": "7607c9983e51ffd8ed45391138085e288930b9de7f0107f367c42b0847d8acb9"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "generation-version.mjs",
+      "vendor": "vendor/cube/generation-version.mjs",
+      "sha256": "68d3582646b86a59081d151bfa89b04e1ead3db29b8c04e77d19f43994d14545"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "miracle-paw.mjs",
+      "vendor": "vendor/cube/miracle-paw.mjs",
+      "sha256": "bb7ff7a04f91ca9c4c1c07063e49b4b8df5e2da7091dcbbb5059fa7cfff3f2df"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "puzzle.mjs",
+      "vendor": "vendor/cube/puzzle.mjs",
+      "sha256": "fcba5cee3e4fcfe28ab89e2784d072e9edddead3eeb1e8817de82fc92a0ef47e"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "cloud-save-slots.mjs",
+      "vendor": "vendor/cube/cloud-save-slots.mjs",
+      "sha256": "1d54f1a59e7335420c0cf013a280fcb7d81673023ae9fe111bfab25e0cf24f9b"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-clear-vault.mjs",
+      "vendor": "vendor/cube/maou-clear-vault.mjs",
+      "sha256": "c07fd7e91ba73019451fb3a5d430b659acf01d281ec11e6d0a5fffceec04fe32"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-worker.mjs",
+      "vendor": "vendor/cube/maou-worker.mjs",
+      "sha256": "38edbb255dc038ca0e682db908f0808fc21529a6c704b4e53884d0a10bda8c00"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-protection.mjs",
+      "vendor": "vendor/cube/maou-protection.mjs",
+      "sha256": "359b4b0db80b03c22a8ea5006a836ccefde6fdb621a774d3c65570b413fb1f54"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-recovery-state.mjs",
+      "vendor": "vendor/cube/maou-recovery-state.mjs",
+      "sha256": "fa28a1db485f616d940dc3251bd31349227a4044209d456dbe7e02046b3b1813"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-reconcile.mjs",
+      "vendor": "vendor/cube/maou-reconcile.mjs",
+      "sha256": "74ec76bbcc5b36461d18ec3e7113889fd17935139580736ce332b3572b94c8a6"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "cloud-advanced-preview.mjs",
+      "vendor": "vendor/cube/cloud-advanced-preview.mjs",
+      "sha256": "42e1acb935019519d24f6b33fabec03f1ac9a6fa238de35f13f8c0ec48184c66"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "practice.mjs",
+      "vendor": "vendor/cube/practice.mjs",
+      "sha256": "815a4a9a8085f2d306465fd17378febbeea1f4b4d8f1878bdf2726eceab56bca"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "wood-visual.mjs",
+      "vendor": "vendor/cube/wood-visual.mjs",
+      "sha256": "da92ccb244f56fd352f78f4f9324ad6818294d73d7e86c64a435876fad4bb7de"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "picross-view.mjs",
+      "vendor": "vendor/cube/picross-view.mjs",
+      "sha256": "8d038d2ea0d038f2391cd35d95d4d8603783868e2f261513ea80980562ad3ced"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "practice-worker.mjs",
+      "vendor": "vendor/cube/practice-worker.mjs",
+      "sha256": "e519442ae9de22195bfe694d305d0bd73a841f0d8f58fbc017e8fd40921e0d1b"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-recovery.html",
+      "vendor": "vendor/cube/maou-recovery.html",
+      "sha256": "288e2f86c7f44fd4a2c40df8992eebbcf94281086109f7bc624abd60f476821e"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-recovery-ui.mjs",
+      "vendor": "vendor/cube/maou-recovery-ui.mjs",
+      "sha256": "52a41a3013f135ac35e8740d8a127a84c6b3fb5d36c07457a28ab4606bf715e4"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-recovery-transaction.mjs",
+      "vendor": "vendor/cube/maou-recovery-transaction.mjs",
+      "sha256": "e15caf3fcc7ddf06f33eae21df75a28ec0061435365960937d50bb78d29a494e"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-recovery-backup.mjs",
+      "vendor": "vendor/cube/maou-recovery-backup.mjs",
+      "sha256": "6497e2b93ca58ebb9f068d0c9b0997f60693d8fac0aa5d7e0ad67c99ec86d01b"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-recovery-coordinator.mjs",
+      "vendor": "vendor/cube/maou-recovery-coordinator.mjs",
+      "sha256": "eb85835b5f24d70305fabcbabf4d336ab9c6568065d1f55767ca9952659a4b92"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "assets/maou-castle.svg",
+      "vendor": "vendor/cube/assets/maou-castle.svg",
+      "sha256": "0a9cce93bd118837bee962924bf9938647daf988867878719275d438cc1ab2b4"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "assets/maou-cat.svg",
+      "vendor": "vendor/cube/assets/maou-cat.svg",
+      "sha256": "a07888120752d9353af0cefeb5153d0348ecee774f88a9ec59edee4c5adc87b4"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "assets/maou-floor2.svg",
+      "vendor": "vendor/cube/assets/maou-floor2.svg",
+      "sha256": "6ee14c1f5032a14c7d680bf759dcc7588d2ddb8aa90819127b671eff2222b510"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "assets/maou-floor3.svg",
+      "vendor": "vendor/cube/assets/maou-floor3.svg",
+      "sha256": "6558d43cebf3af65d04cf0b3de6b5b83aef5610cfe7c1dcc214e08ac6c05cf98"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "assets/maou-floor4.svg",
+      "vendor": "vendor/cube/assets/maou-floor4.svg",
+      "sha256": "0df93b4f447f37e42c10a3dd309010b6ba6d96f12b2434e646618255c343251a"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "assets/maou-floor5.svg",
+      "vendor": "vendor/cube/assets/maou-floor5.svg",
+      "sha256": "76aee6e3e17d81e27e100f0b58ee73e98acd8f8f308fd505e9d13e8d462f5d0b"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "assets/maou-recovery.css",
+      "vendor": "vendor/cube/assets/maou-recovery.css",
+      "sha256": "e830b6e2cfc0e20371c09fbd5cfd690afd55d78399d9f47cbb8a504e3e2d9c2b"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "assets/maou.css",
+      "vendor": "vendor/cube/assets/maou.css",
+      "sha256": "b597dc0f112e38be42a3db3e341c181ffb496f7a8ef11020bab4c0ee0bfc2da2"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "assets/nyan-cat.svg",
+      "vendor": "vendor/cube/assets/nyan-cat.svg",
+      "sha256": "0e3d5fc69665bdb56905111029d5247a781de9b4b84b96d2e25f0ca33edebab5"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "assets/picross-fullscreen.css",
+      "vendor": "vendor/cube/assets/picross-fullscreen.css",
+      "sha256": "05588da7197eef27a81d9c7354c78e01b92719f5de10f13571b9287428fe6616"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "assets/workshop.css",
+      "vendor": "vendor/cube/assets/workshop.css",
+      "sha256": "82831200e2fa4ecd396e6d56d5290d0ce803b1f76f7f9b51b6f3302ca472a94d"
+    },
+    {
+      "repo": "cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "assets/workshop.svg",
+      "vendor": "vendor/cube/assets/workshop.svg",
+      "sha256": "10802aabf85230b8c959fb5acd93cc18350cb050b145b0ad1d0c4422dd22303a"
+    },
+    {
+      "repo": "portal",
+      "sha": "b1507fefe8e4cc8dfe1f9aaea6df79350235cd6e",
+      "path": "cloud-save-sdk.js",
+      "vendor": "public/vendor/portal/cloud-save-sdk.js",
+      "sha256": "cb3b8b0abd7149d4dbcf89dbb638e5f981d4c95df61ce466f9915dd048acc217"
+    },
+    {
+      "repo": "portal",
+      "sha": "b1507fefe8e4cc8dfe1f9aaea6df79350235cd6e",
+      "path": "cloud-save-core.mjs",
+      "vendor": "public/vendor/portal/cloud-save-core.mjs",
+      "sha256": "5fff305d8786d4df1aae4aff9930146060ee77aa2a78b35a1df4e57d8831fdec"
+    },
+    {
+      "repo": "portal",
+      "sha": "b1507fefe8e4cc8dfe1f9aaea6df79350235cd6e",
+      "path": "cloud-rescue-history.mjs",
+      "vendor": "public/vendor/portal/cloud-rescue-history.mjs",
+      "sha256": "1449a79cf7b3562e466f478499b9ad2d065d801193fbe9a7ce163ba5f13edf84"
+    }
+  ],
+  "fixtureSHA256": "08081fbcc54e15b83b0739fca82e66846fcc7835c3e33e281e34d9e6554f2ff6",
+  "three": {
+    "version": "0.160.1",
+    "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+  }
+}

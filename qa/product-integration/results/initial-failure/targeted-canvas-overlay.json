@@ -1,0 +1,34 @@
+{
+  "engine": "chromium",
+  "runtime": "v22.22.0",
+  "browser": "156.0.8078.79",
+  "filter": "^(pinned|start-maou|real-product-rotation|pause-resume)",
+  "origin": "https://mcp-product-qa.test",
+  "transport": "Playwright routes to local QA; not a deployment",
+  "physicalIPhone": false,
+  "forceOSRestart": "UNVERIFIED; automated restart is graceful browser-process closure",
+  "external": [],
+  "errors": [],
+  "unexpectedHTTP": [],
+  "results": [
+    {
+      "id": "pinned-product-loads-on-separate-https-origin",
+      "status": "PASS"
+    },
+    {
+      "id": "start-maou-through-real-product-buttons",
+      "status": "PASS"
+    },
+    {
+      "id": "real-product-rotation-selection-xray-and-piece-move",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#product').contentFrame().locator('canvas')\u001b[22m\n\u001b[2m    - locator resolved to <canvas width=\"342\" height=\"605\" data-engine=\"three.js r160\"></canvas>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <circle r=\"9\" cx=\"50.00\" cy=\"72.47\" fill=\"#42a66d\"></circle> from <div id=\"axis-nav\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <circle r=\"9\" cx=\"50.00\" cy=\"72.47\" fill=\"#42a66d\"></circle> from <div id=\"axis-nav\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    53 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <circle r=\"9\" cx=\"50.00\" cy=\"72.47\" fill=\"#42a66d\"></circle> from <div id=\"axis-nav\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:19:101\n    at async test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:111)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:17:1"
+    },
+    {
+      "id": "pause-resume-retains-challenge-and-progress",
+      "status": "PASS"
+    }
+  ],
+  "passed": 3,
+  "failed": 1
+}

@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "id": "pinned-product-loads-on-separate-https-origin",
+      "status": "PASS"
+    },
+    {
+      "id": "start-maou-through-real-product-buttons",
+      "status": "PASS"
+    },
+    {
+      "id": "real-product-rotation-selection-xray-and-piece-move",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: No legal piece movement observed through visible product controls\n\nfalse !== true\n\n    at file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:20:9\n    at async test (file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:111)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:17:1"
+    },
+    {
+      "id": "pause-resume-retains-challenge-and-progress",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

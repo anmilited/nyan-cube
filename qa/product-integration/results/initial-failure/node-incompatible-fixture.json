@@ -1,0 +1,35 @@
+{
+  "runtime": "v22.22.0",
+  "synthetic": true,
+  "results": [
+    {
+      "id": "fixed-coordinator-interrupt-restart-legacy",
+      "status": "FAIL",
+      "error": "Error: RECOVERY_REGRESSION\n    at file:///workspace/nyan-cube/qa/product-integration/vendor/cube/maou-recovery-coordinator.mjs:34:115\n    at async file:///workspace/nyan-cube/qa/product-integration/vendor/cube/maou-recovery-coordinator.mjs:21:353\n    at async operate (file:///workspace/nyan-cube/qa/product-integration/lib/operation.mjs:27:75)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/node.test.mjs:6:70\n    at async test (file:///workspace/nyan-cube/qa/product-integration/tests/node.test.mjs:4:32)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/node.test.mjs:5:49"
+    },
+    {
+      "id": "fixed-coordinator-interrupt-restart-scoped",
+      "status": "FAIL",
+      "error": "Error: RECOVERY_REGRESSION\n    at file:///workspace/nyan-cube/qa/product-integration/vendor/cube/maou-recovery-coordinator.mjs:34:115\n    at async file:///workspace/nyan-cube/qa/product-integration/vendor/cube/maou-recovery-coordinator.mjs:21:353\n    at async operate (file:///workspace/nyan-cube/qa/product-integration/lib/operation.mjs:27:75)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/node.test.mjs:6:70\n    at async test (file:///workspace/nyan-cube/qa/product-integration/tests/node.test.mjs:4:32)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/node.test.mjs:5:49"
+    },
+    {
+      "id": "fixed-coordinator-interrupt-restart-cloud",
+      "status": "FAIL",
+      "error": "Error: RECOVERY_REGRESSION\n    at file:///workspace/nyan-cube/qa/product-integration/vendor/cube/maou-recovery-coordinator.mjs:34:115\n    at async file:///workspace/nyan-cube/qa/product-integration/vendor/cube/maou-recovery-coordinator.mjs:21:353\n    at async operate (file:///workspace/nyan-cube/qa/product-integration/lib/operation.mjs:27:75)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/node.test.mjs:6:70\n    at async test (file:///workspace/nyan-cube/qa/product-integration/tests/node.test.mjs:4:32)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/node.test.mjs:5:49"
+    },
+    {
+      "id": "request-boundary-rejects-nonfictional-and-unknown-inputs",
+      "status": "PASS"
+    },
+    {
+      "id": "pinned-product-portal-and-extracted-script-byte-identity",
+      "status": "PASS"
+    },
+    {
+      "id": "http-refuses-private-data-method-and-extra-arguments",
+      "status": "PASS"
+    }
+  ],
+  "passed": 3,
+  "failed": 3
+}

@@ -1,0 +1,31 @@
+{
+  "importMap": {
+    "imports": {
+      "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js": "/vendor/three.module.js",
+      "https://anmilited.github.io/nyan-portal/portal-sdk.js": "/adapters/profile.mjs",
+      "https://anmilited.github.io/nyan-portal/cloud-save-sdk.js": "/vendor/portal/cloud-save-sdk.js",
+      "https://anmilited.github.io/nyan-portal/spectate-sdk.js": "/adapters/spectate.mjs"
+    }
+  },
+  "extractedScripts": [
+    {
+      "document": "index.html",
+      "extracted": "qa-extracted-index-0.mjs",
+      "sha256": "4dcf86cfd2dc81050ad5e849e57b816072f704f38f7d980dda34e325f22416c0"
+    },
+    {
+      "document": "index.html",
+      "extracted": "qa-extracted-index-1.mjs",
+      "sha256": "19f5eaab1eaa9f176dd5b41e444b999f1cc9f28b54c77838716bba08fb37e471"
+    }
+  ],
+  "changes": [
+    "QA capabilities injected before product scripts",
+    "Inline script bodies extracted unchanged",
+    "Product portal anchor points to QA host",
+    "Import map binds Three and service adapters locally",
+    "Local favicon link",
+    "Byte-identical aliases for existing CSS assets/assets paths"
+  ],
+  "productGuardChanged": false
+}

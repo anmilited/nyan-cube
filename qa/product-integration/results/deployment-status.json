@@ -1,0 +1,12 @@
+{
+  "dateJST": "2026-12-13",
+  "status": "NOT_DEPLOYED",
+  "apiReachable": true,
+  "authHTTP": 403,
+  "authError": "The request is missing an authentication token",
+  "configuredVercelConnection": false,
+  "url": null,
+  "deploymentId": null,
+  "projectId": null,
+  "handoff": "DEPLOY_HANDOFF.md"
+}

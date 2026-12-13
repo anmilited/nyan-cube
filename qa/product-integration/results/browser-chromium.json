@@ -1,0 +1,110 @@
+{
+  "engine": "chromium",
+  "runtime": "v22.22.0",
+  "browser": "156.0.8078.79",
+  "filter": null,
+  "origin": "https://mcp-product-qa.test",
+  "transport": "Playwright routes to local QA; not a deployment",
+  "physicalIPhone": false,
+  "unverified": [
+    "Physical Safari force termination/restart",
+    "Native touch pinch",
+    "Legal piece translation through Canvas; no puzzle solution injected"
+  ],
+  "forceOSRestart": "UNVERIFIED; automated restart is graceful browser-process closure",
+  "external": [],
+  "errors": [],
+  "unexpectedHTTP": [],
+  "results": [
+    {
+      "id": "pinned-product-loads-on-separate-https-origin",
+      "status": "PASS"
+    },
+    {
+      "id": "start-maou-through-real-product-buttons",
+      "status": "PASS"
+    },
+    {
+      "id": "real-product-rotation-selection-and-xray",
+      "status": "PASS"
+    },
+    {
+      "id": "pause-resume-retains-challenge-and-progress",
+      "status": "PASS"
+    },
+    {
+      "id": "verified-complete-fixture-read-only-with-no-ranking-send",
+      "status": "PASS"
+    },
+    {
+      "id": "clear-reload-and-real-product-history-navigation-preserve-original",
+      "status": "PASS"
+    },
+    {
+      "id": "three-region-mismatch-blocks-product-without-reversion",
+      "status": "PASS"
+    },
+    {
+      "id": "dedicated-product-recovery-screen-is-read-only-on-public-origin",
+      "status": "PASS"
+    },
+    {
+      "id": "recovery-plan-and-update-interruption-remain-durable",
+      "status": "PASS"
+    },
+    {
+      "id": "new-challenge-refused-before-all-regions-verify",
+      "status": "PASS"
+    },
+    {
+      "id": "browser-process-close-and-restart-keeps-interrupted-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "resume-verifies-all-regions-and-keeps-original-history",
+      "status": "PASS"
+    },
+    {
+      "id": "duplicate-resume-does-not-resend-mock-cloud",
+      "status": "PASS"
+    },
+    {
+      "id": "new-challenge-starts-with-preserved-clear-history",
+      "status": "PASS"
+    },
+    {
+      "id": "new-challenge-reload-keeps-previous-history-and-no-wrong-send",
+      "status": "PASS"
+    },
+    {
+      "id": "result-json-export-contains-synthetic-evidence-and-scope",
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-width-320",
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-width-390",
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-width-430",
+      "status": "PASS"
+    },
+    {
+      "id": "physical-storage-and-idb-are-qa-namespaced",
+      "status": "PASS"
+    },
+    {
+      "id": "reset-only-qa-and-retest",
+      "status": "PASS"
+    },
+    {
+      "id": "real-services-and-browser-errors-remain-zero",
+      "status": "PASS"
+    }
+  ],
+  "passed": 22,
+  "failed": 0
+}

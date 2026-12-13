@@ -1,0 +1,55 @@
+{
+  "dateJST": "2026-12-13",
+  "attempts": [
+    {
+      "trial": "Initial Node mismatch fixtures",
+      "status": "FAIL",
+      "failed": 3,
+      "passed": 3,
+      "reason": "Fresh fixture contained miraclePaw; old clear fixture lacked it, so fixed product correctly refused RECOVERY_REGRESSION.",
+      "fix": "Use the pinned, validated clearWithPaw fixture. No product logic change.",
+      "evidence": "initial-failure/node-incompatible-fixture.json"
+    },
+    {
+      "trial": "Initial game-start probe",
+      "status": "FAIL",
+      "reason": "QA summary used JSON.parse on compressed local envelope (~NYAN-LZ1~).",
+      "fix": "Use pinned unpackLocalEnvelope; product unchanged."
+    },
+    {
+      "trial": "Initial browser integration runs",
+      "status": "INCOMPLETE_WITH_FAILURES",
+      "reason": "QA test readiness raced product initialization; asynchronous Playwright predicates returned a truthy Promise prematurely. Additionally the QA development HTTP server decoded UTF-8 per chunk, corrupting compressed envelopes at split multibyte characters. Runs stopped for correction; no aggregate pass credited.",
+      "fix": "Wait for initialized product player/canvas, synchronous read-only QA diagnostics, concatenate request Buffers before UTF-8 decode. No product codec, game or guard changes."
+    },
+    {
+      "trial": "Targeted real UI interaction",
+      "status": "FAIL",
+      "passed": 3,
+      "failed": 1,
+      "reason": "Automated canvas scan targeted the on-screen axis navigator and attempted disabled direction buttons. Product correctly rejected those interactions.",
+      "fix": "Respect enabled buttons and DOM hit-testing; do not use force clicks or change product hit regions.",
+      "evidence": "initial-failure/targeted-canvas-overlay.json"
+    },
+    {
+      "trial": "Cloud opt-in path for ordinary start/resume",
+      "status": "NOT_ACCEPTED_AS_NORMAL_RESUME_PASS",
+      "reason": "The opt-in cloud route can retain unconfirmed dirty progress at shutdown and safely stops on startup. No product safety gate was relaxed.",
+      "scopeDecision": "Exercise ordinary start/resume with the product default local-save route; test SDK v2, complete-state comparison, mismatch and recovery through the existing cloud opt-in route. State this scope in UI and reports."
+    },
+    {
+      "trial": "Broad canvas scan for legal piece translation",
+      "status": "UNVERIFIED",
+      "reason": "Broad point/direction scan was not a reliable way to solve the opening lock sequence and became slow. Stopped; no move PASS credited.",
+      "scope": "Automatic UI check covers real rotation, selection, xray. Legal piece translation/native pinch remain in CEO manual test and explicit unverified list. No solution hooks or forced moves injected."
+    },
+    {
+      "trial": "Long integration runs before QA storage cache",
+      "status": "INCOMPLETE_WITH_TIMEOUTS",
+      "reason": "The QA storage facade repeatedly parsed the entire snapshot for each product logical-key read; long operation journals made UI calls slow.",
+      "fix": "Exact-raw cache, invalidated on every native raw change; copy-before-write and commit cache only after native write succeeds. External-context changes and quota-failed writes covered by a new VM boundary test. Product code unchanged.",
+      "evidence": "initial-failure/pre-cache/",
+      "retest": "Node 8/8; Chromium full 22/22 after exact-raw cache. WebKit repeat pending."
+    }
+  ]
+}
