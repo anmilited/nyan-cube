@@ -5,6 +5,8 @@ export async function probeSdkSafety({uid='mcp-synthetic-owner',key='nyan-cube-v
  // The dedicated automation harness intentionally has no game state; manual use requires its marker.
  if(!isSyntheticContext()&&location.pathname!=='/__safety.html')throw Error('SYNTHETIC_PROBE_REQUIRED');
  if(uid!=='mcp-synthetic-owner')throw Error('SYNTHETIC_OWNER_REQUIRED');
+ if(key!=='nyan-cube-v01-maou')throw Error('SYNTHETIC_SLOT_REQUIRED');
+ const sample=payload??localStorage.getItem(key);let state;try{state=JSON.parse(sample)}catch{throw Error('SYNTHETIC_FIXTURE_REQUIRED')}if(state?.uid!==uid||!/^MCPTEST[12]$/.test(state.seed))throw Error('SYNTHETIC_FIXTURE_REQUIRED');
  const originalFetch=globalThis.fetch;let listener=()=>{},held=true,current=true,remote=null,tokens=0,puts=0,lose=true,release,reached,client,releaseStolen=()=>{},stolenRequest=null;
  const tokenGate=new Promise(r=>release=r),atToken=new Promise(r=>reached=r);
  const owner={uid,email:'p0001@players.nyan-portal.invalid',async getIdToken(){tokens++;if(kind!=='lost-ack'&&tokens===3){reached();await tokenGate}return 'mcp-synthetic-token'}};
@@ -13,7 +15,7 @@ export async function probeSdkSafety({uid='mcp-synthetic-owner',key='nyan-cube-v
  try{
   const {openCloudSave}=await import('../__portal/cloud-save-sdk.js');client=await openCloudSave({game:'cube'});const initial=await client.hydrate('maou');
   if(initial.record||initial.pending)throw Error('NEW_PRIVATE_SESSION_REQUIRED');
-  const staged=await client.stage('maou',{expectedToken:initial.token,payload:JSON.stringify({[key]:payload??localStorage.getItem(key)})});
+  const staged=await client.stage('maou',{expectedToken:initial.token,payload:JSON.stringify({[key]:sample})});
   if(kind==='lost-ack'){const first=await client.flush('maou',{critical:true}),second=await client.flush('maou',{critical:true});return {first:first.status,second:second.status,id:first.record.operationId,secondId:second.record.operationId,puts,safetyVersion:client.safetyVersion}}
   const guard=()=>{if(!held)throw Error('LOCK_LOST');if(!current)throw Error('LOCAL_STALE')};
   const sending=client.flush('maou',{critical:true,guard}).then(r=>({ok:true,status:r.status}),e=>({ok:false,error:e.message}));
