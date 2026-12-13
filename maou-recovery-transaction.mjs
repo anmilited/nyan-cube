@@ -5,13 +5,13 @@ import {MAOU_LOCK} from './maou-reconcile.mjs';
 export const isSyntheticContext=()=>!!globalThis.__NYAN_MCP_MOCK__&&['localhost','127.0.0.1','[::1]'].includes(globalThis.location?.hostname);
 const hash=raw=>{let h=2166136261;for(const c of raw??'null'){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(16)};
 export function createRecoveryTransaction({storage,uid,target,operationId,validator,vault,locks,assertOwner=()=>{},mock=false,readActive=()=>storage.getItem(target),writeActive=raw=>raw===null?storage.removeItem(target):storage.setItem(target,raw),boundary=()=>{},decodeActive=JSON.parse}){
- if(!uid||!target||!operationId||!['nyan-cube-v01-maou','nyan-advanced-v1:cube:'+uid+':maou'].includes(target))throw Error('TRANSACTION_SCOPE');
+ if(typeof uid!=='string'||!uid||typeof operationId!=='string'||! /^[A-Za-z0-9_-]{8,100}$/.test(operationId)||!target||!['nyan-cube-v01-maou','nyan-advanced-v1:cube:'+uid+':maou'].includes(target))throw Error('TRANSACTION_SCOPE');
  const key='nyan-cube-recovery-v1:'+encodeURIComponent(uid)+':'+operationId;
  const validRaw=raw=>raw===null||typeof raw==='string';
  function verify(x){if(!x||x.version!==2||x.uid!==uid||x.target!==target||x.operationId!==operationId||!validRaw(x.before)||!validRaw(x.after)||!Array.isArray(x.candidates)||!['PREPARED','ARCHIVED','APPLIED','VERIFIED','ROLLED_BACK','BLOCKED'].includes(x.stage)||hash(semantic({...x,checksum:undefined}))!==x.checksum)throw Error('CHECKPOINT_INVALID');return x}
  function read(){const raw=storage.getItem(key);if(raw===null)throw Error('CHECKPOINT_MISSING');return verify(JSON.parse(raw))}
  function put(x){x={...x,checksum:undefined};x.checksum=hash(semantic(x));durableWrite(storage,key,JSON.stringify(x));verify(JSON.parse(storage.getItem(key)));boundary(x.stage);return x}
- const locked=fn=>{if(!mock)throw Error('RECOVERY_WRITES_DISABLED');if(!locks?.request)throw Error('MAOU_LOCK_REQUIRED');return locks.request(MAOU_LOCK,{ifAvailable:true},async lock=>{if(!lock)throw Error('MAOU_TAB_BUSY');assertOwner();return fn()})};
+ const locked=fn=>{if(mock!==true||typeof location!=='undefined'&&!isSyntheticContext())throw Error('RECOVERY_WRITES_DISABLED');if(!locks?.request)throw Error('MAOU_LOCK_REQUIRED');return locks.request(MAOU_LOCK,{ifAvailable:true},async lock=>{if(!lock)throw Error('MAOU_TAB_BUSY');assertOwner();return fn()})};
  async function archive(x){const candidates=[...x.candidates];for(const raw of [x.before,x.after])if(raw!==null)candidates.push({raw:target==='nyan-cube-v01-maou'?raw:JSON.stringify(decodeActive(raw))});for(const c of candidates){const s=JSON.parse(c.raw);await validator.prepare(s);assertOwner();if(s.done)vault.preserve(c.raw)}return x}
  function cas(x){assertOwner();if(readActive()!==x.before)throw Error('ACTIVE_CHANGED')}
  async function resumeUnlocked(){let x=read();await archive(x);const actual=readActive();if(actual!==x.before&&actual!==x.after)throw Error('ACTIVE_CHANGED');

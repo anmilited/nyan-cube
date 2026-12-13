@@ -9,6 +9,8 @@ import {migratePaw} from './miracle-paw.mjs?v=0.5.0';
 import {createMaouProtection} from './maou-protection.mjs';
 const $=id=>document.getElementById(id),mock=isSyntheticContext(),harness=mock?globalThis.__NYAN_MCP_MOCK__:null;
 let player=null,uid=null,validator=null,vault=null,report=null,snapshot=null,working=false,imported=[],confirmedClear=null,canNew=false;
+if(mock){const saved=localStorage.getItem('nyan-mcp-synthetic-remote-v1');if(saved)harness.remote=JSON.parse(saved)}
+const assertMockOwner=()=>{if(!mock||harness.uid!==uid)throw Error('AUTH_CHANGED')};
 const say=text=>$('status').textContent=text;
 const card=(parent,text,warn=false)=>{const p=document.createElement('p');p.className='card'+(warn?' warning':'');p.textContent=text;parent.append(p)};
 const mask=id=>typeof id==='string'?id.slice(0,3)+'…'+id.slice(-3):'不明';
@@ -35,7 +37,16 @@ async function compare(){
  const ids=new Set(report.candidates.filter(c=>c.raw).map(c=>{try{return JSON.parse(c.raw).resultId}catch{return null}}));
  say((ids.size>1?'異なる挑戦が含まれています。自動で選びません。 ':'')+(report.status==='checked'?'比較しました。現行保存は変更していません。':'保存を保護して停止しています。同期状態や候補の違いを確認してください。'));
  confirmedClear=mock&&remote.status==='checked'&&!remote.pending&&clears.length&&ids.size===1?clears[0]:null;
- $('reconcile').disabled=!confirmedClear;await history();
+ canNew=!!(confirmedClear&&report.status==='checked'&&vault.read(JSON.parse(confirmedClear.raw).resultId));$('reconcile').disabled=!confirmedClear;await history();await interrupted();
+}
+async function interrupted(){
+ $('operations').replaceChildren();$('interrupted').hidden=true;
+ const prefix='nyan-cube-recovery-v1:'+encodeURIComponent(uid)+':';
+ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k?.startsWith(prefix))continue;
+  try{const x=JSON.parse(localStorage.getItem(k));if(['VERIFIED','ROLLED_BACK'].includes(x.stage))continue;$('interrupted').hidden=false;card($('operations'),'途中の操作があります。元の保存と履歴を照合して再確認します。');
+   if(mock){const b=document.createElement('button');b.textContent='途中の保全を再確認（模擬）';b.onclick=()=>withBusy(async()=>{assertMockOwner();const tx=createRecoveryTransaction({storage:localStorage,uid,target:x.target,operationId:x.operationId,validator,vault,locks:navigator.locks,mock:true,assertOwner:assertMockOwner,...(x.target===maouScopedKey(uid)?{decodeActive:r=>JSON.parse(unpackLocalEnvelope(r).data['nyan-cube-v01-maou'])}:{})});await tx.resume();await compare()});$('operations').append(b)}
+  }catch{$('interrupted').hidden=false;card($('operations'),'操作記録を確認できません。削除せず保持しています。',true)}
+ }
 }
 $('compare').onclick=()=>withBusy(compare);
 $('preserve').onclick=()=>withBusy(async()=>{
@@ -55,17 +66,17 @@ $('reconcile').onclick=()=>withBusy(async()=>{if(!mock||!confirmedClear)throw Er
  if(harness.uid!==uid||harness.remote.pending)throw Error('SYNC_UNCONFIRMED');
  vault.preserve(confirmedClear.raw);
  const target=maouScopedKey(uid),beforeScoped=localStorage.getItem(target),env=beforeScoped===null?{data:{},token:null,dirty:false}:unpackLocalEnvelope(beforeScoped);
- const legacyTx=createRecoveryTransaction({storage:localStorage,uid,target:'nyan-cube-v01-maou',operationId:crypto.randomUUID(),validator,vault,locks:navigator.locks,mock:true});
+ const legacyTx=createRecoveryTransaction({storage:localStorage,uid,target:'nyan-cube-v01-maou',operationId:crypto.randomUUID(),validator,vault,locks:navigator.locks,mock:true,assertOwner:assertMockOwner});
  await legacyTx.prepare({before:snapshot.legacy,after:confirmedClear.raw,candidates});await legacyTx.resume();
- const scopedTx=createRecoveryTransaction({storage:localStorage,uid,target,operationId:crypto.randomUUID(),validator,vault,locks:navigator.locks,mock:true,decodeActive:r=>JSON.parse(unpackLocalEnvelope(r).data['nyan-cube-v01-maou'])});
+ const scopedTx=createRecoveryTransaction({storage:localStorage,uid,target,operationId:crypto.randomUUID(),validator,vault,locks:navigator.locks,mock:true,assertOwner:assertMockOwner,decodeActive:r=>JSON.parse(unpackLocalEnvelope(r).data['nyan-cube-v01-maou'])});
  const afterScoped=packLocalEnvelope({...env,data:{'nyan-cube-v01-maou':confirmedClear.raw},dirty:false,barriers:[]});
  await scopedTx.prepare({before:beforeScoped,after:afterScoped,candidates,token:env.token});await scopedTx.resume();
  if(JSON.stringify(harness.remote)!==beforeRemote)throw Error('REMOTE_CHANGED');
  const record=harness.remote.record;harness.remote={...harness.remote,record:{...record,revision:(record?.revision??0)+1,payload:JSON.stringify({'nyan-cube-v01-maou':confirmedClear.raw})},status:'checked',pending:false};
- canNew=true;say('模擬の3領域を整合し再読しました。新規挑戦を試せます。');await history();
+ localStorage.setItem('nyan-mcp-synthetic-remote-v1',JSON.stringify(harness.remote));canNew=true;say('模擬の3領域を整合し再読しました。新規挑戦を試せます。');await history();
 });
 $('new-run').onclick=()=>withBusy(async()=>{if(!mock||!confirmedClear)throw Error('RECOVERY_WRITES_DISABLED');await navigator.locks.request(MAOU_LOCK,{ifAvailable:true},async lock=>{if(!lock)throw Error('MAOU_TAB_BUSY');const before=localStorage.getItem('nyan-cube-v01-maou'),old=JSON.parse(before),st=validator.definition(old),next=migratePaw({...freshMaou(st),uid,resultId:crypto.randomUUID()},st.referenceFloorMoves,{fresh:true});
- const gate=createMaouProtection({storage:localStorage,uid,validator,hasLock:()=>!!lock,readActive:()=>localStorage.getItem('nyan-cube-v01-maou'),writeActive:r=>localStorage.setItem('nyan-cube-v01-maou',r)});gate.authorize(before,next);gate.commit(before,JSON.stringify(next));const scoped=maouScopedKey(uid),env=unpackLocalEnvelope(localStorage.getItem(scoped));localStorage.setItem(scoped,packLocalEnvelope({...env,data:{'nyan-cube-v01-maou':JSON.stringify(next)},dirty:false}));harness.remote={...harness.remote,record:{...harness.remote.record,revision:harness.remote.record.revision+1,payload:JSON.stringify({'nyan-cube-v01-maou':JSON.stringify(next)})}};canNew=false;say('別IDの新しい挑戦を保存し再読しました。完全クリア履歴はそのままです。');await history()})});
+ const gate=createMaouProtection({storage:localStorage,uid,validator,hasLock:()=>!!lock,assertOwner:assertMockOwner,readActive:()=>localStorage.getItem('nyan-cube-v01-maou'),writeActive:r=>localStorage.setItem('nyan-cube-v01-maou',r)});gate.authorize(before,next);gate.commit(before,JSON.stringify(next));const scoped=maouScopedKey(uid),env=unpackLocalEnvelope(localStorage.getItem(scoped));localStorage.setItem(scoped,packLocalEnvelope({...env,data:{'nyan-cube-v01-maou':JSON.stringify(next)},dirty:false}));harness.remote={...harness.remote,record:{...harness.remote.record,revision:harness.remote.record.revision+1,payload:JSON.stringify({'nyan-cube-v01-maou':JSON.stringify(next)})}};localStorage.setItem('nyan-mcp-synthetic-remote-v1',JSON.stringify(harness.remote));canNew=false;say('別IDの新しい挑戦を保存し再読しました。完全クリア履歴はそのままです。');await history()})});
 try{if(mock)player={uid:harness.uid,nickname:'模擬プレイヤー'};else{const sdk=await import('https://anmilited.github.io/nyan-portal/portal-sdk.js');player=await sdk.getPortalPlayer()}
  uid=player?.uid??null;validator=createMaouValidator({uid});vault=createClearVault({storage:localStorage,uid,validate:validator.validate});$('owner').textContent=player?'現在の共通IDで確認します。':'ゲストの記録として確認します。';$('mock-tools').hidden=!mock;if(mock)$('write-policy').textContent='ループバック上の模擬環境：実サービスへの通信なし';await withBusy(compare);
 }catch{say('本人確認または保存の読み取りができません。データは変更していません。');$('compare').disabled=true}
