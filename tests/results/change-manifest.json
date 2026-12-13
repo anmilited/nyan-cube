@@ -1,0 +1,179 @@
+{
+  "base": "b94913772f364b9002e137f23a4293bf20ff6ee5",
+  "implementationSHA": "132ea8ad037898936bc6f47957ef73cc36ea65b8",
+  "branch": "development/maou-clear-protection",
+  "files": [
+    {
+      "file": "MCP_1_5_IMPLEMENTATION_REPORT.md",
+      "reason": "Implementation and remaining verification report"
+    },
+    {
+      "file": "assets/maou-recovery.css",
+      "reason": "Isolated read-only diagnosis and mock-only durable recovery"
+    },
+    {
+      "file": "cloud-advanced-preview.mjs",
+      "reason": "Mandatory comparison before adoption/sync and read-only navigation suspension"
+    },
+    {
+      "file": "cloud-save-slots.mjs",
+      "reason": "Preserve paw forward rules with semantic object equality"
+    },
+    {
+      "file": "index.html",
+      "reason": "Integrate entry/final-save gates, read-only completed view, failure export and clock/queue fixes"
+    },
+    {
+      "file": "maou-clear-vault.mjs",
+      "reason": "Immutable validated archive and progress comparison"
+    },
+    {
+      "file": "maou-protection.mjs",
+      "reason": "Exact-owner CAS/replacement protection"
+    },
+    {
+      "file": "maou-reconcile.mjs",
+      "reason": "Three-source/journal comparison and exact snapshots"
+    },
+    {
+      "file": "maou-recovery-backup.mjs",
+      "reason": "Isolated read-only diagnosis and mock-only durable recovery"
+    },
+    {
+      "file": "maou-recovery-transaction.mjs",
+      "reason": "Isolated read-only diagnosis and mock-only durable recovery"
+    },
+    {
+      "file": "maou-recovery-ui.mjs",
+      "reason": "Isolated read-only diagnosis and mock-only durable recovery"
+    },
+    {
+      "file": "maou-recovery.html",
+      "reason": "Isolated read-only diagnosis and mock-only durable recovery"
+    },
+    {
+      "file": "maou-save-validation.mjs",
+      "reason": "Actual engine/Worker reference validation"
+    },
+    {
+      "file": "tests/fixtures/mcp/generator-1.json",
+      "reason": "Synthetic legal-replay fixtures"
+    },
+    {
+      "file": "tests/fixtures/mcp/generator-2.json",
+      "reason": "Synthetic legal-replay fixtures"
+    },
+    {
+      "file": "tests/mcp-browser.test.mjs",
+      "reason": "Native, integration, browser and unchanged-engine regression"
+    },
+    {
+      "file": "tests/mcp-fixtures-generate.mjs",
+      "reason": "Native, integration, browser and unchanged-engine regression"
+    },
+    {
+      "file": "tests/mcp-fixtures.mjs",
+      "reason": "Native, integration, browser and unchanged-engine regression"
+    },
+    {
+      "file": "tests/mcp-regression.test.mjs",
+      "reason": "Native, integration, browser and unchanged-engine regression"
+    },
+    {
+      "file": "tests/mcp-source-audit.mjs",
+      "reason": "Native, integration, browser and unchanged-engine regression"
+    },
+    {
+      "file": "tests/results/change-manifest.json",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/core-19.txt",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/fixed-native-command-results.json",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/fixed-portal-native.txt",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/fixed-sha-verification.json",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/mcp-browser-first-run.json",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/mcp-browser-targeted.json",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/mcp-browser.json",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/mcp-native.json",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/mcp-retest-history.json",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/mcp-source-audit.json",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/picross-evolution.txt",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/picross-view.txt",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/portal-emulator.txt",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/portal-native.txt",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/release-safety.json",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/screenshots/completed-view-390.png",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/screenshots/history-390.png",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/screenshots/recovery-320.png",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/screenshots/recovery-375.png",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/screenshots/recovery-390.png",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/screenshots/recovery-430.png",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    },
+    {
+      "file": "tests/results/screenshots/recovery-768.png",
+      "reason": "Mock test evidence, screenshots, source/permission audit"
+    }
+  ]
+}

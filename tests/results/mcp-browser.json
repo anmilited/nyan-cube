@@ -1,0 +1,117 @@
+{
+  "browser": "156.0.8078.79",
+  "node": "v22.22.0",
+  "scope": "Local Chromium with actual game/Worker modules; legal-replay completion injected for ranking test only; no real services",
+  "synthetic": true,
+  "externalRequests": [],
+  "pageErrors": [],
+  "results": [
+    {
+      "id": "T16",
+      "name": "real recovery UI archive only double-click export and reload sends zero",
+      "status": "PASS"
+    },
+    {
+      "id": "T17",
+      "name": "screen recovery reconcile fresh run reload and validated history",
+      "status": "PASS"
+    },
+    {
+      "id": "T16",
+      "name": "non-mock recovery has no write actions and comparison is read-only",
+      "status": "PASS"
+    },
+    {
+      "id": "T19",
+      "name": "legacy cloud individual-check URL redirects before game resume",
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "name": "mobile recovery layout 320",
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "name": "mobile recovery layout 375",
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "name": "mobile recovery layout 390",
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "name": "mobile recovery layout 430",
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "name": "mobile recovery layout 768",
+      "status": "PASS"
+    },
+    {
+      "id": "T23",
+      "name": "UI invalid backup owner rejected non-destructively",
+      "status": "PASS"
+    },
+    {
+      "id": "T16",
+      "name": "game completed restore is read-only without any pending ranking flush",
+      "status": "PASS"
+    },
+    {
+      "id": "T18",
+      "name": "normal fresh completion sends with stable idempotent result IDs",
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "name": "completed-view seed button creates a new run and preserves original clear",
+      "status": "PASS"
+    },
+    {
+      "id": "T11",
+      "name": "initial clear quota holds memory blocks actions exports and retries",
+      "status": "PASS"
+    },
+    {
+      "id": "T14",
+      "name": "real shared tab lock refuses another game tab without overwriting",
+      "status": "PASS"
+    },
+    {
+      "id": "T14",
+      "name": "auth changes are caught synchronously by the final game write gate",
+      "status": "PASS"
+    },
+    {
+      "id": "T20",
+      "name": "leaving a completed Maou view keeps tutorial and its own save working",
+      "status": "PASS"
+    },
+    {
+      "id": "T12",
+      "name": "interrupted recovery is detected and resumed from its saved operation",
+      "status": "PASS"
+    },
+    {
+      "id": "T16",
+      "name": "history button preserves pending and current bytes across pagehide",
+      "status": "PASS"
+    },
+    {
+      "id": "T24",
+      "name": "cloud startup conflict blocks manual accept online and pagehide",
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "name": "browser errors and unmocked external network are zero",
+      "status": "PASS"
+    }
+  ],
+  "passed": 21,
+  "failed": 0
+}

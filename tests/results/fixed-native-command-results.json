@@ -1,0 +1,36 @@
+{
+  "sha": "132ea8ad037898936bc6f47957ef73cc36ea65b8",
+  "node": "v22.22.0",
+  "results": [
+    {
+      "command": "node tests/maou-clear-vault.test.mjs",
+      "exitCode": 0,
+      "stdout": "19 MCP core assertions passed",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/picross-evolution.test.mjs",
+      "exitCode": 0,
+      "stdout": "PICROSS EVOLUTION fixtures and solver passed",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/picross-view.test.mjs",
+      "exitCode": 0,
+      "stdout": "{ fitCases: 36, anchorCases: 51, chipCases: 8, gestureTests: true }",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/mcp-regression.test.mjs",
+      "exitCode": 0,
+      "stdout": "{\"passed\":67,\"failed\":0}",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/mcp-source-audit.mjs",
+      "exitCode": 0,
+      "stdout": "PASS T22: 11 original engine/worker/view blobs and synthetic fixture provenance",
+      "stderr": ""
+    }
+  ]
+}

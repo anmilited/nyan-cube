@@ -1,0 +1,72 @@
+{
+  "test": "T22",
+  "base": "b94913772f364b9002e137f23a4293bf20ff6ee5",
+  "engineFiles": [
+    {
+      "file": "maou.mjs",
+      "blob": "34baa059a17c582c9336e7c344283ff67cb52641",
+      "unchanged": true
+    },
+    {
+      "file": "maou-worker.mjs",
+      "blob": "50f84e894e8e93a9177203dfe65171847ee00bb3",
+      "unchanged": true
+    },
+    {
+      "file": "miracle-paw.mjs",
+      "blob": "c474213cea4927622b2684250dfe9db72e553f71",
+      "unchanged": true
+    },
+    {
+      "file": "generation-version.mjs",
+      "blob": "82c2a4a72399119ba9adaaad1203500ddaf9bde2",
+      "unchanged": true
+    },
+    {
+      "file": "puzzle.mjs",
+      "blob": "4b59c9901fda96175a953bed117bf5afbb94b120",
+      "unchanged": true
+    },
+    {
+      "file": "practice.mjs",
+      "blob": "5c2ac40c87c795a37940fa1b5ee3ce5833b4a093",
+      "unchanged": true
+    },
+    {
+      "file": "practice-worker.mjs",
+      "blob": "d5db7f986f3740973fa1e190f05234796c0925d0",
+      "unchanged": true
+    },
+    {
+      "file": "picross-generation-v2.mjs",
+      "blob": "7126ad5da8e14d21ce34058cfe52dd242045b3fe",
+      "unchanged": true
+    },
+    {
+      "file": "picross-view.mjs",
+      "blob": "193603ad3ce60c6f6f54aa15c7a6fa5335c3a615",
+      "unchanged": true
+    },
+    {
+      "file": "maou-watch.html",
+      "blob": "051e79a98cd7b9932142dcc961b54f0f4f69f919",
+      "unchanged": true
+    },
+    {
+      "file": "assets/maou.css",
+      "blob": "8d95f7717d1ea3ff8b5bf77a431230f7f2c1d91f",
+      "unchanged": true
+    }
+  ],
+  "syntheticFixturesOnly": true,
+  "fixtureHashes": [
+    {
+      "generator": 1,
+      "sha256": "08081fbcc54e15b83b0739fca82e66846fcc7835c3e33e281e34d9e6554f2ff6"
+    },
+    {
+      "generator": 2,
+      "sha256": "45d358deac45be6290a32f4194610225c3bcdc52c9dfb8a8f89de9872e5601c3"
+    }
+  ]
+}

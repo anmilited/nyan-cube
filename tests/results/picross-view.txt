@@ -1,0 +1,1 @@
+{ fitCases: 36, anchorCases: 51, chipCases: 8, gestureTests: true }

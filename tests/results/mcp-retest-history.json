@@ -1,0 +1,16 @@
+{
+  "syntheticOnly": true,
+  "history": [
+    {"finding":"Checkpoint allowed truthy asynchronous validators and field-order conflicts","resolution":"Strict synchronous true; canonical semantic equality; raw archive retained"},
+    {"finding":"Unknown-owner failure marker could authorize a replacement","resolution":"Keep marker, refuse owner inference and replacement; newly written markers retain owner"},
+    {"finding":"Initial browser test clicked a closed details element","resolution":"Open actual disclosure before clicking; UI assertion retained"},
+    {"finding":"Completion fixture used zero time after the running clock advanced","resolution":"Legal replay fixture plus nondecreasing synthetic elapsed time; do not relax forward guard"},
+    {"finding":"Progress flush started before the clear result entered the queue","resolution":"Defer progress flush until synchronous queue construction completes; preserve result IDs"},
+    {"finding":"requestAnimationFrame timestamp can precede initialization performance.now","resolution":"Clamp UI clock delta to zero or greater; retain strict nonnegative save validation"},
+    {"finding":"Synthetic completion bypassed the normal pending-save operation gate","resolution":"Test hook now respects actual paw/busy locks and injects quota/completion atomically"},
+    {"finding":"Auth test snapshot could precede a legitimate normal frame save","resolution":"Capture before bytes and switch auth in one browser task; synchronous final owner gate tested"},
+    {"finding":"History navigation could invoke normal pagehide cloud flush","resolution":"Suspend synchronization and timers before read-only navigation; test pending and original bytes"},
+    {"finding":"Firebase Emulator could not initialize cache in the default home","resolution":"Use writable XDG_CONFIG_HOME and FIREBASE_EMULATORS_PATH; subsequent download denied 403 by environment policy"}
+  ],
+  "finalEvidence":"Fixed-SHA command results and mcp-native.json / mcp-browser.json; emulator remains UNVERIFIED"
+}

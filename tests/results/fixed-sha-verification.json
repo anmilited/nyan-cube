@@ -1,0 +1,421 @@
+{
+  "dateJST": "2026-12-13",
+  "method": "Fresh HTTPS clones from GitHub, fixed HEAD assertion, byte-for-byte SHA256 comparison, native and browser rerun",
+  "cubeSHA": "132ea8ad037898936bc6f47957ef73cc36ea65b8",
+  "portalSHA": "8d1f95d528ba4d6a9071d629c521cba93adf29b8",
+  "sourceFiles": [
+    {
+      "file": "NYAN_CUBE_PORTAL_INTEGRATION.md",
+      "sha256": "968169eb1510b02aba701cd3fbb64f3d0e8cb4b292ab551c10a47d1cc5a9cb4f"
+    },
+    {
+      "file": "PAW_OF_MIRACLE_AXIS_IMPLEMENTATION.md",
+      "sha256": "a68898498c62d41afbfb2e417945109fa7fe9329387edee96e88943deb06e64a"
+    },
+    {
+      "file": "PICROSS_EVOLUTION_IMPLEMENTATION.md",
+      "sha256": "958b3663a78fcefadaf0937909234919bece9da7cfac08e861cf28f7f6c2847f"
+    },
+    {
+      "file": "PICROSS_FULLSCREEN_IMPLEMENTATION.md",
+      "sha256": "74bf37fd3a70babfe866ec16fe411ff6e2e1ce706c816bf4765b310ee27c39f4"
+    },
+    {
+      "file": "README.md",
+      "sha256": "ae08e1b694e32f8050ead2ab4206a85613a03159c8bb520ef4bc08ddcd17ac3e"
+    },
+    {
+      "file": "assets/maou-castle.svg",
+      "sha256": "0a9cce93bd118837bee962924bf9938647daf988867878719275d438cc1ab2b4"
+    },
+    {
+      "file": "assets/maou-cat.svg",
+      "sha256": "a07888120752d9353af0cefeb5153d0348ecee774f88a9ec59edee4c5adc87b4"
+    },
+    {
+      "file": "assets/maou-floor2.svg",
+      "sha256": "6ee14c1f5032a14c7d680bf759dcc7588d2ddb8aa90819127b671eff2222b510"
+    },
+    {
+      "file": "assets/maou-floor3.svg",
+      "sha256": "6558d43cebf3af65d04cf0b3de6b5b83aef5610cfe7c1dcc214e08ac6c05cf98"
+    },
+    {
+      "file": "assets/maou-floor4.svg",
+      "sha256": "0df93b4f447f37e42c10a3dd309010b6ba6d96f12b2434e646618255c343251a"
+    },
+    {
+      "file": "assets/maou-floor5.svg",
+      "sha256": "76aee6e3e17d81e27e100f0b58ee73e98acd8f8f308fd505e9d13e8d462f5d0b"
+    },
+    {
+      "file": "assets/maou-recovery.css",
+      "sha256": "e830b6e2cfc0e20371c09fbd5cfd690afd55d78399d9f47cbb8a504e3e2d9c2b"
+    },
+    {
+      "file": "assets/maou.css",
+      "sha256": "b597dc0f112e38be42a3db3e341c181ffb496f7a8ef11020bab4c0ee0bfc2da2"
+    },
+    {
+      "file": "assets/nyan-cat.svg",
+      "sha256": "0e3d5fc69665bdb56905111029d5247a781de9b4b84b96d2e25f0ca33edebab5"
+    },
+    {
+      "file": "assets/picross-fullscreen.css",
+      "sha256": "05588da7197eef27a81d9c7354c78e01b92719f5de10f13571b9287428fe6616"
+    },
+    {
+      "file": "assets/workshop.css",
+      "sha256": "82831200e2fa4ecd396e6d56d5290d0ce803b1f76f7f9b51b6f3302ca472a94d"
+    },
+    {
+      "file": "assets/workshop.svg",
+      "sha256": "10802aabf85230b8c959fb5acd93cc18350cb050b145b0ad1d0c4422dd22303a"
+    },
+    {
+      "file": "cloud-advanced-preview.mjs",
+      "sha256": "fa772bb940a2c127151ece89ebb2a78a3b88d730e6ddd1d51f9b06dbbb1af3aa"
+    },
+    {
+      "file": "cloud-save-slots.mjs",
+      "sha256": "1d54f1a59e7335420c0cf013a280fcb7d81673023ae9fe111bfab25e0cf24f9b"
+    },
+    {
+      "file": "generation-version.mjs",
+      "sha256": "68d3582646b86a59081d151bfa89b04e1ead3db29b8c04e77d19f43994d14545"
+    },
+    {
+      "file": "index.html",
+      "sha256": "443c9363287c6e03a7a69505f5bf7bed8e8c4e822096e35672790010aca4e264"
+    },
+    {
+      "file": "maou-clear-vault.mjs",
+      "sha256": "c07fd7e91ba73019451fb3a5d430b659acf01d281ec11e6d0a5fffceec04fe32"
+    },
+    {
+      "file": "maou-protection.mjs",
+      "sha256": "f6cba85a6139590f12b746d3d85de0108f80a87f04f436098d46c414598b8883"
+    },
+    {
+      "file": "maou-reconcile.mjs",
+      "sha256": "74ec76bbcc5b36461d18ec3e7113889fd17935139580736ce332b3572b94c8a6"
+    },
+    {
+      "file": "maou-recovery-backup.mjs",
+      "sha256": "6497e2b93ca58ebb9f068d0c9b0997f60693d8fac0aa5d7e0ad67c99ec86d01b"
+    },
+    {
+      "file": "maou-recovery-transaction.mjs",
+      "sha256": "6c8a60bfd13118ae58c2496a5cc823cb37aa20cc552e3351409147820538ba6b"
+    },
+    {
+      "file": "maou-recovery-ui.mjs",
+      "sha256": "1eb5934e1762fabef6eec2731f257316016c5c6042e63406bdf6e2845996210e"
+    },
+    {
+      "file": "maou-recovery.html",
+      "sha256": "288e2f86c7f44fd4a2c40df8992eebbcf94281086109f7bc624abd60f476821e"
+    },
+    {
+      "file": "maou-save-validation.mjs",
+      "sha256": "3b0363f1f0c250fc0a98be3269962a60d01acb757442fac49a93b4b5fbe7f742"
+    },
+    {
+      "file": "maou-watch.html",
+      "sha256": "9d8e81e5511006ec34a3846b4f41f8aeaa1a92f7eb2ec83f6a0d121df96dd4d1"
+    },
+    {
+      "file": "maou-worker.mjs",
+      "sha256": "38edbb255dc038ca0e682db908f0808fc21529a6c704b4e53884d0a10bda8c00"
+    },
+    {
+      "file": "maou.mjs",
+      "sha256": "5b92b13fec372478966b04330bb3cafd5296f04e1e204d83609e9fd7ce129149"
+    },
+    {
+      "file": "miracle-paw.mjs",
+      "sha256": "bb7ff7a04f91ca9c4c1c07063e49b4b8df5e2da7091dcbbb5059fa7cfff3f2df"
+    },
+    {
+      "file": "picross-generation-v2.mjs",
+      "sha256": "7607c9983e51ffd8ed45391138085e288930b9de7f0107f367c42b0847d8acb9"
+    },
+    {
+      "file": "picross-view.mjs",
+      "sha256": "8d038d2ea0d038f2391cd35d95d4d8603783868e2f261513ea80980562ad3ced"
+    },
+    {
+      "file": "practice-worker.mjs",
+      "sha256": "e519442ae9de22195bfe694d305d0bd73a841f0d8f58fbc017e8fd40921e0d1b"
+    },
+    {
+      "file": "practice.mjs",
+      "sha256": "815a4a9a8085f2d306465fd17378febbeea1f4b4d8f1878bdf2726eceab56bca"
+    },
+    {
+      "file": "puzzle.mjs",
+      "sha256": "fcba5cee3e4fcfe28ab89e2784d072e9edddead3eeb1e8817de82fc92a0ef47e"
+    },
+    {
+      "file": "tests/fixtures/mcp/generator-1.json",
+      "sha256": "08081fbcc54e15b83b0739fca82e66846fcc7835c3e33e281e34d9e6554f2ff6"
+    },
+    {
+      "file": "tests/fixtures/mcp/generator-2.json",
+      "sha256": "45d358deac45be6290a32f4194610225c3bcdc52c9dfb8a8f89de9872e5601c3"
+    },
+    {
+      "file": "tests/maou-clear-vault.test.mjs",
+      "sha256": "72b02efc130db5d06009054f3a4cef0679574e745b7708c839a42ffd77999a80"
+    },
+    {
+      "file": "tests/mcp-browser.test.mjs",
+      "sha256": "fff27d87104c73a31a083a5447e2fc36b486997c7add0b1372e9d92c0e410c10"
+    },
+    {
+      "file": "tests/mcp-fixtures-generate.mjs",
+      "sha256": "4679561f7357cb19d938758aea438b41c731808fd9fbb814b3ab7feddcda8724"
+    },
+    {
+      "file": "tests/mcp-fixtures.mjs",
+      "sha256": "3b133fdab556b2b7cc3eabb2c9552c991fbad283552b5f354d5bb523d689cd2d"
+    },
+    {
+      "file": "tests/mcp-regression.test.mjs",
+      "sha256": "31d83d10c7d1eae659ffb9d8c09ce3828369691646763a1a70874681a89d8743"
+    },
+    {
+      "file": "tests/mcp-source-audit.mjs",
+      "sha256": "f53e1b2dd862230a0e462ed39a9982499f265dea8f7a5597a3b4cf0d52031f29"
+    },
+    {
+      "file": "tests/picross-evolution.test.mjs",
+      "sha256": "4cdde120fea08b3c42ec0de203c3366686e77b9294193c59bcf4518eff7156d7"
+    },
+    {
+      "file": "tests/picross-view.test.mjs",
+      "sha256": "bd48267ea4ee23c4cdf3882e4ee300f3393361980739be518f27e3acd81ce671"
+    },
+    {
+      "file": "wood-visual.mjs",
+      "sha256": "da92ccb244f56fd352f78f4f9324ad6818294d73d7e86c64a435876fad4bb7de"
+    }
+  ],
+  "portalFiles": [
+    {
+      "file": ".github/workflows/cloud-sync-validation.yml",
+      "sha256": "f7d0d3e0d90db0fbf7626c40607fddce0d3aa49a007e4bbf8a03718886564849"
+    },
+    {
+      "file": "CLOUD_SAVE_INTEGRATION.md",
+      "sha256": "7d75bf89187201d2f4d13d380aefb1bd08ed6114faecf85eaaf4881ff9f58d8a"
+    },
+    {
+      "file": "CLOUD_SAVE_PHASE3B_QA.md",
+      "sha256": "1e10703ef7519d251228cb2102b3baa1784513f42e7fcaab06a827a82361c45d"
+    },
+    {
+      "file": "CLOUD_SAVE_PHASE3C_QA.md",
+      "sha256": "4211dbaa03d581fc7fcd1d7ee3ddf9818384caca6058c72cdc431b07907df44d"
+    },
+    {
+      "file": "CLOUD_SAVE_PHASE4A_QA.md",
+      "sha256": "72086940721daca28908abea60d6359453aa3da660a9b975e9afaa7056945207"
+    },
+    {
+      "file": "CLOUD_SAVE_PHASE4B_QA.md",
+      "sha256": "1455bf9def030f7845aca42e5590fb0921e339d5aa64205adbb8578772136a0c"
+    },
+    {
+      "file": "GAME_INTEGRATION.md",
+      "sha256": "ad5a03338307f43604535065e2ea7edbd5caa96bf8a780cabfc4c1093da17922"
+    },
+    {
+      "file": "PLAYER_SETUP.md",
+      "sha256": "b638e9e7c810aa92cd7f98ba2d28024bcd9de0ca65571f6c8f150563895d28b1"
+    },
+    {
+      "file": "SPECTATE_INTEGRATION.md",
+      "sha256": "73c2cd9f27df3f7930a966da81763d25e19f1a2a630fc83fda17c57a759dfd99"
+    },
+    {
+      "file": "apple-touch-icon.png",
+      "sha256": "30f679533c5ff5bfa70800579e1938677725e750e674bb24bf159f48690cd4a9"
+    },
+    {
+      "file": "cloud-advanced-bridge.mjs",
+      "sha256": "77bbe4cac1ce5c48eb84dfc40f84bde25f5cbc70d82cd00371956b6d71f34c79"
+    },
+    {
+      "file": "cloud-bulk-core.mjs",
+      "sha256": "5d45f475534ad544d2b88f7ad76dfcf4a2328ebf72afbd2c0765baea8ad11793"
+    },
+    {
+      "file": "cloud-bulk-legacy.mjs",
+      "sha256": "cb372f428425e24b2d82f3f4a8f446684677660c9ede613dbd7285ae1b7a28ca"
+    },
+    {
+      "file": "cloud-bulk-receipts.mjs",
+      "sha256": "63e7f9f7f377cfd8db2f657b2727a30016d7df9574d80d587458aed06d68c9ed"
+    },
+    {
+      "file": "cloud-bulk-ui.mjs",
+      "sha256": "49c9ed40c5ec7fc46dd2b3d1c5a95d7b65c76e700b44c2f05da5ac58af5b8c76"
+    },
+    {
+      "file": "cloud-migration-backup.mjs",
+      "sha256": "e5cf5d916b8c322d620e7aa76bd967866fd302e5549bcd0c8fa6ecf96ae1d724"
+    },
+    {
+      "file": "cloud-migration.html",
+      "sha256": "17f9215a5a05b92412ef5d1edc5f6242160a86845a549898b469f2d63be92163"
+    },
+    {
+      "file": "cloud-profile-bridge.mjs",
+      "sha256": "07ef885b7ee167de59e714a22d8bbe069798cc6a37273a9b44ea8a5263a0ceb8"
+    },
+    {
+      "file": "cloud-puzzle-bridge.mjs",
+      "sha256": "d55f896f173e237fe1c59b03fd674fa7aad71d6c8004231d586a1b00e5532162"
+    },
+    {
+      "file": "cloud-rescue-core.mjs",
+      "sha256": "75c660161be2dc33c3186148bba92caac2e833d385470c45ed3ec8e40e857b89"
+    },
+    {
+      "file": "cloud-rescue-history.mjs",
+      "sha256": "1449a79cf7b3562e466f478499b9ad2d065d801193fbe9a7ce163ba5f13edf84"
+    },
+    {
+      "file": "cloud-rescue-ui.mjs",
+      "sha256": "beaee654b1543718f798387e80482a98a83ae707ee4645a5f81f544dbe916565"
+    },
+    {
+      "file": "cloud-rescue.html",
+      "sha256": "afecf99803ed19327e6c73ea5cf0cb741420dac0b821a79b298d45e3d3b7cd4f"
+    },
+    {
+      "file": "cloud-save-core.mjs",
+      "sha256": "8e1ddfaf3f41c1a5f353e9db6fef952afe2417d995817fda5308b7d0cb2c3f85"
+    },
+    {
+      "file": "cloud-save-sdk.js",
+      "sha256": "7cfcc45e28697f3c6080c6ed17849f7c855de6c90c0a0a44866116dd7cf094ce"
+    },
+    {
+      "file": "cloud-sync-beta.html",
+      "sha256": "9745cd6e0e37f16762e47af42fdd02a8bc14f32b6a480159a0436d8dc85569e3"
+    },
+    {
+      "file": "cloud-sync-usage.html",
+      "sha256": "7236e13fe6332d358e43750bbec0a2c76061778359ac92ecec2a2cb151c91472"
+    },
+    {
+      "file": "database.rules.json",
+      "sha256": "608366d1c311b9382c8905b4affebb00059eca453eb99e03be417abe3b53e31e"
+    },
+    {
+      "file": "firebase.cloud-sync-test.json",
+      "sha256": "cad26db947cde70159b95d38428bc9144963f05472964ef0670c6e3b051d3564"
+    },
+    {
+      "file": "index.html",
+      "sha256": "dc1154a4386766828ff7a06adae1a4b3b3add0155b5396e539150fe86b7f4855"
+    },
+    {
+      "file": "player.js",
+      "sha256": "888894769344ad04dfff039a08cd7802ae0fe6ea30de5352c4245c725fc6b5f9"
+    },
+    {
+      "file": "portal-config.js",
+      "sha256": "04819edf4d11486d963bd14d89313c44219a82411b9a9912fb740d956d1cd982"
+    },
+    {
+      "file": "portal-sdk.js",
+      "sha256": "78f9e03524cf7c30c474185a765321570eb8aadf829176607de5307552ec9387"
+    },
+    {
+      "file": "ranking-aggregate.js",
+      "sha256": "04a6005147ad3382729e96c45906273d8acd75e44c242455138cec1c3ddd3cbb"
+    },
+    {
+      "file": "ranking-catalog.js",
+      "sha256": "356efd115245f37bf80858ec02c8397253f6cf15c08f2edff34a93c727b57ce9"
+    },
+    {
+      "file": "ranking.js",
+      "sha256": "60b90f017cd52a69dcae1e6bfde861b2c81b78599cf081ac41be6379ce9b0ed6"
+    },
+    {
+      "file": "spectate-sdk.js",
+      "sha256": "c5e13afb0a2337e5ee5a3122c23c9cfaa5a5c3f42a09941d19d852a5b1611ab3"
+    },
+    {
+      "file": "spectate.js",
+      "sha256": "6b76ff11d3238911297697925a503d5c2a3b8144217d9ac73852868c83462dd7"
+    },
+    {
+      "file": "tests/cloud-bulk-migration.test.mjs",
+      "sha256": "460d959a654b4a8226d9e3a5dea26c330058ec43e14d0944f116c1e47a183f99"
+    },
+    {
+      "file": "tests/cloud-bulk-receipts.test.mjs",
+      "sha256": "4401ba314ba69db9edf9836744542dff5f64a292395572932719fcf5c4d285e4"
+    },
+    {
+      "file": "tests/cloud-rescue-history.test.mjs",
+      "sha256": "b89eaff71616633cee41141f7b33b4bdd0e882da18eaac714c53006c2dc17239"
+    },
+    {
+      "file": "tests/cloud-rescue-ranking.test.mjs",
+      "sha256": "a8f44921197082c700266433cd1e1bfe65888e090b5cc02ea7b4effaf463e1e0"
+    },
+    {
+      "file": "tests/cloud-save-core.test.mjs",
+      "sha256": "f825abfdbaeba3ee61b86c07870b2a93abc8adf752f8aae5a5e6657228d9a8a6"
+    },
+    {
+      "file": "tests/cloud-save-phase4b.test.mjs",
+      "sha256": "4a964c066780b1647e71860ad0a53f23c99f5ed8036a70ad1e76cc996cd0233b"
+    },
+    {
+      "file": "tests/cloud-save-rules.emulator.mjs",
+      "sha256": "fad4f1bf38763ac2dfd352c924db438dc06f0c1a4257e8a27e5a9e6ce24ca8d6"
+    },
+    {
+      "file": "tests/mcp-diagnostics.test.mjs",
+      "sha256": "64da0afc0dbc4e852eda014cb157fe369d9b3cf4daeaec1ef150813cb1506d39"
+    }
+  ],
+  "results": {
+    "native": 67,
+    "legacyCore": 19,
+    "portal": 25,
+    "browser": 21,
+    "externalGameRequests": 0,
+    "uncaughtBrowserErrors": 0
+  },
+  "emulator": "UNVERIFIED: artifact download denied 403",
+  "testReportHashes": [
+    {
+      "file": "mcp-native.json",
+      "sha256": "de4a76344952df9d53d626a7c777c39de680b2287204d690041a1afeeb461a97"
+    },
+    {
+      "file": "mcp-browser.json",
+      "sha256": "8c082bde58068e5f37249baf3f91e8edf36b3b4916ba76aa00b4b5afd4eafd00"
+    },
+    {
+      "file": "fixed-native-command-results.json",
+      "sha256": "c767464558da12b1422dbe4e3a02ab7f485842e6ec8b2707907c5d0982cdab34"
+    },
+    {
+      "file": "fixed-portal-native.txt",
+      "sha256": "e2d4e7cddbfa19d4fc9ed7cdaa3d994d211a853335ab4b65805e1c811cfcfbf1"
+    },
+    {
+      "file": "mcp-source-audit.json",
+      "sha256": "a99ee468bc9a2a8040cd315b7894d0bbf7f58d1fb50d8794b231579c87455980"
+    }
+  ]
+}

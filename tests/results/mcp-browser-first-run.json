@@ -1,0 +1,79 @@
+{
+  "browser": "156.0.8078.79",
+  "node": "v22.22.0",
+  "scope": "Local Chromium with actual game/Worker modules; legal-replay completion injected for ranking test only; no real services",
+  "synthetic": true,
+  "externalRequests": [],
+  "pageErrors": [],
+  "results": [
+    {
+      "id": "T16",
+      "name": "real recovery UI archive only double-click export and reload sends zero",
+      "status": "PASS"
+    },
+    {
+      "id": "T17",
+      "name": "screen recovery reconcile fresh run reload and validated history",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#reconcile')\u001b[22m\n\u001b[2m    - locator resolved to <button id=\"reconcile\">現行枠を整合（模擬）</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /workspace/nyan-cube/tests/mcp-browser.test.mjs:27:35\n    at async test (/workspace/nyan-cube/tests/mcp-browser.test.mjs:6:37)\n    at async file:///workspace/nyan-cube/tests/mcp-browser.test.mjs:25:1"
+    },
+    {
+      "id": "T16",
+      "name": "non-mock recovery has no write actions and comparison is read-only",
+      "status": "PASS"
+    },
+    {
+      "id": "T19",
+      "name": "legacy cloud individual-check URL redirects before game resume",
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "name": "mobile recovery layout 320",
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "name": "mobile recovery layout 375",
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "name": "mobile recovery layout 390",
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "name": "mobile recovery layout 430",
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "name": "mobile recovery layout 768",
+      "status": "PASS"
+    },
+    {
+      "id": "T23",
+      "name": "UI invalid backup owner rejected non-destructively",
+      "status": "PASS"
+    },
+    {
+      "id": "T16",
+      "name": "game completed restore is read-only without any pending ranking flush",
+      "status": "PASS"
+    },
+    {
+      "id": "T18",
+      "name": "normal fresh completion queues existing idempotent IDs; repeated finish does not duplicate",
+      "status": "FAIL",
+      "error": "page.waitForFunction: Timeout 30000ms exceeded.\n    at /workspace/nyan-cube/tests/mcp-browser.test.mjs:36:448\n    at async test (/workspace/nyan-cube/tests/mcp-browser.test.mjs:6:37)\n    at async file:///workspace/nyan-cube/tests/mcp-browser.test.mjs:36:1"
+    },
+    {
+      "id": "T21",
+      "name": "browser errors and unmocked external network are zero",
+      "status": "PASS"
+    }
+  ],
+  "passed": 11,
+  "failed": 2
+}

@@ -1,0 +1,146 @@
+{
+  "dateJST": "2026-12-13",
+  "repos": {
+    "cube": {
+      "mainSHA": "ba3d2432dbe33b7438f56ec8a2faceddcc0b5ec8",
+      "pages": {
+        "build_type": "legacy",
+        "source": {
+          "branch": "main",
+          "path": "/"
+        }
+      },
+      "workflows": [
+        {
+          "name": "pages-build-deployment",
+          "path": "dynamic/pages/pages-build-deployment",
+          "state": "active"
+        }
+      ],
+      "recentDeployments": [
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        }
+      ]
+    },
+    "portal": {
+      "mainSHA": "ce70b476cacffbf04835af29c92693e0bc2cbbe2",
+      "pages": {
+        "build_type": "legacy",
+        "source": {
+          "branch": "main",
+          "path": "/"
+        }
+      },
+      "workflows": [
+        {
+          "name": "Cloud Sync release safety checks",
+          "path": ".github/workflows/cloud-sync-validation.yml",
+          "state": "active"
+        },
+        {
+          "name": "pages-build-deployment",
+          "path": "dynamic/pages/pages-build-deployment",
+          "state": "active"
+        }
+      ],
+      "recentDeployments": [
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        },
+        {
+          "ref": "main",
+          "environment": "github-pages"
+        }
+      ]
+    }
+  },
+  "prohibitedOperations": {
+    "mainMerges": 0,
+    "deployCommands": 0,
+    "previewDeployCommands": 0,
+    "realFirebaseWrites": 0,
+    "realRankingWrites": 0,
+    "realPlayerRecovery": 0,
+    "realPlayerFixtures": 0,
+    "authBypasses": 0
+  },
+  "emulator": {
+    "status": "UNVERIFIED",
+    "reason": "403 Domain forbidden downloading official artifact; real Firebase was not used as a substitute"
+  },
+  "galaxy": {
+    "sha": "aeb21c5fa801d2d482926fe171902c113a50231f",
+    "clean": true
+  }
+}
