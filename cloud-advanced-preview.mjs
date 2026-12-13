@@ -71,7 +71,7 @@ export function unpackLocalEnvelope(s){
 
 // Phase 3c: one native storage envelope per slot, fixed UID, no realtime listener.
 // The native save API remains synchronous; network I/O never blocks a game action.
-export function createAdvancedStore({game,uid,client,slots,storage,localOnly=[],clock=Date.now,uuid=()=>crypto.randomUUID(),onStatus=()=>{},timerSet=setTimeout,timerClear=clearTimeout}){
+export function createAdvancedStore({game,uid,client,slots,storage,localOnly=[],beforeHydrate=null,clock=Date.now,uuid=()=>crypto.randomUUID(),onStatus=()=>{},timerSet=setTimeout,timerClear=clearTimeout}){
  const names=Object.keys(slots), keys=new Map();for(const slot of names)for(const k of slots[slot].keys){if(keys.has(k))throw Error('DUPLICATE_KEY');keys.set(k,slot)}
  const prefix='nyan-advanced-v1:'+game+':'+uid+':',cache=new Map(),timers=new Map(),tasks=new Map(),states=new Map();
  const encode=(slot,data)=>slots[slot].encode?slots[slot].encode(data):JSON.stringify(data);
@@ -88,6 +88,7 @@ export function createAdvancedStore({game,uid,client,slots,storage,localOnly=[],
  async function hydrate(slot,{importLegacy=false,acceptRemote=false}={}){
   if(acceptRemote&&states.get(slot)!=='conflict')return true;
   let local=read(slot),s=await client.hydrate(slot);
+  if(beforeHydrate&&slot==='maou'&&game==='cube'){const ok=await beforeHydrate({uid,storage,local,remote:s,decode:payload=>validate(slot,decode(slot,payload))});if(!ok){mark(slot,'conflict');return false}}
   if(['offline','unavailable','changed_retry'].includes(s.status)){mark(slot,s.status);return false}
   if(acceptRemote){if(slots[slot].forward&&!slots[slot].forward(local.data,s.record?validate(slot,decode(slot,s.record.payload)):{})){mark(slot,'conflict');return false}if(local.dirty)storage.setItem(prefix+'archive:'+slot+':'+uuid(),packLocalEnvelope(local));s=await client.acceptRemote(slot,s.token);if(s.status!=='synced'){mark(slot,s.status);return false}}
   else if(s.status==='conflict'&&(!slots[slot].merge||!local.dirty)){mark(slot,'conflict');return false}
@@ -134,7 +135,7 @@ export function createAdvancedStore({game,uid,client,slots,storage,localOnly=[],
  async function prepare(options={}){let ok=true;for(let i=0;i<names.length;i+=3){await Promise.all(names.slice(i,i+3).map(async slot=>{try{if(!await hydrate(slot,options))ok=false}catch{mark(slot,'local_error');ok=false}}))}if(ok)for(const slot of names)if(read(slot).dirty)schedule(slot);return ok}
  return {uid,getItem:k=>keys.has(k)?read(keys.get(k)).data[k]??null:storage.getItem(localOnly.includes(k)?prefix+'local:'+k:k),setItem:(k,v)=>edit(k,String(v)),removeItem:k=>edit(k,null),prepare,flushAll:async(critical=false)=>{for(const slot of names)await flush(slot,critical);return Object.fromEntries(states)},flushSlot:async slot=>{for(let i=0;i<3;i++){await flush(slot,true);if(!read(slot).dirty)return ['synced','unchanged'].includes(states.get(slot));if(!['pending','deferred'].includes(states.get(slot)))return false}return false},isConfirmed:slot=>!read(slot).dirty&&['synced','unchanged'].includes(states.get(slot)),exportData:()=>Object.fromEntries(names.map(slot=>[slot,read(slot).data])),get states(){return Object.fromEntries(states)}};
 }
-export async function openAdvancedPreview({game,slots,anchor,localOnly=[],legacyAllowed=true}){
+export async function openAdvancedPreview({game,slots,anchor,localOnly=[],legacyAllowed=true,beforeHydrate=null}){
  if(new URLSearchParams(location.search).get('cloud-sync-preview')!=='1')return null;
  const root=document.createElement('div');root.style.cssText='display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;padding:6px';anchor.after(root);
  const status=document.createElement('span');status.setAttribute('role','status');root.append(status);status.textContent='クラウド同期：認証・保存確認中';
@@ -142,7 +143,7 @@ export async function openAdvancedPreview({game,slots,anchor,localOnly=[],legacy
  if(!client){status.textContent='クラウド同期には既存の共通IDが必要です。';throw Error('共通IDでログインしてください。')}
  let release;const lock=await new Promise((resolve,reject)=>navigator.locks.request('nyan-advanced-preview:'+game+':'+client.uid,{ifAvailable:true},async l=>{if(!l){resolve(false);return}resolve(true);await new Promise(r=>release=r)}).catch(reject));
  if(!lock){client.close();throw Error('同じIDで別タブが起動しています。')}
- const store=createAdvancedStore({game,uid:client.uid,client,slots,localOnly,storage:localStorage,onStatus:({states})=>{const v=Object.values(states);status.textContent=v.includes('conflict')?'クラウド同期：競合・端末データ保持中':v.some(x=>['offline','unavailable','local_error'].includes(x))?'クラウド同期：未確認・端末保存':v.some(x=>['pending','deferred','changed_retry'].includes(x))?'クラウド同期：送信待ち':'クラウド同期：確認済み'}});
+ const store=createAdvancedStore({game,uid:client.uid,client,slots,localOnly,beforeHydrate,storage:localStorage,onStatus:({states})=>{const v=Object.values(states);status.textContent=v.includes('conflict')?'クラウド同期：競合・端末データ保持中':v.some(x=>['offline','unavailable','local_error'].includes(x))?'クラウド同期：未確認・端末保存':v.some(x=>['pending','deferred','changed_retry'].includes(x))?'クラウド同期：送信待ち':'クラウド同期：確認済み'}});
  const btn=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;root.append(b);return b};
  let prepared=false;
  btn('移行前バックアップ',()=>downloadMigrationBackup({game,uid:client.uid,storage:localStorage,legacyKeys:[...Object.values(slots).flatMap(s=>s.keys),...localOnly],scopedKeys:[...Object.keys(slots).map(slot=>'nyan-advanced-v1:'+game+':'+client.uid+':'+slot),...localOnly.map(k=>'nyan-advanced-v1:'+game+':'+client.uid+':local:'+k)]}));
