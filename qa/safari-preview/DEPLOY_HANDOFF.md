@@ -11,6 +11,8 @@
 5. previewを作成する。CLIならQA rootから `vercel deploy`。`--prod`は使わない。プロジェクト本番への昇格は今回の引継ぎに含まない。
 6. iPhoneで開くHTTPS URLが `https://anmilited.github.io` および既存製品と完全に異なるoriginであることを確認。GitHub Pagesの別パスは同じoriginなので代替にしない。
 
+「URLを開くだけ」の到達性も確認する。チーム既定のDeployment Protectionでログイン画面になる場合は、架空データだけを扱う**新規QAプロジェクトだけ**の閲覧設定をNEXUSで整える。製品・GALAXYの既存認証保護は変更しない。外部共有用の資格情報をソースへ埋め込まない。
+
 ## 配備後に必須の検証
 
 - 配備ID、Project ID、Team ID、Vercelが参照したGit SHA、完全なQA URLを報告へ追記する。コードのBase Cube/Portal SHAを画面の固定バージョンと照合する。

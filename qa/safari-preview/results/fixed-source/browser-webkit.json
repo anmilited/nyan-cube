@@ -1,0 +1,68 @@
+{
+  "engine": "webkit",
+  "browser": "26.0",
+  "physicalIPhone": false,
+  "origin": "local isolated HTTP",
+  "external": [],
+  "errors": [],
+  "results": [
+    {
+      "id": "all-23-cases",
+      "status": "PASS"
+    },
+    {
+      "id": "native-storage-namespace",
+      "status": "PASS"
+    },
+    {
+      "id": "json-export",
+      "status": "PASS"
+    },
+    {
+      "id": "reload-keeps-results-and-query-does-not-enable-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "viewport-320",
+      "status": "PASS"
+    },
+    {
+      "id": "viewport-375",
+      "status": "PASS"
+    },
+    {
+      "id": "viewport-390",
+      "status": "PASS"
+    },
+    {
+      "id": "viewport-430",
+      "status": "PASS"
+    },
+    {
+      "id": "viewport-768",
+      "status": "PASS"
+    },
+    {
+      "id": "reset-only-own-namespace-and-retest",
+      "status": "PASS"
+    },
+    {
+      "id": "zero-external-requests-or-page-errors",
+      "status": "PASS"
+    },
+    {
+      "id": "csp-denies-native-external-fetch",
+      "status": "PASS"
+    },
+    {
+      "id": "missing-native-capability-is-unverified",
+      "status": "PASS"
+    },
+    {
+      "id": "separate-https-origin-all-cases-and-unchanged-product-guard",
+      "status": "PASS"
+    }
+  ],
+  "passed": 14,
+  "failed": 0
+}

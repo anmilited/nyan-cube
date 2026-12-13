@@ -1,0 +1,202 @@
+{
+  "sourceCommit": "4f2d03ae18afecc1b2eefa668e86acc8eaeb50d2",
+  "fetchedFrom": "https://github.com/anmilited/nyan-cube.git",
+  "checkout": "detached fixed SHA",
+  "node": "22.22.0",
+  "nodeTests": {
+    "passed": 19,
+    "failed": 0
+  },
+  "chromium": {
+    "qaCasesPerOrigin": 23,
+    "origins": 2,
+    "harnessChecks": 14,
+    "failed": 0
+  },
+  "webkit": {
+    "version": "26.0",
+    "qaCasesPerOrigin": 23,
+    "origins": 2,
+    "harnessChecks": 14,
+    "failed": 0,
+    "hostPreflightOnlySkipped": true
+  },
+  "pinnedSourceFiles": 17,
+  "fixture": "BYTE_IDENTICAL",
+  "files": [
+    {
+      "path": "qa/safari-preview/.gitignore",
+      "sha256": "9c6c81f96f5a4a013ca0dc4b640a1f1fd143f48ff9dd61bba512b2a90b3b9012"
+    },
+    {
+      "path": "qa/safari-preview/CEO_SAFARI_GUIDE.md",
+      "sha256": "ea003ade7bea1f119769e2e14b2b8555e18e0eddde996c4481d26113bf6e518d"
+    },
+    {
+      "path": "qa/safari-preview/DEPLOY_HANDOFF.md",
+      "sha256": "8e0675976848b028b53c8b7e2d0b088abae2af9a1f3983d78e66d5dab8766941"
+    },
+    {
+      "path": "qa/safari-preview/README.md",
+      "sha256": "53854ec4df34cff3de213528698b783f60971d938b0a43b0ef644a1d02adf006"
+    },
+    {
+      "path": "qa/safari-preview/SAFARI_QA_REPORT.md",
+      "sha256": "7696c7d7e8635709460476385522b2fb4688f1106bb350bce68a428bc752de7c"
+    },
+    {
+      "path": "qa/safari-preview/api/check.mjs",
+      "sha256": "231191177de15d7d27e53e5dd7a500b00f02b23ec2b2aabb1978dbc92306dc7c"
+    },
+    {
+      "path": "qa/safari-preview/lib/fixture.json",
+      "sha256": "08081fbcc54e15b83b0739fca82e66846fcc7835c3e33e281e34d9e6554f2ff6"
+    },
+    {
+      "path": "qa/safari-preview/lib/scenarios.mjs",
+      "sha256": "9b75612788cbb310f69b9fc458b19ad1850f1b8af0bba5b0c7a1d36db692f5bc"
+    },
+    {
+      "path": "qa/safari-preview/package.json",
+      "sha256": "cf4dc1a6d30fb383ae6e86f9ec812ae8f1e1d02170af410fd8830968777de4fb"
+    },
+    {
+      "path": "qa/safari-preview/public/app.mjs",
+      "sha256": "d23cec37904af8f859d4195a7dc7dbe0891d94a3d73fe1548ee1ab34e2c7be77"
+    },
+    {
+      "path": "qa/safari-preview/public/guard-worker.mjs",
+      "sha256": "fbc6f79e51c4ba160a12b96c74e2c5f4b24b91f02271cafe06c98fb8e4f0490f"
+    },
+    {
+      "path": "qa/safari-preview/public/index.html",
+      "sha256": "5fee9a9f4af8062cdc5ee552ef78a466cde2d8c9b96a6a40b9d40b0c20fb67ae"
+    },
+    {
+      "path": "qa/safari-preview/public/manifest.json",
+      "sha256": "b2c0d775c47222a3d329d35aaf224de69d41c24e07a1f9982487cfbe05682a8e"
+    },
+    {
+      "path": "qa/safari-preview/public/sdk-fixture.json",
+      "sha256": "44dd06e124b09d7ea79ca8a54eacbbb334ee7dd9edd77957e02d13adba54c576"
+    },
+    {
+      "path": "qa/safari-preview/public/sdk-worker.mjs",
+      "sha256": "b6757cecc9e483b4296c5088e6c68253faf8fcb5da30a9afca2c8d296fcf64d2"
+    },
+    {
+      "path": "qa/safari-preview/public/style.css",
+      "sha256": "cc477f069898e84fd3034b6d4004ead41520f48cc5f1d533d3d44525ee33e792"
+    },
+    {
+      "path": "qa/safari-preview/public/vendor/cube/maou-clear-vault.mjs",
+      "sha256": "c07fd7e91ba73019451fb3a5d430b659acf01d281ec11e6d0a5fffceec04fe32"
+    },
+    {
+      "path": "qa/safari-preview/public/vendor/cube/maou-reconcile.mjs",
+      "sha256": "74ec76bbcc5b36461d18ec3e7113889fd17935139580736ce332b3572b94c8a6"
+    },
+    {
+      "path": "qa/safari-preview/public/vendor/cube/maou-recovery-transaction.mjs",
+      "sha256": "e15caf3fcc7ddf06f33eae21df75a28ec0061435365960937d50bb78d29a494e"
+    },
+    {
+      "path": "qa/safari-preview/public/vendor/portal/cloud-rescue-history.mjs",
+      "sha256": "1449a79cf7b3562e466f478499b9ad2d065d801193fbe9a7ce163ba5f13edf84"
+    },
+    {
+      "path": "qa/safari-preview/public/vendor/portal/cloud-save-core.mjs",
+      "sha256": "5fff305d8786d4df1aae4aff9930146060ee77aa2a78b35a1df4e57d8831fdec"
+    },
+    {
+      "path": "qa/safari-preview/public/vendor/portal/cloud-save-sdk.js",
+      "sha256": "cb3b8b0abd7149d4dbcf89dbb638e5f981d4c95df61ce466f9915dd048acc217"
+    },
+    {
+      "path": "qa/safari-preview/public/vendor/portal/portal-sdk.js",
+      "sha256": "57b9bc2ead99fa338fb06dd55cb32aeca55a8c8aac08f6af52a487bc574c1930"
+    },
+    {
+      "path": "qa/safari-preview/serve.mjs",
+      "sha256": "35d2ce2933f82b52465be6a5627e05a5ba73c0e65218cc82330bc4005df0597d"
+    },
+    {
+      "path": "qa/safari-preview/tests/browser.test.mjs",
+      "sha256": "4c772026a2f90a310bc77318855f0a88562222d7e09d979a3506f650dcaedc2a"
+    },
+    {
+      "path": "qa/safari-preview/tests/emulator-loopback.mjs",
+      "sha256": "04f1782616ece51cd8991e422c11fb2aba717ebd2fa641505813df32be3f8cb0"
+    },
+    {
+      "path": "qa/safari-preview/tests/node.test.mjs",
+      "sha256": "377d226fe3bc31a75d859e57aae77e4b7c74f7c9d5350bb0d0915d40c1906d87"
+    },
+    {
+      "path": "qa/safari-preview/tests/verify-pins.mjs",
+      "sha256": "581d16786bb9886c781d93f0d98d859555258b96fedb054719c8ad1a68f51665"
+    },
+    {
+      "path": "qa/safari-preview/vendor/cube/cloud-advanced-preview.mjs",
+      "sha256": "42e1acb935019519d24f6b33fabec03f1ac9a6fa238de35f13f8c0ec48184c66"
+    },
+    {
+      "path": "qa/safari-preview/vendor/cube/cloud-save-slots.mjs",
+      "sha256": "1d54f1a59e7335420c0cf013a280fcb7d81673023ae9fe111bfab25e0cf24f9b"
+    },
+    {
+      "path": "qa/safari-preview/vendor/cube/generation-version.mjs",
+      "sha256": "68d3582646b86a59081d151bfa89b04e1ead3db29b8c04e77d19f43994d14545"
+    },
+    {
+      "path": "qa/safari-preview/vendor/cube/maou-clear-vault.mjs",
+      "sha256": "c07fd7e91ba73019451fb3a5d430b659acf01d281ec11e6d0a5fffceec04fe32"
+    },
+    {
+      "path": "qa/safari-preview/vendor/cube/maou-protection.mjs",
+      "sha256": "359b4b0db80b03c22a8ea5006a836ccefde6fdb621a774d3c65570b413fb1f54"
+    },
+    {
+      "path": "qa/safari-preview/vendor/cube/maou-reconcile.mjs",
+      "sha256": "74ec76bbcc5b36461d18ec3e7113889fd17935139580736ce332b3572b94c8a6"
+    },
+    {
+      "path": "qa/safari-preview/vendor/cube/maou-recovery-coordinator.mjs",
+      "sha256": "eb85835b5f24d70305fabcbabf4d336ab9c6568065d1f55767ca9952659a4b92"
+    },
+    {
+      "path": "qa/safari-preview/vendor/cube/maou-recovery-state.mjs",
+      "sha256": "fa28a1db485f616d940dc3251bd31349227a4044209d456dbe7e02046b3b1813"
+    },
+    {
+      "path": "qa/safari-preview/vendor/cube/maou-recovery-transaction.mjs",
+      "sha256": "e15caf3fcc7ddf06f33eae21df75a28ec0061435365960937d50bb78d29a494e"
+    },
+    {
+      "path": "qa/safari-preview/vendor/cube/maou-save-validation.mjs",
+      "sha256": "3b0363f1f0c250fc0a98be3269962a60d01acb757442fac49a93b4b5fbe7f742"
+    },
+    {
+      "path": "qa/safari-preview/vendor/cube/maou.mjs",
+      "sha256": "5b92b13fec372478966b04330bb3cafd5296f04e1e204d83609e9fd7ce129149"
+    },
+    {
+      "path": "qa/safari-preview/vendor/cube/miracle-paw.mjs",
+      "sha256": "bb7ff7a04f91ca9c4c1c07063e49b4b8df5e2da7091dcbbb5059fa7cfff3f2df"
+    },
+    {
+      "path": "qa/safari-preview/vendor/cube/picross-generation-v2.mjs",
+      "sha256": "7607c9983e51ffd8ed45391138085e288930b9de7f0107f367c42b0847d8acb9"
+    },
+    {
+      "path": "qa/safari-preview/vendor/cube/puzzle.mjs",
+      "sha256": "fcba5cee3e4fcfe28ab89e2784d072e9edddead3eeb1e8817de82fc92a0ef47e"
+    },
+    {
+      "path": "qa/safari-preview/vercel.json",
+      "sha256": "1132194a55e96e91fec0f498874461de9264bfdcd9a597bef7ff4482ca8034d3"
+    }
+  ],
+  "deployment": "NOT_DEPLOYED: missing Vercel authentication connection",
+  "physicalIPhone": "UNVERIFIED"
+}

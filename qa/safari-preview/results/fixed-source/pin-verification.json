@@ -1,0 +1,92 @@
+{
+  "cube": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+  "portal": "b1507fefe8e4cc8dfe1f9aaea6df79350235cd6e",
+  "files": [
+    {
+      "path": "vendor/cube/cloud-advanced-preview.mjs",
+      "source": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "vendor/cube/cloud-save-slots.mjs",
+      "source": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "vendor/cube/generation-version.mjs",
+      "source": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "vendor/cube/maou-clear-vault.mjs",
+      "source": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "vendor/cube/maou-protection.mjs",
+      "source": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "vendor/cube/maou-reconcile.mjs",
+      "source": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "vendor/cube/maou-recovery-coordinator.mjs",
+      "source": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "vendor/cube/maou-recovery-state.mjs",
+      "source": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "vendor/cube/maou-recovery-transaction.mjs",
+      "source": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "vendor/cube/maou-save-validation.mjs",
+      "source": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "vendor/cube/maou.mjs",
+      "source": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "vendor/cube/miracle-paw.mjs",
+      "source": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "vendor/cube/picross-generation-v2.mjs",
+      "source": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "vendor/cube/puzzle.mjs",
+      "source": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "public/vendor/portal/cloud-save-sdk.js",
+      "source": "b1507fefe8e4cc8dfe1f9aaea6df79350235cd6e",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "public/vendor/portal/cloud-save-core.mjs",
+      "source": "b1507fefe8e4cc8dfe1f9aaea6df79350235cd6e",
+      "status": "BYTE_IDENTICAL"
+    },
+    {
+      "path": "public/vendor/portal/cloud-rescue-history.mjs",
+      "source": "b1507fefe8e4cc8dfe1f9aaea6df79350235cd6e",
+      "status": "BYTE_IDENTICAL"
+    }
+  ],
+  "fixture": "BYTE_IDENTICAL"
+}

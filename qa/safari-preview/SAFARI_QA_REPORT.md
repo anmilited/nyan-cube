@@ -12,6 +12,8 @@
 - 固定元17ソースと生成器由来fixtureをバイト同一でvendor保存。`results/pin-verification.json` と `public/manifest.json` に元SHA・SHA-256を記録。ブラウザー用製品ガードの複製も同一バイトを検証。
 - QAの保存物の最終SHAはGitHubブランチおよび本提出の固定SHAで特定する。自己参照するSHAをファイルへ埋め込まない。固定SHA再読記録は独立した検証JSONで提出する。
 
+実装・一次証跡の固定コミット：`4f2d03ae18afecc1b2eefa668e86acc8eaeb50d2`。GitHubからこのSHAを新規取得してdetached checkoutし、Node19項目、Chromium/WebKit各14チェック（各オリジン23ケース）をNode22.22.0で再実行して全合格。43個の非結果ファイルを再読してGit blobと照合した。証跡は [FIXED_SOURCE_VERIFICATION.json](FIXED_SOURCE_VERIFICATION.json) と `results/fixed-source/`。その後のコミットは配備手順の補足と再読証跡だけで、実行コードはこの固定SHAと同一。
+
 ## 実装
 
 - URLから使える日本語QAコンソール。全23ケース／個別実行、PASS・FAIL・未検証、操作状態、原本一致、模擬GET・PUT回数、証跡詳細、JSON保存、QA初期化と再試験。
