@@ -1,3 +1,6 @@
+import {snapshotMaou,assertSnapshot,preserveSnapshot,inspectMaou} from './maou-reconcile.mjs';
+import {createMaouValidator} from './maou-save-validation.mjs';
+import {createMaouProtection} from './maou-protection.mjs';
 // Local export only. Never upload backup contents or scan unrelated browser storage.
 export function buildMigrationBackup({game,uid,storage,legacyKeys,scopedKeys,now=()=>new Date().toISOString()}){
  if(!uid||!['jara','pazu','cross','hunt','cube','dungeon'].includes(game))throw Error('BACKUP_OWNER_REQUIRED');
@@ -51,7 +54,7 @@ export function packLocalEnvelope(value){
 }
 export function unpackLocalEnvelope(s){
  if(typeof s!=='string')throw Error('LOCAL_ENVELOPE_FORMAT');
- if(!s.startsWith(PACK_PREFIX))return JSON.parse(s);
+ if(typeof s!=='string'||s.length>12000000)throw Error('LOCAL_ENVELOPE_LIMIT');if(!s.startsWith(PACK_PREFIX))return JSON.parse(s);
  const head=/^~NYAN-LZ1~([0-9]{1,8}):([0-9a-f]{8}):/.exec(s);
  if(!head)throw Error('LOCAL_ENVELOPE_HEADER');
  const limit=Number(head[1]);if(limit>MAX_ENVELOPE)throw Error('LOCAL_ENVELOPE_LIMIT');
@@ -71,26 +74,41 @@ export function unpackLocalEnvelope(s){
 
 // Phase 3c: one native storage envelope per slot, fixed UID, no realtime listener.
 // The native save API remains synchronous; network I/O never blocks a game action.
-export function createAdvancedStore({game,uid,client,slots,storage,localOnly=[],beforeHydrate=null,clock=Date.now,uuid=()=>crypto.randomUUID(),onStatus=()=>{},timerSet=setTimeout,timerClear=clearTimeout}){
+export function createAdvancedStore({game,uid,client,slots,storage,localOnly=[],beforeHydrate=null,clock=Date.now,uuid=()=>crypto.randomUUID(),onStatus=()=>{},timerSet=setTimeout,timerClear=clearTimeout,maouValidator=null,hasMaouLock=()=>false,assertOwner=()=>{client.assertOwner?.()}}){
  const names=Object.keys(slots), keys=new Map();for(const slot of names)for(const k of slots[slot].keys){if(keys.has(k))throw Error('DUPLICATE_KEY');keys.set(k,slot)}
  const prefix='nyan-advanced-v1:'+game+':'+uid+':',cache=new Map(),timers=new Map(),tasks=new Map(),states=new Map();
  const encode=(slot,data)=>slots[slot].encode?slots[slot].encode(data):JSON.stringify(data);
  const decode=(slot,payload)=>slots[slot].decode?slots[slot].decode(payload):JSON.parse(payload);
  const validate=(slot,data)=>{if(!data||typeof data!=='object'||Array.isArray(data)||Object.keys(data).some(k=>!slots[slot].keys.includes(k)||typeof data[k]!=='string'))throw Error('INVALID_SLOT_DATA');slots[slot].validate(data,uid);return data};
+ const maou=game==='cube'&&!!slots.maou,validator=maouValidator??createMaouValidator({uid});
+ let maouReady=false,maouExpected=null,maouLegacyExpected=null,maouProtection=null;
  const blank=()=>({data:{},dirty:false,token:null,stamp:null});
- const read=slot=>{if(cache.has(slot))return cache.get(slot);const raw=storage.getItem(prefix+slot);const v=raw===null?blank():unpackLocalEnvelope(raw);validate(slot,v.data);if(typeof v.dirty!=='boolean')throw Error('INVALID_LOCAL_ENVELOPE');cache.set(slot,v);return v};
- const put=(slot,v)=>{storage.setItem(prefix+slot,packLocalEnvelope(v));cache.set(slot,v)};
- const mark=(slot,status)=>{states.set(slot,status);onStatus({slot,status,states:Object.fromEntries(states)})};
+ const read=slot=>{if(cache.has(slot))return cache.get(slot);const raw=storage.getItem(prefix+slot);const v=raw===null?blank():unpackLocalEnvelope(raw);validate(slot,v.data);if(typeof v.dirty!=='boolean')throw Error('INVALID_LOCAL_ENVELOPE');if(maou&&slot==='maou'){if(v.token!==null&&typeof v.token!=='string'||v.stamp!==null&&typeof v.stamp!=='string'||v.barriers!==undefined&&(!Array.isArray(v.barriers)||v.barriers.length>32))throw Error('INVALID_LOCAL_ENVELOPE');for(const b of v.barriers??[]){if(!b||typeof b.stamp!=='string')throw Error('INVALID_LOCAL_ENVELOPE');validate(slot,b.data)}}cache.set(slot,v);return v};
+ const put=(slot,v)=>{assertOwner();if(slot==='maou'&&maou&&storage.getItem(prefix+slot)!==maouExpected)throw Error('LOCAL_STALE');const raw=packLocalEnvelope(v);storage.setItem(prefix+slot,raw);if(storage.getItem(prefix+slot)!==raw)throw Error('WRITE_UNCONFIRMED');cache.set(slot,v);if(slot==='maou'&&maou)maouExpected=raw};
+ if(maou)maouProtection=createMaouProtection({storage,uid,validator,assertOwner,hasLock:hasMaouLock,readActive:()=>read('maou').data[slots.maou.keys[0]]??null,writeActive:()=>{throw Error('USE_SLOT_COMMIT')}});
+ const mark=(slot,status)=>{if(maou&&slot==='maou'&&['conflict','local_error','offline','unavailable','changed_retry'].includes(status))maouReady=false;states.set(slot,status);onStatus({slot,status,states:Object.fromEntries(states)})};
  const statusOf=(slot,data)=>slots[slot].terminal?.(data)?'tombstone':'active';
  function schedule(slot){if(timers.has(slot))return;timers.set(slot,timerSet(()=>{timers.delete(slot);void flush(slot)},31000))}
- function edit(k,value){const slot=keys.get(k);if(!slot){const target=localOnly.includes(k)?prefix+'local:'+k:k;if(value===null)storage.removeItem(target);else storage.setItem(target,value);return}const old=read(slot);if((old.data[k]??null)===value)return;if(slots[slot].blockConflict&&states.get(slot)==='conflict')throw Error('LOCAL_STALE');const data={...old.data};if(value===null)delete data[k];else data[k]=String(value);validate(slot,data);if(slots[slot].forward&&!slots[slot].forward(old.data,data))throw Error('LOCAL_STALE');const stamp=uuid(),barriers=[...(old.barriers??[])];if(statusOf(slot,data)==='tombstone'){if(barriers.length>=32)throw Error('TERMINAL_QUEUE_LIMIT');barriers.push({data,stamp});}put(slot,{...old,data,dirty:true,stamp,barriers});if(states.get(slot)==='conflict')return;mark(slot,'pending');if(statusOf(slot,data)==='tombstone'||slots[slot].critical?.(data,k)){void flush(slot,true)}else schedule(slot)}
+ function edit(k,value){assertOwner();const slot=keys.get(k);if(maou&&slot==='maou'){if(!maouReady||storage.getItem(slots.maou.keys[0])!==maouLegacyExpected)throw Error('MAOU_PREFLIGHT_REQUIRED');maouProtection.gate(read(slot).data[k]??null,value)}if(!slot){const target=localOnly.includes(k)?prefix+'local:'+k:k;if(value===null)storage.removeItem(target);else storage.setItem(target,value);return}const old=read(slot);if((old.data[k]??null)===value)return;if(slots[slot].blockConflict&&states.get(slot)==='conflict')throw Error('LOCAL_STALE');const data={...old.data};if(value===null)delete data[k];else data[k]=String(value);validate(slot,data);if(slots[slot].forward&&!slots[slot].forward(old.data,data))throw Error('LOCAL_STALE');const stamp=uuid(),barriers=[...(old.barriers??[])];if(statusOf(slot,data)==='tombstone'){if(barriers.length>=32)throw Error('TERMINAL_QUEUE_LIMIT');barriers.push({data,stamp});}put(slot,{...old,data,dirty:true,stamp,barriers});if(states.get(slot)==='conflict')return;mark(slot,'pending');if(statusOf(slot,data)==='tombstone'||slots[slot].critical?.(data,k)){void flush(slot,true)}else schedule(slot)}
  function advance(old,s){if(old===s.token)return true;try{const [rev,base,pending]=JSON.parse(old);const [rr,rb]=JSON.parse(s.token);return !!pending&&!s.pending&&rr===rev+1&&rb===pending}catch{return false}}
  async function hydrate(slot,{importLegacy=false,acceptRemote=false}={}){
   if(acceptRemote&&states.get(slot)!=='conflict')return true;
-  let local=read(slot),s=await client.hydrate(slot);
-  if(beforeHydrate&&slot==='maou'&&game==='cube'){const ok=await beforeHydrate({uid,storage,local,remote:s,decode:payload=>validate(slot,decode(slot,payload))});if(!ok){mark(slot,'conflict');return false}}
+  assertOwner();let local=read(slot),s;
+  if(maou&&slot==='maou'){
+   maouReady=false;if(!hasMaouLock()||typeof client.inspect!=='function')throw Error('MAOU_PREFLIGHT_REQUIRED');
+   cache.delete(slot);local=read(slot);const snapshot=snapshotMaou({storage,uid});maouExpected=snapshot.scoped;maouLegacyExpected=snapshot.legacy;preserveSnapshot({storage,snapshot});
+   const remote=await client.inspect(slot);assertOwner();preserveSnapshot({storage,snapshot:{...snapshot,journal:remote}});
+   const ok=await inspectMaou({uid,storage,local,remote,decode:payload=>validate(slot,decode(slot,payload)),validate:validator.validate,prepare:validator.prepare,snapshot});
+   assertSnapshot({storage,snapshot});if(!ok){mark(slot,'conflict');return false}
+   // hydrate may confirm and clear SDK pending: it runs only after durable backup
+   // and a read-only, confirmed-remote comparison. Check the result again.
+   s=await client.hydrate(slot);assertOwner();assertSnapshot({storage,snapshot});
+   if(!await inspectMaou({uid,storage,local,remote:s,decode:payload=>validate(slot,decode(slot,payload)),validate:validator.validate,prepare:validator.prepare,snapshot})){mark(slot,'conflict');return false}
+   maouReady=true;
+  }else s=await client.hydrate(slot);
+  if(beforeHydrate&&slot==='maou'&&game==='cube'){const ok=await beforeHydrate({uid,storage,local,remote:s,decode:payload=>validate(slot,decode(slot,payload))});if(!ok){maouReady=false;mark(slot,'conflict');return false}}
   if(['offline','unavailable','changed_retry'].includes(s.status)){mark(slot,s.status);return false}
-  if(acceptRemote){if(slots[slot].forward&&!slots[slot].forward(local.data,s.record?validate(slot,decode(slot,s.record.payload)):{})){mark(slot,'conflict');return false}if(local.dirty)storage.setItem(prefix+'archive:'+slot+':'+uuid(),packLocalEnvelope(local));s=await client.acceptRemote(slot,s.token);if(s.status!=='synced'){mark(slot,s.status);return false}}
+  if(acceptRemote){if(slots[slot].forward&&!slots[slot].forward(local.data,s.record?validate(slot,decode(slot,s.record.payload)):{})){mark(slot,'conflict');return false}if(local.dirty)storage.setItem(prefix+'archive:'+slot+':'+uuid(),packLocalEnvelope(local));s=await client.acceptRemote(slot,s.token);if(maou&&slot==='maou'&&!await inspectMaou({uid,storage,local,remote:s,decode:payload=>validate(slot,decode(slot,payload)),validate:validator.validate,prepare:validator.prepare})){mark(slot,'conflict');return false}if(s.status!=='synced'){mark(slot,s.status);return false}}
   else if(s.status==='conflict'&&(!slots[slot].merge||!local.dirty)){mark(slot,'conflict');return false}
   if(!acceptRemote&&local.dirty&&slots[slot].merge&&(s.status==='conflict'||local.token!==s.token&&!advance(local.token,s)&&s.record)){
    try{
@@ -112,7 +130,12 @@ export function createAdvancedStore({game,uid,client,slots,storage,localOnly=[],
  async function flush(slot,critical=false){
   if(tasks.has(slot)){await tasks.get(slot);if(critical&&read(slot).dirty&&states.get(slot)==='pending'&&!tasks.has(slot))schedule(slot);return}
   const job=(async()=>{try{
-   let local=read(slot);if(!local.dirty)return;
+   assertOwner();let local=read(slot);
+   if(maou&&slot==='maou'){
+    if(!maouReady||!hasMaouLock()||storage.getItem(prefix+slot)!==maouExpected||storage.getItem(slots.maou.keys[0])!==maouLegacyExpected){maouReady=false;mark(slot,'conflict');return}
+    maouProtection.inspect(local.data[slots.maou.keys[0]]??null);
+   }
+   if(!local.dirty)return;
    if(states.get(slot)==='conflict')return;
    if(local.token===null){mark(slot,'unavailable');return}
    const barrier=local.barriers?.[0],target=barrier?.data??local.data,before=barrier?.stamp??local.stamp;
@@ -133,7 +156,7 @@ export function createAdvancedStore({game,uid,client,slots,storage,localOnly=[],
   tasks.set(slot,job);try{await job}finally{if(tasks.get(slot)===job)tasks.delete(slot)}
  }
  async function prepare(options={}){let ok=true;for(let i=0;i<names.length;i+=3){await Promise.all(names.slice(i,i+3).map(async slot=>{try{if(!await hydrate(slot,options))ok=false}catch{mark(slot,'local_error');ok=false}}))}if(ok)for(const slot of names)if(read(slot).dirty)schedule(slot);return ok}
- return {uid,getItem:k=>keys.has(k)?read(keys.get(k)).data[k]??null:storage.getItem(localOnly.includes(k)?prefix+'local:'+k:k),setItem:(k,v)=>edit(k,String(v)),removeItem:k=>edit(k,null),prepare,flushAll:async(critical=false)=>{for(const slot of names)await flush(slot,critical);return Object.fromEntries(states)},flushSlot:async slot=>{for(let i=0;i<3;i++){await flush(slot,true);if(!read(slot).dirty)return ['synced','unchanged'].includes(states.get(slot));if(!['pending','deferred'].includes(states.get(slot)))return false}return false},isConfirmed:slot=>!read(slot).dirty&&['synced','unchanged'].includes(states.get(slot)),exportData:()=>Object.fromEntries(names.map(slot=>[slot,read(slot).data])),get states(){return Object.fromEntries(states)}};
+ return {uid,maouValidator:validator,authorizeMaouReplacement:(before,next)=>{if(!maouReady)throw Error('MAOU_PREFLIGHT_REQUIRED');maouProtection.authorize(before,next)},getItem:k=>keys.has(k)?read(keys.get(k)).data[k]??null:storage.getItem(localOnly.includes(k)?prefix+'local:'+k:k),setItem:(k,v)=>edit(k,String(v)),removeItem:k=>edit(k,null),prepare,flushAll:async(critical=false)=>{for(const slot of names)await flush(slot,critical);return Object.fromEntries(states)},flushSlot:async slot=>{for(let i=0;i<3;i++){await flush(slot,true);if(!read(slot).dirty)return ['synced','unchanged'].includes(states.get(slot));if(!['pending','deferred'].includes(states.get(slot)))return false}return false},isConfirmed:slot=>!read(slot).dirty&&['synced','unchanged'].includes(states.get(slot)),exportData:()=>Object.fromEntries(names.map(slot=>[slot,read(slot).data])),get states(){return Object.fromEntries(states)}};
 }
 export async function openAdvancedPreview({game,slots,anchor,localOnly=[],legacyAllowed=true,beforeHydrate=null}){
  if(new URLSearchParams(location.search).get('cloud-sync-preview')!=='1')return null;
@@ -143,7 +166,7 @@ export async function openAdvancedPreview({game,slots,anchor,localOnly=[],legacy
  if(!client){status.textContent='クラウド同期には既存の共通IDが必要です。';throw Error('共通IDでログインしてください。')}
  let release;const lock=await new Promise((resolve,reject)=>navigator.locks.request('nyan-advanced-preview:'+game+':'+client.uid,{ifAvailable:true},async l=>{if(!l){resolve(false);return}resolve(true);await new Promise(r=>release=r)}).catch(reject));
  if(!lock){client.close();throw Error('同じIDで別タブが起動しています。')}
- const store=createAdvancedStore({game,uid:client.uid,client,slots,localOnly,beforeHydrate,storage:localStorage,onStatus:({states})=>{const v=Object.values(states);status.textContent=v.includes('conflict')?'クラウド同期：競合・端末データ保持中':v.some(x=>['offline','unavailable','local_error'].includes(x))?'クラウド同期：未確認・端末保存':v.some(x=>['pending','deferred','changed_retry'].includes(x))?'クラウド同期：送信待ち':'クラウド同期：確認済み'}});
+ const store=createAdvancedStore({game,uid:client.uid,client,slots,localOnly,beforeHydrate,storage:localStorage,hasMaouLock:()=>!!release&&!!globalThis.__nyanMaouLock,assertOwner:()=>{client.assertOwner?.();if(client.uid!==store.uid)throw Error('AUTH_CHANGED')},onStatus:({states})=>{const v=Object.values(states);status.textContent=v.includes('conflict')?'クラウド同期：競合・端末データ保持中':v.some(x=>['offline','unavailable','local_error'].includes(x))?'クラウド同期：未確認・端末保存':v.some(x=>['pending','deferred','changed_retry'].includes(x))?'クラウド同期：送信待ち':'クラウド同期：確認済み'}});
  const btn=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;root.append(b);return b};
  let prepared=false;
  btn('移行前バックアップ',()=>downloadMigrationBackup({game,uid:client.uid,storage:localStorage,legacyKeys:[...Object.values(slots).flatMap(s=>s.keys),...localOnly],scopedKeys:[...Object.keys(slots).map(slot=>'nyan-advanced-v1:'+game+':'+client.uid+':'+slot),...localOnly.map(k=>'nyan-advanced-v1:'+game+':'+client.uid+':local:'+k)]}));

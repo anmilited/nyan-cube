@@ -1,0 +1,3 @@
+import {writeFileSync} from 'node:fs';
+import {fixture} from './mcp-fixtures.mjs';
+for(const generator of [1,2]){const f=fixture(generator);for(const k of ['fresh','mid','clear','clearWithPaw'])if(!f.validator.validate(f[k]))throw Error('Invalid generated fixture '+generator+' '+k);writeFileSync(new URL('./fixtures/mcp/generator-'+generator+'.json',import.meta.url),JSON.stringify({provenance:'Synthetic values; generateMaou internal legal replay checkpoints; no player data',generator,fresh:f.fresh,mid:f.mid,clear:f.clear,clearWithPaw:f.clearWithPaw,referenceFloorMoves:f.st.referenceFloorMoves}));console.log('Generated and validated',generator,f.st.cells.length)}
