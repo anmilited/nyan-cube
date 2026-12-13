@@ -18,5 +18,10 @@
   "export-chromium.json": {
     "sha256": "eb10096b96562faa8a9cf7ec4217eeee82ed3ee8511ed65c2412a04846e69a3c",
     "bytes": 3136456
+  },
+  "fixed-source-node.json": {
+    "sha256": "925cb8cd79ed052ebf1f19ad761ecd0316dd4715650bcbd29d4b3f4d839c2f9d",
+    "bytes": 1049,
+    "sourceSHA": "e7584a83b810905d5a83a688de6aa2d14b87e55b"
   }
 }

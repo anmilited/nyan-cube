@@ -11,7 +11,7 @@ CEO/NEXUSから前工程のiPhone Safari 23/23合格（2026-12-13 21:18 JST）�
 - Safari QA：`2349fe47cc12d39c15d2eb9100e478a514672299`
 - 変更は `qa/product-integration/` の新規追加のみ。製品ルート、前工程Safari QA、ポータルrepo、GALAXYを変更しない。main統合・製品デプロイ・実データ操作なし。
 - 38個の固定元ファイルと生成器由来fixtureを原本として保存。製品モジュール・素材は公開コピーもバイト同一。ゲームinline script bodyも同一バイトで外出しする。HTMLのQAホスト生成変更は `public/host-build.json` に宣言。
-- ソースSHA-256と元SHAは `public/manifest.json`。実行ソースの固定SHAとバイト照合結果は最終の `FIXED_SOURCE_VERIFICATION.json` に示す。途中のチェックポイントfb378b1の再読は履歴として保存し、その後の変更と区別する。最終成果SHAとGitHub再読結果は提出時の固定SHA・再読記録で特定する。自己参照SHAをファイルに埋め込まない。
+- ソースSHA-256と元SHAは `public/manifest.json`。実行ソース保存SHA：`e7584a83b810905d5a83a688de6aa2d14b87e55b`。GitHubから別のdetached checkoutへ再取得し、QAの全192ファイル（16,029,077バイト）をGit blob・checkout・作業コピーの3者で照合した。結果は `FIXED_SOURCE_VERIFICATION.json`。この取得コピーでもNative Nodeを再実行し9/9（`results/fixed-source-node.json`）。ブラウザー試験は同一バイトの作業コピーで実行した結果であり、再読コピーで実行し直したのはNodeのみ。最終成果SHAとGitHub再読結果は提出時の固定SHA・再読記録で特定する。自己参照SHAをファイルに埋め込まない。
 
 ## 構築した環境
 

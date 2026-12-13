@@ -1,0 +1,1166 @@
+{
+  "dateJST": "2026-12-14",
+  "remote": "https://github.com/anmilited/nyan-cube.git",
+  "fixedSHA": "e7584a83b810905d5a83a688de6aa2d14b87e55b",
+  "checkout": "detached",
+  "qaTree": "a115b4fd15918b1da9cf5345f05cbb5fdc5ecd3f",
+  "filesRead": 192,
+  "bytesRead": 16029077,
+  "comparisonScope": "all tracked QA files",
+  "allRemoteLocalCheckoutBytesEqual": true,
+  "changesConfinedToQA": true,
+  "files": [
+    {
+      "path": "qa/product-integration/.gitignore",
+      "gitBlob": "38139ac3d8ec2ed8cc70136309644cace69063c1",
+      "sha256": "af3b6a923e66335753238586805095e5b53f4665ffb417d7f147e9e509e908f3",
+      "bytes": 71
+    },
+    {
+      "path": "qa/product-integration/CEO_GUIDE.md",
+      "gitBlob": "3da7bb80d3f4487e6e9aba91ebd09a7363f0c3d7",
+      "sha256": "31e2800e98b6af8d7f69d880f6c6b24a3b34fda5eef25653995ad08178bff417",
+      "bytes": 2855
+    },
+    {
+      "path": "qa/product-integration/DEPLOY_HANDOFF.md",
+      "gitBlob": "a049104f42ad448f89fdaac0d0df9442a53ec9ad",
+      "sha256": "a28a77936fa8b6e70794aade1013acdce331cc28b4e0c42533d5955b80b479ca",
+      "bytes": 3597
+    },
+    {
+      "path": "qa/product-integration/PRODUCT_INTEGRATION_QA_REPORT.md",
+      "gitBlob": "f9a8cafd057ba327b8bdbadfd824f17b90efe5f9",
+      "sha256": "985dc172b0cf324f8d31f75ecbb673e4ac06ac9c9053aa46b7885aef11415d74",
+      "bytes": 15033
+    },
+    {
+      "path": "qa/product-integration/QA_STATUS.json",
+      "gitBlob": "f5ecefa28acf7794ddb9234fecfde826a5508926",
+      "sha256": "98fbab23abd1b252f66accefee538c15ba92d6f95b2aa4ef8b89fc699c5987e2",
+      "bytes": 1498
+    },
+    {
+      "path": "qa/product-integration/README.md",
+      "gitBlob": "be466db892980e87189ffd80e5698a0014a460a1",
+      "sha256": "6ee4e5280c915c1bcff2ff308a3e89534f92fc5a667c2dda5527f781c4146921",
+      "bytes": 6597
+    },
+    {
+      "path": "qa/product-integration/api/operation.mjs",
+      "gitBlob": "20bd156792c1c41a4e18fd2591593c9b9c9dabd0",
+      "sha256": "27bb5ad5bfc09c8fcf16cdd634b6dc47cfbfa46ee44c128bcabf2e7dc4913da4",
+      "bytes": 757
+    },
+    {
+      "path": "qa/product-integration/lib/fixture.json",
+      "gitBlob": "c0d8f61a5be8a0a8b0510e2bc234ef758f6ce54f",
+      "sha256": "08081fbcc54e15b83b0739fca82e66846fcc7835c3e33e281e34d9e6554f2ff6",
+      "bytes": 298469
+    },
+    {
+      "path": "qa/product-integration/lib/operation.mjs",
+      "gitBlob": "cf4a0cc14d673a4a01a5ba785f974ea04c60722c",
+      "sha256": "10b03aa8fb3d625eca27aa54ea79c710e8ea6cd88a5f01001bde2abbb8bec8ce",
+      "bytes": 5674
+    },
+    {
+      "path": "qa/product-integration/package.json",
+      "gitBlob": "618a2db03a8a57ca18b810bfbd13446f7d19b7c2",
+      "sha256": "ac95401aa1e6d24bd7e7a9d08841727d5de282e567b96525d1cf7ca59f887c6b",
+      "bytes": 197
+    },
+    {
+      "path": "qa/product-integration/public/adapters/capabilities.js",
+      "gitBlob": "bea7c7bce07091fe548d041669d686e6b3ce01fe",
+      "sha256": "a17d6b73572702aff462dedc3844da1a4fbd4904eefbf3a1652a71b506363f01",
+      "bytes": 10526
+    },
+    {
+      "path": "qa/product-integration/public/adapters/codec.js",
+      "gitBlob": "02ee0de1c5b5fefd18677bb6a1655fde2ad9f28c",
+      "sha256": "1b4051a655a02d9533a006ae3ade9e8b4e3cabd3f47ca87487b1e241d96258ab",
+      "bytes": 765
+    },
+    {
+      "path": "qa/product-integration/public/adapters/profile.mjs",
+      "gitBlob": "7ec845dd48a2a997bc1472b40b26eb59ade3b48d",
+      "sha256": "2b7c9c3b9b8cde77959664b3a7e1c3cad7051d2c645125039f272ed04ed11aae",
+      "bytes": 712
+    },
+    {
+      "path": "qa/product-integration/public/adapters/spectate.mjs",
+      "gitBlob": "b0e98697fad8e15254ce2065f22e2657f75e1018",
+      "sha256": "d4bcd28b176e24a78eff6572d253a981b5dfcbd09d11be6e16b83f3157e50008",
+      "bytes": 135
+    },
+    {
+      "path": "qa/product-integration/public/app.mjs",
+      "gitBlob": "85ecc7dd0571ee1dfb1f29fa2f7f8af06dce739a",
+      "sha256": "92e8488cad3889a601b31ac5dc893c49fea9c8d9c7d1f079dd3943b4ead1ff1d",
+      "bytes": 14166
+    },
+    {
+      "path": "qa/product-integration/public/fixture.json",
+      "gitBlob": "c0d8f61a5be8a0a8b0510e2bc234ef758f6ce54f",
+      "sha256": "08081fbcc54e15b83b0739fca82e66846fcc7835c3e33e281e34d9e6554f2ff6",
+      "bytes": 298469
+    },
+    {
+      "path": "qa/product-integration/public/host-build.json",
+      "gitBlob": "a39c35ab53303b3e9b44ec05b13a003a9e24918c",
+      "sha256": "8b12686221ad24ab1c5bd8aff5f973b609e26f4e80da4b8490b3eef328093366",
+      "bytes": 1247
+    },
+    {
+      "path": "qa/product-integration/public/index.html",
+      "gitBlob": "2d76d5917302e71543a7a1e5eda78d06ee76caff",
+      "sha256": "719fe04fd7263e4e03322f943eef85009602332f7497e0ecf9083d70c0b1f645",
+      "bytes": 4057
+    },
+    {
+      "path": "qa/product-integration/public/manifest.json",
+      "gitBlob": "20f5353db9845cdd8f964b7204b7497fd42541f2",
+      "sha256": "f4607384ecf0132ffac09085d2029a1dfcd02081a2152d5dd84667b1855b140a",
+      "bytes": 10783
+    },
+    {
+      "path": "qa/product-integration/public/product/assets/assets/nyan-cat.svg",
+      "gitBlob": "00b5cdfcaee8275f616d4f3f4f0efd6e553ed00d",
+      "sha256": "0e3d5fc69665bdb56905111029d5247a781de9b4b84b96d2e25f0ca33edebab5",
+      "bytes": 1698
+    },
+    {
+      "path": "qa/product-integration/public/product/assets/assets/workshop.svg",
+      "gitBlob": "d561ab9264e6860a1bba4a7f08f6723bb8cdd7ff",
+      "sha256": "10802aabf85230b8c959fb5acd93cc18350cb050b145b0ad1d0c4422dd22303a",
+      "bytes": 4349
+    },
+    {
+      "path": "qa/product-integration/public/product/assets/maou-castle.svg",
+      "gitBlob": "092f0444f1b5c5c94cacc7893e7a96030a7bbf10",
+      "sha256": "0a9cce93bd118837bee962924bf9938647daf988867878719275d438cc1ab2b4",
+      "bytes": 1774
+    },
+    {
+      "path": "qa/product-integration/public/product/assets/maou-cat.svg",
+      "gitBlob": "4b4d3ac549a1c808564e6be99acf9e161b21f473",
+      "sha256": "a07888120752d9353af0cefeb5153d0348ecee774f88a9ec59edee4c5adc87b4",
+      "bytes": 1118
+    },
+    {
+      "path": "qa/product-integration/public/product/assets/maou-floor2.svg",
+      "gitBlob": "a8470b5f74efc3c0a34db3284e4bdab39f7ae059",
+      "sha256": "6ee14c1f5032a14c7d680bf759dcc7588d2ddb8aa90819127b671eff2222b510",
+      "bytes": 2897
+    },
+    {
+      "path": "qa/product-integration/public/product/assets/maou-floor3.svg",
+      "gitBlob": "47e4c8913b7b2ac772915ca4180a955db8f14fa3",
+      "sha256": "6558d43cebf3af65d04cf0b3de6b5b83aef5610cfe7c1dcc214e08ac6c05cf98",
+      "bytes": 3960
+    },
+    {
+      "path": "qa/product-integration/public/product/assets/maou-floor4.svg",
+      "gitBlob": "ede4da3c63296427839ce143dbf05be5d22322eb",
+      "sha256": "0df93b4f447f37e42c10a3dd309010b6ba6d96f12b2434e646618255c343251a",
+      "bytes": 2098
+    },
+    {
+      "path": "qa/product-integration/public/product/assets/maou-floor5.svg",
+      "gitBlob": "e91224cf41617c216de2926f977950def9072b03",
+      "sha256": "76aee6e3e17d81e27e100f0b58ee73e98acd8f8f308fd505e9d13e8d462f5d0b",
+      "bytes": 2067
+    },
+    {
+      "path": "qa/product-integration/public/product/assets/maou-recovery.css",
+      "gitBlob": "2e943c147aaa2d3ab5ffadbb7f6385cb5a9a8a83",
+      "sha256": "e830b6e2cfc0e20371c09fbd5cfd690afd55d78399d9f47cbb8a504e3e2d9c2b",
+      "bytes": 1214
+    },
+    {
+      "path": "qa/product-integration/public/product/assets/maou.css",
+      "gitBlob": "8d95f7717d1ea3ff8b5bf77a431230f7f2c1d91f",
+      "sha256": "b597dc0f112e38be42a3db3e341c181ffb496f7a8ef11020bab4c0ee0bfc2da2",
+      "bytes": 4661
+    },
+    {
+      "path": "qa/product-integration/public/product/assets/nyan-cat.svg",
+      "gitBlob": "00b5cdfcaee8275f616d4f3f4f0efd6e553ed00d",
+      "sha256": "0e3d5fc69665bdb56905111029d5247a781de9b4b84b96d2e25f0ca33edebab5",
+      "bytes": 1698
+    },
+    {
+      "path": "qa/product-integration/public/product/assets/picross-fullscreen.css",
+      "gitBlob": "a903e067b9cefe0b51ce862eb69e187c7de31985",
+      "sha256": "05588da7197eef27a81d9c7354c78e01b92719f5de10f13571b9287428fe6616",
+      "bytes": 6988
+    },
+    {
+      "path": "qa/product-integration/public/product/assets/workshop.css",
+      "gitBlob": "598c89967dcdd4e088b32461ec165fe1b94887c0",
+      "sha256": "82831200e2fa4ecd396e6d56d5290d0ce803b1f76f7f9b51b6f3302ca472a94d",
+      "bytes": 8091
+    },
+    {
+      "path": "qa/product-integration/public/product/assets/workshop.svg",
+      "gitBlob": "d561ab9264e6860a1bba4a7f08f6723bb8cdd7ff",
+      "sha256": "10802aabf85230b8c959fb5acd93cc18350cb050b145b0ad1d0c4422dd22303a",
+      "bytes": 4349
+    },
+    {
+      "path": "qa/product-integration/public/product/cloud-advanced-preview.mjs",
+      "gitBlob": "105ac5138f200e31db16ba7b66590bbb31b0c980",
+      "sha256": "42e1acb935019519d24f6b33fabec03f1ac9a6fa238de35f13f8c0ec48184c66",
+      "bytes": 23439
+    },
+    {
+      "path": "qa/product-integration/public/product/cloud-save-slots.mjs",
+      "gitBlob": "d82f54a64eb26bf7f34b80f8774cf643ce757764",
+      "sha256": "1d54f1a59e7335420c0cf013a280fcb7d81673023ae9fe111bfab25e0cf24f9b",
+      "bytes": 3659
+    },
+    {
+      "path": "qa/product-integration/public/product/generation-version.mjs",
+      "gitBlob": "82c2a4a72399119ba9adaaad1203500ddaf9bde2",
+      "sha256": "68d3582646b86a59081d151bfa89b04e1ead3db29b8c04e77d19f43994d14545",
+      "bytes": 779
+    },
+    {
+      "path": "qa/product-integration/public/product/index.html",
+      "gitBlob": "acedaa811cc98de78568402dd3c8a116bd08c7f2",
+      "sha256": "e9a48dec9812f677fa8501ba928ebbaad6369bb927fd1f74790ddc36ebae1f50",
+      "bytes": 24779
+    },
+    {
+      "path": "qa/product-integration/public/product/maou-clear-vault.mjs",
+      "gitBlob": "63dfd314299074bd5ba4ef0060f077671bdc8ac0",
+      "sha256": "c07fd7e91ba73019451fb3a5d430b659acf01d281ec11e6d0a5fffceec04fe32",
+      "bytes": 4434
+    },
+    {
+      "path": "qa/product-integration/public/product/maou-protection.mjs",
+      "gitBlob": "0bba0c1844ee123e8ba25bcc0a769c16a101f2ac",
+      "sha256": "359b4b0db80b03c22a8ea5006a836ccefde6fdb621a774d3c65570b413fb1f54",
+      "bytes": 2565
+    },
+    {
+      "path": "qa/product-integration/public/product/maou-reconcile.mjs",
+      "gitBlob": "9bb350914d5c5d8d6d810d5025ba18c01d0db4d9",
+      "sha256": "74ec76bbcc5b36461d18ec3e7113889fd17935139580736ce332b3572b94c8a6",
+      "bytes": 5080
+    },
+    {
+      "path": "qa/product-integration/public/product/maou-recovery-backup.mjs",
+      "gitBlob": "5cc6acb0312c0d92f1c02e4563ee74102cd9be31",
+      "sha256": "6497e2b93ca58ebb9f068d0c9b0997f60693d8fac0aa5d7e0ad67c99ec86d01b",
+      "bytes": 1878
+    },
+    {
+      "path": "qa/product-integration/public/product/maou-recovery-coordinator.mjs",
+      "gitBlob": "b7f86d9360358dfb533ada1896be327475c1ec96",
+      "sha256": "eb85835b5f24d70305fabcbabf4d336ab9c6568065d1f55767ca9952659a4b92",
+      "bytes": 9836
+    },
+    {
+      "path": "qa/product-integration/public/product/maou-recovery-state.mjs",
+      "gitBlob": "64f3b70b81deda517e281808c059832120fa48c4",
+      "sha256": "fa28a1db485f616d940dc3251bd31349227a4044209d456dbe7e02046b3b1813",
+      "bytes": 2304
+    },
+    {
+      "path": "qa/product-integration/public/product/maou-recovery-transaction.mjs",
+      "gitBlob": "d0ddc8a061aef0d6884dd7eb86008dcde4617be7",
+      "sha256": "e15caf3fcc7ddf06f33eae21df75a28ec0061435365960937d50bb78d29a494e",
+      "bytes": 6028
+    },
+    {
+      "path": "qa/product-integration/public/product/maou-recovery-ui.mjs",
+      "gitBlob": "2226a6fc47248a3b0a580fc9edb84c7b41b46f7f",
+      "sha256": "52a41a3013f135ac35e8740d8a127a84c6b3fb5d36c07457a28ab4606bf715e4",
+      "bytes": 12173
+    },
+    {
+      "path": "qa/product-integration/public/product/maou-recovery.html",
+      "gitBlob": "c1a8b5e861598b06384e258ea3f1582a669c02fb",
+      "sha256": "ba1606f7623df93c0afe6ab0ec5df8093d104f404418e0bbead5cca539df032b",
+      "bytes": 2770
+    },
+    {
+      "path": "qa/product-integration/public/product/maou-save-validation.mjs",
+      "gitBlob": "b55d6688c387a982f976156b74db9264609ce78b",
+      "sha256": "3b0363f1f0c250fc0a98be3269962a60d01acb757442fac49a93b4b5fbe7f742",
+      "bytes": 2955
+    },
+    {
+      "path": "qa/product-integration/public/product/maou-worker.mjs",
+      "gitBlob": "50f84e894e8e93a9177203dfe65171847ee00bb3",
+      "sha256": "38edbb255dc038ca0e682db908f0808fc21529a6c704b4e53884d0a10bda8c00",
+      "bytes": 844
+    },
+    {
+      "path": "qa/product-integration/public/product/maou.mjs",
+      "gitBlob": "34baa059a17c582c9336e7c344283ff67cb52641",
+      "sha256": "5b92b13fec372478966b04330bb3cafd5296f04e1e204d83609e9fd7ce129149",
+      "bytes": 14270
+    },
+    {
+      "path": "qa/product-integration/public/product/miracle-paw.mjs",
+      "gitBlob": "c474213cea4927622b2684250dfe9db72e553f71",
+      "sha256": "bb7ff7a04f91ca9c4c1c07063e49b4b8df5e2da7091dcbbb5059fa7cfff3f2df",
+      "bytes": 3853
+    },
+    {
+      "path": "qa/product-integration/public/product/picross-generation-v2.mjs",
+      "gitBlob": "7126ad5da8e14d21ce34058cfe52dd242045b3fe",
+      "sha256": "7607c9983e51ffd8ed45391138085e288930b9de7f0107f367c42b0847d8acb9",
+      "bytes": 27346
+    },
+    {
+      "path": "qa/product-integration/public/product/picross-view.mjs",
+      "gitBlob": "193603ad3ce60c6f6f54aa15c7a6fa5335c3a615",
+      "sha256": "8d038d2ea0d038f2391cd35d95d4d8603783868e2f261513ea80980562ad3ced",
+      "bytes": 12635
+    },
+    {
+      "path": "qa/product-integration/public/product/practice-worker.mjs",
+      "gitBlob": "d5db7f986f3740973fa1e190f05234796c0925d0",
+      "sha256": "e519442ae9de22195bfe694d305d0bd73a841f0d8f58fbc017e8fd40921e0d1b",
+      "bytes": 251
+    },
+    {
+      "path": "qa/product-integration/public/product/practice.mjs",
+      "gitBlob": "5c2ac40c87c795a37940fa1b5ee3ce5833b4a093",
+      "sha256": "815a4a9a8085f2d306465fd17378febbeea1f4b4d8f1878bdf2726eceab56bca",
+      "bytes": 8593
+    },
+    {
+      "path": "qa/product-integration/public/product/puzzle.mjs",
+      "gitBlob": "4b59c9901fda96175a953bed117bf5afbb94b120",
+      "sha256": "fcba5cee3e4fcfe28ab89e2784d072e9edddead3eeb1e8817de82fc92a0ef47e",
+      "bytes": 10960
+    },
+    {
+      "path": "qa/product-integration/public/product/qa-extracted-index-0.mjs",
+      "gitBlob": "28bf27d4d76256a40134c6ea1f300483ea54dd66",
+      "sha256": "4dcf86cfd2dc81050ad5e849e57b816072f704f38f7d980dda34e325f22416c0",
+      "bytes": 256
+    },
+    {
+      "path": "qa/product-integration/public/product/qa-extracted-index-1.mjs",
+      "gitBlob": "02488dfb01aff5ff960ba667e1ab797f0b5e3b59",
+      "sha256": "19f5eaab1eaa9f176dd5b41e444b999f1cc9f28b54c77838716bba08fb37e471",
+      "bytes": 80922
+    },
+    {
+      "path": "qa/product-integration/public/product/wood-visual.mjs",
+      "gitBlob": "5fa83df40d96ecf63ffd36ec8e97c8f082d9a9cc",
+      "sha256": "da92ccb244f56fd352f78f4f9324ad6818294d73d7e86c64a435876fad4bb7de",
+      "bytes": 4827
+    },
+    {
+      "path": "qa/product-integration/public/style.css",
+      "gitBlob": "a755952f1478e200ed3bfab35f9db9836a2f9646",
+      "sha256": "5b901c4ef3653e04c5902d59d2ac50f5833653181cd48e731b14fce1330bc316",
+      "bytes": 1960
+    },
+    {
+      "path": "qa/product-integration/public/vendor/LZ-STRING-LICENSE.txt",
+      "gitBlob": "ff5cc14ffa1ce8e8bf645e7ac9656d4c2e1eb39e",
+      "sha256": "433fc9dfe659dbfb1e91eed8351f13651e97bfa3ac6d03394c3d63f61d4bbc80",
+      "bytes": 1064
+    },
+    {
+      "path": "qa/product-integration/public/vendor/THREE-LICENSE.txt",
+      "gitBlob": "d07e209686512b9ac93d7df5481a4a6f622093e7",
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
+      "bytes": 1081
+    },
+    {
+      "path": "qa/product-integration/public/vendor/lz-string.js",
+      "gitBlob": "de663ae434219ccd5fc8fb7917f60199d17c7d39",
+      "sha256": "550034b821027008776cb9bcd1700bb5d31e8b3de224cb130fc966a75dab0e5e",
+      "bytes": 16032
+    },
+    {
+      "path": "qa/product-integration/public/vendor/portal/cloud-rescue-history.mjs",
+      "gitBlob": "0339a8bc0f7a4064eb81c51e5f45789acf198144",
+      "sha256": "1449a79cf7b3562e466f478499b9ad2d065d801193fbe9a7ce163ba5f13edf84",
+      "bytes": 4143
+    },
+    {
+      "path": "qa/product-integration/public/vendor/portal/cloud-save-core.mjs",
+      "gitBlob": "621105ce84702689eea6043673a9930a3e416009",
+      "sha256": "5fff305d8786d4df1aae4aff9930146060ee77aa2a78b35a1df4e57d8831fdec",
+      "bytes": 9126
+    },
+    {
+      "path": "qa/product-integration/public/vendor/portal/cloud-save-sdk.js",
+      "gitBlob": "c888470f9ab2e5465f7caca85039a1995ffe6493",
+      "sha256": "cb3b8b0abd7149d4dbcf89dbb638e5f981d4c95df61ce466f9915dd048acc217",
+      "bytes": 6773
+    },
+    {
+      "path": "qa/product-integration/public/vendor/portal/portal-sdk.js",
+      "gitBlob": "05f18f1a569556e0a1008eff7b7d15ab8ed2dedb",
+      "sha256": "8bc110bb0a944db570a5459f900db5701accee0b93be05c29ae0fdb2824b2807",
+      "bytes": 123
+    },
+    {
+      "path": "qa/product-integration/public/vendor/three.module.js",
+      "gitBlob": "0bcc7a286da2c115853ceec9deea19923e10ddc1",
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
+      "bytes": 1272972
+    },
+    {
+      "path": "qa/product-integration/results/attempts.json",
+      "gitBlob": "b8113740d2dad8c60f6e38e9751e687c8507cec6",
+      "sha256": "6576a6917d923eb87c36550eef51e4ebd92af578f0e4c7e21cbc58d4fc3a5587",
+      "bytes": 11820
+    },
+    {
+      "path": "qa/product-integration/results/browser-chromium.json",
+      "gitBlob": "f22a7dfb596a120951cf6825e7ac9d7a87786238",
+      "sha256": "d4e1431cdb95616976e374166d3450506c0c06dbaccb8ecdd1450209ca024e70",
+      "bytes": 2734
+    },
+    {
+      "path": "qa/product-integration/results/browser-webkit.json",
+      "gitBlob": "553a8c5aa173617c37c52ba44731be508d9a7e91",
+      "sha256": "53025ecf29ff3b07ce2d9f72a086edb65a508e6c052e77346a42b59708be67f9",
+      "bytes": 5286
+    },
+    {
+      "path": "qa/product-integration/results/chromium-delivery-run.log",
+      "gitBlob": "9b5d329ae0e5b7152c0215e12fcb2ff54060ced7",
+      "sha256": "0a603cae9c0d1d0869103d714453bfa1077a0bf5291e2a7bcbf94f4ab6f4dcf0",
+      "bytes": 4402
+    },
+    {
+      "path": "qa/product-integration/results/delivery-results-manifest.json",
+      "gitBlob": "2920ff8f6399c5f588cfa87a6f56b1c4acffd5c7",
+      "sha256": "1270f32990c0f0dbbdf218cceac574d57dc9fed130ee7c92726975bf4487c2eb",
+      "bytes": 659
+    },
+    {
+      "path": "qa/product-integration/results/deployment-status.json",
+      "gitBlob": "b5d1b1fa51f7f59c7324f1527c34d31cb382d3a8",
+      "sha256": "9800ed2511c954a7743b130901c2d96e516852d55d9e99bff12f7e705b132456",
+      "bytes": 333
+    },
+    {
+      "path": "qa/product-integration/results/export-chromium.json",
+      "gitBlob": "c186c608f17aaf535bcf82a48668c249442d89a4",
+      "sha256": "eb10096b96562faa8a9cf7ec4217eeee82ed3ee8511ed65c2412a04846e69a3c",
+      "bytes": 3136456
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/before-environment-resume-progress-webkit.json",
+      "gitBlob": "016b7419ec2448b51b472a82b09796de66aa73d1",
+      "sha256": "e25bc304e8b52aae9d9622aa65dac795938658bf5ac9ca4390ea0e5a7abb64f2",
+      "bytes": 2979
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/before-environment-resume-webkit-final-run.log",
+      "gitBlob": "de3b8b3963118cff272768c439733e5f2fe6a0ef",
+      "sha256": "ea79414d5fdd1b8bdece33fd396084d2d52d0f057d4d9cc60a0046e75d865ca2",
+      "bytes": 4297
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/before-explicit-full-verify-progress-webkit.json",
+      "gitBlob": "c7c6c9ba41296ffc1d55703fd3d1df1a4a89686f",
+      "sha256": "1bb87e9591387f6be66bf9562a91d39d01a9b3bc077300005c8e1dae4d3075bd",
+      "bytes": 412
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/before-explicit-full-verify-webkit-selected-state-run.log",
+      "gitBlob": "f4055d2b36974cbcbcd97d2d6b7f32a3c2497f4d",
+      "sha256": "a002c1320b168fbb8e226cf9c1dd9832b2a0e1b850b05bdb4664959595306f2d",
+      "bytes": 664
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/before-physical-compression-browser-webkit.json",
+      "gitBlob": "56b81aaa8d0623f5da631731e8455746e97f0c43",
+      "sha256": "cb7680f5c11effe370f9b662ba31c01075d8f04275bb7043c32b7c087e1575fc",
+      "bytes": 5359
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/before-selected-display-progress-webkit.json",
+      "gitBlob": "347a767d211f1f4031d21d1b4a9021a4af705a51",
+      "sha256": "3e6cde6b73710da919f151b6ab1d5520ad57512f64610959a34b34bd46f59c4c",
+      "bytes": 859
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/before-selected-display-webkit-display-cache-run.log",
+      "gitBlob": "a7c0143e2a5ee8b1bfd2313e6c280693c2f8d77c",
+      "sha256": "d6fd00e3e6207ee9987a44d7299942d41f2b528dc9d05b798987abf737ac09f9",
+      "bytes": 2147
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/browser-first/browser-chromium.json",
+      "gitBlob": "66817963daf0589dc258a008e9f6ffe63bf55ce5",
+      "sha256": "3eb5f0ce3cbfb06d35f2862732d37d0af47e8a78e01549b8a0c1b69712c08668",
+      "bytes": 8520
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/browser-first/browser-webkit.json",
+      "gitBlob": "244b16a4ff6f80c37f1e5a7e56d1388a99c4cb43",
+      "sha256": "988d11e17d679aea52a17c8a60a97026fc360ca21e6b9da59e8defa88afa8f05",
+      "bytes": 11527
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/browser-webkit-interrupted.json",
+      "gitBlob": "244b16a4ff6f80c37f1e5a7e56d1388a99c4cb43",
+      "sha256": "988d11e17d679aea52a17c8a60a97026fc360ca21e6b9da59e8defa88afa8f05",
+      "bytes": 11527
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/chromium-failure.png",
+      "gitBlob": "68e747efbd5ac82a91a47b97b1491c023ccc943e",
+      "sha256": "05793754d41303aa073917869f08aff65ba6a2f70f209a00248b217f8e5b7fc2",
+      "bytes": 187139
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/chromium-run.log",
+      "gitBlob": "1e8217a5c12ddf9f16fb78e340677f5ec66ef208",
+      "sha256": "40543c1ea88ed5a027869462b97ad0a94ed9737d3c0365b9b2d2ea0de758dad7",
+      "bytes": 2835
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/earlier-chromium-final-run.log",
+      "gitBlob": "653d533fa554d46dd16e74eb4f62f01c0f4a69d1",
+      "sha256": "741ba19c9cc008ae3cdcbdad5a009900c0da2b076258beee0254eb25d1eee8ad",
+      "bytes": 3877
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/earlier-export-webkit.json",
+      "gitBlob": "83831f07b9ad09f05a7feede231eeaad6b0633ab",
+      "sha256": "8f92273cd647af9c1925a62d7801cd7ced0ea30bc48b30745d00f64d89763cce",
+      "bytes": 3138881
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/earlier-fixed-source-node-run.log",
+      "gitBlob": "01a40e7b37300461fa3b08a2bc927f655ddedfe7",
+      "sha256": "dcad3fc4bba288a33789ebd6e1406d99c51c26d69600f1a100791c859cc15a69",
+      "bytes": 538
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/earlier-fixed-source-node.json",
+      "gitBlob": "f05ec1681b1156db27b6cc9db560772b4940e8ae",
+      "sha256": "925cb8cd79ed052ebf1f19ad761ecd0316dd4715650bcbd29d4b3f4d839c2f9d",
+      "bytes": 1049
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/earlier-node-final-run.log",
+      "gitBlob": "01a40e7b37300461fa3b08a2bc927f655ddedfe7",
+      "sha256": "dcad3fc4bba288a33789ebd6e1406d99c51c26d69600f1a100791c859cc15a69",
+      "bytes": 538
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/earlier-webkit-320.png",
+      "gitBlob": "a98abb54cf18638b1661f778a34e82a9b6259f6b",
+      "sha256": "50c687230687242f62faa437febbf914eca3ab15ee2af1ed00674e7ee1f1e7c6",
+      "bytes": 414996
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/earlier-webkit-390.png",
+      "gitBlob": "51a74322b69e9f3455288a1e606ea6cedb862924",
+      "sha256": "96bc279a94dd7d27e20a69b5104ac82e4e6b50f1748bb710f26f941b14393ead",
+      "bytes": 438358
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/earlier-webkit-430.png",
+      "gitBlob": "7f44a15ee8fbf8c6be0b6f4025ca938059b3022c",
+      "sha256": "ee9f646fcf63d8eea365a0907ffed20845c42960f4b297ce87ef6b3a6d3804e5",
+      "bytes": 453501
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/earlier-webkit-display-cache-run.log",
+      "gitBlob": "a7c0143e2a5ee8b1bfd2313e6c280693c2f8d77c",
+      "sha256": "d6fd00e3e6207ee9987a44d7299942d41f2b528dc9d05b798987abf737ac09f9",
+      "bytes": 2147
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/earlier-webkit-selected-state-run.log",
+      "gitBlob": "f4055d2b36974cbcbcd97d2d6b7f32a3c2497f4d",
+      "sha256": "a002c1320b168fbb8e226cf9c1dd9832b2a0e1b850b05bdb4664959595306f2d",
+      "bytes": 664
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/fb378b1-source-verification.json",
+      "gitBlob": "7a821752472eecef07801bc6f32b8d62f229e896",
+      "sha256": "422c0866b00997779c7f569e4a5ed304e1d81e22a16a0d6a011615994aa623a3",
+      "bytes": 27085
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/fixed-fb378b1-incomplete-progress-webkit.json",
+      "gitBlob": "347a767d211f1f4031d21d1b4a9021a4af705a51",
+      "sha256": "3e6cde6b73710da919f151b6ab1d5520ad57512f64610959a34b34bd46f59c4c",
+      "bytes": 859
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/fixed-fb378b1-incomplete-webkit-fixed-source-run.log",
+      "gitBlob": "b984b6a5b9a0839d95d87699402c94a7037b1866",
+      "sha256": "4a9c80cb8420456b37678d653eef072bd61b910f079ef4a2ec116d4d96fc55ab",
+      "bytes": 1877
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/last-targeted-canvas-probe.json",
+      "gitBlob": "0e2b8ed3f6172d186f65065804ed3158130d4b3c",
+      "sha256": "28e7636a8f776abbdf95ea695030dd7bae5882834b3ca54cf3bed10c77ca65a5",
+      "bytes": 2999
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/long-canvas-scan-progress.json",
+      "gitBlob": "e1fd50b65bf0199eb09f514f01e31fc62dafe2f6",
+      "sha256": "9997698735d884a93a119f4bdcbb2d9652e89b0d23c5c1b06824fd1d84c4a920",
+      "bytes": 840
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/navigation-incomplete-progress-webkit.json",
+      "gitBlob": "347a767d211f1f4031d21d1b4a9021a4af705a51",
+      "sha256": "3e6cde6b73710da919f151b6ab1d5520ad57512f64610959a34b34bd46f59c4c",
+      "bytes": 859
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/navigation-incomplete-webkit-navigation-run.log",
+      "gitBlob": "53d7d14745e259124ec2e38b2a8b1787873e1f3e",
+      "sha256": "991ac0d0b8fa2439ef7ed74ec28f47f3be9d6026613c9c641588a5455101ceac",
+      "bytes": 2227
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/new-run-blank-frame-progress-webkit.json",
+      "gitBlob": "e74d54667bfb0aa2a688443024fb896065e1c770",
+      "sha256": "f78b3fc093603744dd16359bfb7b60cd45a177a8fe76c0057cc2265a12a37d04",
+      "bytes": 2675
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/new-run-blank-frame-webkit-clean-run.log",
+      "gitBlob": "de3b8b3963118cff272768c439733e5f2fe6a0ef",
+      "sha256": "ea79414d5fdd1b8bdece33fd396084d2d52d0f057d4d9cc60a0046e75d865ca2",
+      "bytes": 4297
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/node-incompatible-fixture.json",
+      "gitBlob": "a09a047466d6160ab8d0a5f804d8087196dee1f1",
+      "sha256": "729bb960e59fa8f25201294763de9cf9aada88477f5569cd778f69a3019dd436",
+      "bytes": 2627
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/original-physical-codec-progress-chromium.json",
+      "gitBlob": "e3103a782d13c45bd19536d2aebb1ef7777aa3e7",
+      "sha256": "66691958ae416d5163c057dacf3b236faeecfa07309d9885b8109266bd3569d7",
+      "bytes": 2053
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/original-physical-codec-progress-webkit.json",
+      "gitBlob": "347a767d211f1f4031d21d1b4a9021a4af705a51",
+      "sha256": "3e6cde6b73710da919f151b6ab1d5520ad57512f64610959a34b34bd46f59c4c",
+      "bytes": 859
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/overlapped-old-shutdown-progress-webkit.json",
+      "gitBlob": "05383285c0ba97878e202ecf725b38f5270db610",
+      "sha256": "e40092a73aa3a4654049b1914cbf9d58ab6c46fb4dc9e45fb9430a31ae9147d6",
+      "bytes": 134
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/overlapped-old-shutdown-webkit-final-run.log",
+      "gitBlob": "d05ad2c80f678ba4d8187a3a643b13fbc0aa4dd2",
+      "sha256": "73245849993ebd8d4754f65e11e000d64a851f68dd3af6413ee76c5264c84e83",
+      "bytes": 4842
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/pre-cache/progress-chromium.json",
+      "gitBlob": "796b3c0ddbfde9afbc548001dac52389d5513b68",
+      "sha256": "d8ccfa1e7073ba89431422e1ea6205ef97ed23ff1b980fadcde617cc1f183480",
+      "bytes": 2620
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/pre-cache/progress-webkit.json",
+      "gitBlob": "b00904f87f7dbe650b811c1684617a91f9e3c162",
+      "sha256": "8937f0840313e1e3dd609b4f314ceb0c4176ccea656dc62418b16e1d2fa7e19f",
+      "bytes": 1467
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/probe-new-run-source.txt",
+      "gitBlob": "b26262b9533d6df03e01428023e83a5c5e44816a",
+      "sha256": "773eb116dc4710acb21cd9adcc925e165fce8751baa0852a077ede41d05c6772",
+      "bytes": 4510
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/probe-restart-webkit.log",
+      "gitBlob": "743991ad7c93affbfaa4d5b57d34f93a76564a9f",
+      "sha256": "ee215c8b0c14b6a870b945d315435fbae5479a2a38263e7ea9ce9e874aba3361",
+      "bytes": 4864
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/probe-webkit.log",
+      "gitBlob": "b8a74dfb2768b6b40d63897f8efdf2425453999b",
+      "sha256": "65f25f7059c1417831c236b368da3d5995edf6154a833c51739b403210132161",
+      "bytes": 3747
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/probes/chromium-failure.png",
+      "gitBlob": "e3fe495c91930d5cda11f0788d5e63d1dee02e57",
+      "sha256": "eeee2d72e23df652101a9b6a16ce477b3d651e515ba683a41f5849bb4cc27985",
+      "bytes": 487364
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/probes/first-load.png",
+      "gitBlob": "bff45f7583693531245e6cd43053a6436d1715b3",
+      "sha256": "ac1aa0cbb98a60948cd0d1f851c7303012ed14a1a9c381f854d2e88e309ff9e7",
+      "bytes": 494126
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/probes/start-probe.png",
+      "gitBlob": "8b73b12778e113f86b0c62966675c24a3a447e59",
+      "sha256": "c165581c53120548de0688f95eb075c89f7b3584a700f0653c9e7242f4c93ad2",
+      "bytes": 485777
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/probes/webkit-failure.png",
+      "gitBlob": "7779619fb14bb7ad61b6735930ed00ff56aea054",
+      "sha256": "6ed09091b0fdf622dcc0c7d03ccf59a3d5e8d6899edaeee6509858bbcb5a0fa7",
+      "bytes": 466681
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/shutdown-before-reload-fix-progress-webkit.json",
+      "gitBlob": "2b376c75757158b61b710af975a1784483ecba74",
+      "sha256": "df62e4868f3a23fd521620c34144f4df5ab4004487e1b1533b2a02fd90bc3bb9",
+      "bytes": 7073
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/shutdown-before-reload-fix-webkit-failure.png",
+      "gitBlob": "5f87fe91284d6786b1ed22c111bb09a203d2af5b",
+      "sha256": "29b850108ccb3cb048dc1435e0126cdb551c02e96247b64c3db87838c44e6bcc",
+      "bytes": 482211
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/shutdown-before-reload-fix-webkit-final-run.log",
+      "gitBlob": "48ca2b47b51fdf6c70bbfd10e9de85fa06f2c6b5",
+      "sha256": "e16489a8f3af23aca733e1f6bbded1cd5ae10bd0d31421992ad5b7451fae9e3c",
+      "bytes": 2867
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/shutdown-repeat-progress-webkit.json",
+      "gitBlob": "b00904f87f7dbe650b811c1684617a91f9e3c162",
+      "sha256": "8937f0840313e1e3dd609b4f314ceb0c4176ccea656dc62418b16e1d2fa7e19f",
+      "bytes": 1467
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/shutdown-repeat-webkit-final-run.log",
+      "gitBlob": "7b2829d74aba5896ad6445aacc37f50d50b9a9a0",
+      "sha256": "63721238924f24bbf8273d8bcc07772b2ec9e348cf86ce1b87f4781364822323",
+      "bytes": 2379
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/targeted-canvas-overlay.json",
+      "gitBlob": "0e2b8ed3f6172d186f65065804ed3158130d4b3c",
+      "sha256": "28e7636a8f776abbdf95ea695030dd7bae5882834b3ca54cf3bed10c77ca65a5",
+      "bytes": 2999
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/targeted-webkit.json",
+      "gitBlob": "7bf5635b571e8a65eecea27f253da7f2e4445379",
+      "sha256": "5778ef2835a954cf0cd5e1c15c87fa660c392b1fb7ef92e5d5a987e83eb6361d",
+      "bytes": 1063
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/webkit-21-pass-reset-failure.log",
+      "gitBlob": "e6dadb508867ba9428a8cc50a8972d7eddd35247",
+      "sha256": "2c8ffb1808999417c9ff6c7bd627d5df589c400a656fd7ee626e0a5f6c7deea8",
+      "bytes": 3452
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/webkit-before-frame-destruction.json",
+      "gitBlob": "347a767d211f1f4031d21d1b4a9021a4af705a51",
+      "sha256": "3e6cde6b73710da919f151b6ab1d5520ad57512f64610959a34b34bd46f59c4c",
+      "bytes": 859
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/webkit-clean-run.log",
+      "gitBlob": "de3b8b3963118cff272768c439733e5f2fe6a0ef",
+      "sha256": "ea79414d5fdd1b8bdece33fd396084d2d52d0f057d4d9cc60a0046e75d865ca2",
+      "bytes": 4297
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/webkit-failure.png",
+      "gitBlob": "708ce9b6f8881ce985eb1a8536746f29406be71c",
+      "sha256": "05d8960910946931664a7dd13f9ba31a7f4ccb482ab9ce467112568c3a439c02",
+      "bytes": 231545
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/webkit-final-run.log",
+      "gitBlob": "d05ad2c80f678ba4d8187a3a643b13fbc0aa4dd2",
+      "sha256": "73245849993ebd8d4754f65e11e000d64a851f68dd3af6413ee76c5264c84e83",
+      "bytes": 4842
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/webkit-message-state-run.log",
+      "gitBlob": "e273f2f2da344a848a55b273fbd119059a39959f",
+      "sha256": "5709d16b8c871424b309c3d3edd25c8becf2dab58170155dd5ae7466aaee8739",
+      "bytes": 4658
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/webkit-monolithic-progress.json",
+      "gitBlob": "347a767d211f1f4031d21d1b4a9021a4af705a51",
+      "sha256": "3e6cde6b73710da919f151b6ab1d5520ad57512f64610959a34b34bd46f59c4c",
+      "bytes": 859
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/webkit-navigation-run.log",
+      "gitBlob": "53d7d14745e259124ec2e38b2a8b1787873e1f3e",
+      "sha256": "991ac0d0b8fa2439ef7ed74ec28f47f3be9d6026613c9c641588a5455101ceac",
+      "bytes": 2227
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/webkit-post-reset-trace-failure.json",
+      "gitBlob": "2bdce1c3ec819ccdbcd0d7d4ee1e84b1d7d4d59a",
+      "sha256": "2f22da68f7e429016c2a741455ac91d0834bb141834dcfdf6532bda23819c604",
+      "bytes": 3241
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/webkit-run.log",
+      "gitBlob": "e6dadb508867ba9428a8cc50a8972d7eddd35247",
+      "sha256": "2c8ffb1808999417c9ff6c7bd627d5df589c400a656fd7ee626e0a5f6c7deea8",
+      "bytes": 3452
+    },
+    {
+      "path": "qa/product-integration/results/initial-failure/webkit-target.log",
+      "gitBlob": "ad4ab307fe0e2977cf8f1118c13d42d6d0187817",
+      "sha256": "92806d440e5d6aa40df3adb93acadd2275444cba5da67a447afcc2ae5524908e",
+      "bytes": 1493
+    },
+    {
+      "path": "qa/product-integration/results/node-selected-state-run.log",
+      "gitBlob": "01a40e7b37300461fa3b08a2bc927f655ddedfe7",
+      "sha256": "dcad3fc4bba288a33789ebd6e1406d99c51c26d69600f1a100791c859cc15a69",
+      "bytes": 538
+    },
+    {
+      "path": "qa/product-integration/results/node.json",
+      "gitBlob": "f05ec1681b1156db27b6cc9db560772b4940e8ae",
+      "sha256": "925cb8cd79ed052ebf1f19ad761ecd0316dd4715650bcbd29d4b3f4d839c2f9d",
+      "bytes": 1049
+    },
+    {
+      "path": "qa/product-integration/results/scope-verification.json",
+      "gitBlob": "50b250035f98b65a28b9006c6dc87ee3b724b076",
+      "sha256": "55ed8713e0a11c0d67c5cb5cf82d4d5a31eded5e3713697d6086d09a48897c40",
+      "bytes": 384
+    },
+    {
+      "path": "qa/product-integration/results/screenshots/chromium-320.png",
+      "gitBlob": "d56f000020d460f2a695028fe13c08de4b033fd2",
+      "sha256": "c612b0e823ea39b352f2706bd9affd54777869af8111a52b7d3051c832f43fbb",
+      "bytes": 432789
+    },
+    {
+      "path": "qa/product-integration/results/screenshots/chromium-390.png",
+      "gitBlob": "7c20ca0b86a0ed019238c224e42e559483d8dda6",
+      "sha256": "2afd151c0f2707e0d8de80d92a1e3f70638128a27d36968b08b8a5dbc9cfd469",
+      "bytes": 501720
+    },
+    {
+      "path": "qa/product-integration/results/screenshots/chromium-430.png",
+      "gitBlob": "6e596246167b06745a98b156a9f1c8d054348cc0",
+      "sha256": "2e549e0a070698f1d9a301bcc670f4ce901cb20b4f68e451c57ad1da79d4caa3",
+      "bytes": 525248
+    },
+    {
+      "path": "qa/product-integration/results/screenshots/chromium-clear-390.png",
+      "gitBlob": "0a7080302ecf3cd142d1dceeeb86a541bfcbbdd0",
+      "sha256": "4afc7da66d41cfff617e7338edfcbe047dc5685ff3dc73cf1212ab3cb524ae92",
+      "bytes": 469642
+    },
+    {
+      "path": "qa/product-integration/results/screenshots/chromium-game-canvas.png",
+      "gitBlob": "7cc6175893e64d1f8c11e1f603d1d2cdd2f96fab",
+      "sha256": "8d036035e169d4fa4538cea051f4059bce083449fd558cead536fe53651b7627",
+      "bytes": 196592
+    },
+    {
+      "path": "qa/product-integration/results/screenshots/webkit-clear-390.png",
+      "gitBlob": "256bddb3cfb8e1aa8a02e24d99bcdbd32d9b5e1e",
+      "sha256": "8733ab2e160266c23bb8b81933f4079e70466f4af80f085f462df8b43f90aa39",
+      "bytes": 439058
+    },
+    {
+      "path": "qa/product-integration/results/screenshots/webkit-game-canvas.png",
+      "gitBlob": "bdd74954588a9e7ceb60f90b11db034eecb7c72c",
+      "sha256": "47984096f7868ed3e8dcc7e259ec1a9eeb4e5918f7f4ec58b870f6114d093f39",
+      "bytes": 185633
+    },
+    {
+      "path": "qa/product-integration/results/targeted-webkit.json",
+      "gitBlob": "fe4043cc70a68682ae972c58069d5d2420bcc9aa",
+      "sha256": "98a799b6d829c4b19ce9be25c982c83ed93d5dc6da8b5949cc027770f9e52d5c",
+      "bytes": 937
+    },
+    {
+      "path": "qa/product-integration/results/webkit-final-selected-state-run.log",
+      "gitBlob": "1c4a494013c1b5b9d22550665bc3c137d9f90af5",
+      "sha256": "4bd94c61a57158aa7d19047c20840196df5ec7c60d8baad338595d5a73da04e7",
+      "bytes": 4157
+    },
+    {
+      "path": "qa/product-integration/results/webkit-full-incomplete-progress.json",
+      "gitBlob": "3c4b8c9248d28478f648e0d00d10d461cfa439c0",
+      "sha256": "e78f66a6d9a015d39dbd3074a2921990b103caebb2359b42d018ce2406c50a83",
+      "bytes": 3382
+    },
+    {
+      "path": "qa/product-integration/results/webkit-targeted-delivery-run.log",
+      "gitBlob": "060ac6a38180c6ea919ab7f4ff24587fdcb60ab5",
+      "sha256": "578602dbdd114931d0926ee404f1fd8dab193bbb0a1da6768419a9e19ad4dd5e",
+      "bytes": 692
+    },
+    {
+      "path": "qa/product-integration/serve.mjs",
+      "gitBlob": "67d60e3ff21ba94a43da498e1a308559bfa96704",
+      "sha256": "7a3f29caa89ce0198b4058f09f9b982d41a82a5c1cd617fec491a7f2bfb96d08",
+      "bytes": 1737
+    },
+    {
+      "path": "qa/product-integration/tests/browser.test.mjs",
+      "gitBlob": "d7cafbdfc6c268fb5ecf1d0f12901070b9d52eea",
+      "sha256": "19b9f57b19cb7ff694148425028ad2de60c38589700ef7b3292b2f57a71ea6ee",
+      "bytes": 14947
+    },
+    {
+      "path": "qa/product-integration/tests/node.test.mjs",
+      "gitBlob": "c6aa013ceeb149166deae0d66f928516ca474995",
+      "sha256": "5cffd6b81939ae1894f338761f48b13135de6853400a07995ffc04cfbac6f95a",
+      "bytes": 12107
+    },
+    {
+      "path": "qa/product-integration/tools/build.mjs",
+      "gitBlob": "9395251a680d2c8bd74145461dcb21aef7f35069",
+      "sha256": "830efe9b706524b4b0891774fa611e6c8a907592faf39b0fa6bb546a67896cb4",
+      "bytes": 3463
+    },
+    {
+      "path": "qa/product-integration/tools/import-fixed.py",
+      "gitBlob": "3addde47f6b1a29b2d4fad0d6f91ce98c1575900",
+      "sha256": "c8a1f47261ddea67a270c10c7550b48bd3bc283b5deedb527a97250af9078617",
+      "bytes": 2623
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/assets/maou-castle.svg",
+      "gitBlob": "092f0444f1b5c5c94cacc7893e7a96030a7bbf10",
+      "sha256": "0a9cce93bd118837bee962924bf9938647daf988867878719275d438cc1ab2b4",
+      "bytes": 1774
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/assets/maou-cat.svg",
+      "gitBlob": "4b4d3ac549a1c808564e6be99acf9e161b21f473",
+      "sha256": "a07888120752d9353af0cefeb5153d0348ecee774f88a9ec59edee4c5adc87b4",
+      "bytes": 1118
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/assets/maou-floor2.svg",
+      "gitBlob": "a8470b5f74efc3c0a34db3284e4bdab39f7ae059",
+      "sha256": "6ee14c1f5032a14c7d680bf759dcc7588d2ddb8aa90819127b671eff2222b510",
+      "bytes": 2897
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/assets/maou-floor3.svg",
+      "gitBlob": "47e4c8913b7b2ac772915ca4180a955db8f14fa3",
+      "sha256": "6558d43cebf3af65d04cf0b3de6b5b83aef5610cfe7c1dcc214e08ac6c05cf98",
+      "bytes": 3960
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/assets/maou-floor4.svg",
+      "gitBlob": "ede4da3c63296427839ce143dbf05be5d22322eb",
+      "sha256": "0df93b4f447f37e42c10a3dd309010b6ba6d96f12b2434e646618255c343251a",
+      "bytes": 2098
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/assets/maou-floor5.svg",
+      "gitBlob": "e91224cf41617c216de2926f977950def9072b03",
+      "sha256": "76aee6e3e17d81e27e100f0b58ee73e98acd8f8f308fd505e9d13e8d462f5d0b",
+      "bytes": 2067
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/assets/maou-recovery.css",
+      "gitBlob": "2e943c147aaa2d3ab5ffadbb7f6385cb5a9a8a83",
+      "sha256": "e830b6e2cfc0e20371c09fbd5cfd690afd55d78399d9f47cbb8a504e3e2d9c2b",
+      "bytes": 1214
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/assets/maou.css",
+      "gitBlob": "8d95f7717d1ea3ff8b5bf77a431230f7f2c1d91f",
+      "sha256": "b597dc0f112e38be42a3db3e341c181ffb496f7a8ef11020bab4c0ee0bfc2da2",
+      "bytes": 4661
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/assets/nyan-cat.svg",
+      "gitBlob": "00b5cdfcaee8275f616d4f3f4f0efd6e553ed00d",
+      "sha256": "0e3d5fc69665bdb56905111029d5247a781de9b4b84b96d2e25f0ca33edebab5",
+      "bytes": 1698
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/assets/picross-fullscreen.css",
+      "gitBlob": "a903e067b9cefe0b51ce862eb69e187c7de31985",
+      "sha256": "05588da7197eef27a81d9c7354c78e01b92719f5de10f13571b9287428fe6616",
+      "bytes": 6988
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/assets/workshop.css",
+      "gitBlob": "598c89967dcdd4e088b32461ec165fe1b94887c0",
+      "sha256": "82831200e2fa4ecd396e6d56d5290d0ce803b1f76f7f9b51b6f3302ca472a94d",
+      "bytes": 8091
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/assets/workshop.svg",
+      "gitBlob": "d561ab9264e6860a1bba4a7f08f6723bb8cdd7ff",
+      "sha256": "10802aabf85230b8c959fb5acd93cc18350cb050b145b0ad1d0c4422dd22303a",
+      "bytes": 4349
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/cloud-advanced-preview.mjs",
+      "gitBlob": "105ac5138f200e31db16ba7b66590bbb31b0c980",
+      "sha256": "42e1acb935019519d24f6b33fabec03f1ac9a6fa238de35f13f8c0ec48184c66",
+      "bytes": 23439
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/cloud-save-slots.mjs",
+      "gitBlob": "d82f54a64eb26bf7f34b80f8774cf643ce757764",
+      "sha256": "1d54f1a59e7335420c0cf013a280fcb7d81673023ae9fe111bfab25e0cf24f9b",
+      "bytes": 3659
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/generation-version.mjs",
+      "gitBlob": "82c2a4a72399119ba9adaaad1203500ddaf9bde2",
+      "sha256": "68d3582646b86a59081d151bfa89b04e1ead3db29b8c04e77d19f43994d14545",
+      "bytes": 779
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/index.html",
+      "gitBlob": "59881f9cf27fff3d682884677fa7f2029a413cf3",
+      "sha256": "e5783dd7f90e2dd199a682ac4e8be7181566476594a95a6fb40c55991d56b5f2",
+      "bytes": 105344
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/maou-clear-vault.mjs",
+      "gitBlob": "63dfd314299074bd5ba4ef0060f077671bdc8ac0",
+      "sha256": "c07fd7e91ba73019451fb3a5d430b659acf01d281ec11e6d0a5fffceec04fe32",
+      "bytes": 4434
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/maou-protection.mjs",
+      "gitBlob": "0bba0c1844ee123e8ba25bcc0a769c16a101f2ac",
+      "sha256": "359b4b0db80b03c22a8ea5006a836ccefde6fdb621a774d3c65570b413fb1f54",
+      "bytes": 2565
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/maou-reconcile.mjs",
+      "gitBlob": "9bb350914d5c5d8d6d810d5025ba18c01d0db4d9",
+      "sha256": "74ec76bbcc5b36461d18ec3e7113889fd17935139580736ce332b3572b94c8a6",
+      "bytes": 5080
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/maou-recovery-backup.mjs",
+      "gitBlob": "5cc6acb0312c0d92f1c02e4563ee74102cd9be31",
+      "sha256": "6497e2b93ca58ebb9f068d0c9b0997f60693d8fac0aa5d7e0ad67c99ec86d01b",
+      "bytes": 1878
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/maou-recovery-coordinator.mjs",
+      "gitBlob": "b7f86d9360358dfb533ada1896be327475c1ec96",
+      "sha256": "eb85835b5f24d70305fabcbabf4d336ab9c6568065d1f55767ca9952659a4b92",
+      "bytes": 9836
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/maou-recovery-state.mjs",
+      "gitBlob": "64f3b70b81deda517e281808c059832120fa48c4",
+      "sha256": "fa28a1db485f616d940dc3251bd31349227a4044209d456dbe7e02046b3b1813",
+      "bytes": 2304
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/maou-recovery-transaction.mjs",
+      "gitBlob": "d0ddc8a061aef0d6884dd7eb86008dcde4617be7",
+      "sha256": "e15caf3fcc7ddf06f33eae21df75a28ec0061435365960937d50bb78d29a494e",
+      "bytes": 6028
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/maou-recovery-ui.mjs",
+      "gitBlob": "2226a6fc47248a3b0a580fc9edb84c7b41b46f7f",
+      "sha256": "52a41a3013f135ac35e8740d8a127a84c6b3fb5d36c07457a28ab4606bf715e4",
+      "bytes": 12173
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/maou-recovery.html",
+      "gitBlob": "71bad12b4368a614d96cdd112683e9cfad3ad0dc",
+      "sha256": "288e2f86c7f44fd4a2c40df8992eebbcf94281086109f7bc624abd60f476821e",
+      "bytes": 2171
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/maou-save-validation.mjs",
+      "gitBlob": "b55d6688c387a982f976156b74db9264609ce78b",
+      "sha256": "3b0363f1f0c250fc0a98be3269962a60d01acb757442fac49a93b4b5fbe7f742",
+      "bytes": 2955
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/maou-worker.mjs",
+      "gitBlob": "50f84e894e8e93a9177203dfe65171847ee00bb3",
+      "sha256": "38edbb255dc038ca0e682db908f0808fc21529a6c704b4e53884d0a10bda8c00",
+      "bytes": 844
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/maou.mjs",
+      "gitBlob": "34baa059a17c582c9336e7c344283ff67cb52641",
+      "sha256": "5b92b13fec372478966b04330bb3cafd5296f04e1e204d83609e9fd7ce129149",
+      "bytes": 14270
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/miracle-paw.mjs",
+      "gitBlob": "c474213cea4927622b2684250dfe9db72e553f71",
+      "sha256": "bb7ff7a04f91ca9c4c1c07063e49b4b8df5e2da7091dcbbb5059fa7cfff3f2df",
+      "bytes": 3853
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/picross-generation-v2.mjs",
+      "gitBlob": "7126ad5da8e14d21ce34058cfe52dd242045b3fe",
+      "sha256": "7607c9983e51ffd8ed45391138085e288930b9de7f0107f367c42b0847d8acb9",
+      "bytes": 27346
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/picross-view.mjs",
+      "gitBlob": "193603ad3ce60c6f6f54aa15c7a6fa5335c3a615",
+      "sha256": "8d038d2ea0d038f2391cd35d95d4d8603783868e2f261513ea80980562ad3ced",
+      "bytes": 12635
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/practice-worker.mjs",
+      "gitBlob": "d5db7f986f3740973fa1e190f05234796c0925d0",
+      "sha256": "e519442ae9de22195bfe694d305d0bd73a841f0d8f58fbc017e8fd40921e0d1b",
+      "bytes": 251
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/practice.mjs",
+      "gitBlob": "5c2ac40c87c795a37940fa1b5ee3ce5833b4a093",
+      "sha256": "815a4a9a8085f2d306465fd17378febbeea1f4b4d8f1878bdf2726eceab56bca",
+      "bytes": 8593
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/puzzle.mjs",
+      "gitBlob": "4b59c9901fda96175a953bed117bf5afbb94b120",
+      "sha256": "fcba5cee3e4fcfe28ab89e2784d072e9edddead3eeb1e8817de82fc92a0ef47e",
+      "bytes": 10960
+    },
+    {
+      "path": "qa/product-integration/vendor/cube/wood-visual.mjs",
+      "gitBlob": "5fa83df40d96ecf63ffd36ec8e97c8f082d9a9cc",
+      "sha256": "da92ccb244f56fd352f78f4f9324ad6818294d73d7e86c64a435876fad4bb7de",
+      "bytes": 4827
+    },
+    {
+      "path": "qa/product-integration/vercel.json",
+      "gitBlob": "f4012c471aaffd6de576ae75b19730726c2fcf7f",
+      "sha256": "a4d51d21fac8e754b95a11488961a204abf7cea4e1e705c1a910358850fbb3de",
+      "bytes": 1083
+    }
+  ]
+}
