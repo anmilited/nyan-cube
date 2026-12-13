@@ -1,0 +1,12 @@
+{
+  "dateJST": "2026-12-14",
+  "changedPathsPrefix": "qa/product-integration/",
+  "productRootUnchangedFromSafariQA": true,
+  "portalHead": "b1507fefe8e4cc8dfe1f9aaea6df79350235cd6e",
+  "portalClean": true,
+  "galaxyHead": "aeb21c5fa801d2d482926fe171902c113a50231f",
+  "galaxyClean": true,
+  "mainMerged": false,
+  "deployed": false,
+  "realFirebaseRankingSpectateTransport": false
+}

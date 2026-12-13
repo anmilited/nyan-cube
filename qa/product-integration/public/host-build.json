@@ -25,7 +25,8 @@
     "Product portal anchor points to QA host",
     "Import map binds Three and service adapters locally",
     "Local favicon link",
-    "Byte-identical aliases for existing CSS assets/assets paths"
+    "Byte-identical aliases for existing CSS assets/assets paths",
+    "QA physical storage compression uses pinned lz-string; logical saves unchanged"
   ],
   "productGuardChanged": false
 }

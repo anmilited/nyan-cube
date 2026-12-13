@@ -8,5 +8,6 @@
   "url": null,
   "deploymentId": null,
   "projectId": null,
-  "handoff": "DEPLOY_HANDOFF.md"
+  "handoff": "DEPLOY_HANDOFF.md",
+  "lastCheckedJST": "2026-12-14"
 }

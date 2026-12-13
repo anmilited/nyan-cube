@@ -1,6 +1,6 @@
 # NEXUS向け Vercel配備手順
 
-今回の独立QAへの配備は承認済み。2026-12-13 JSTの環境再確認ではVercel APIに到達するが、`GET https://api.vercel.com/v2/user` が403 `The request is missing an authentication token`。環境にVercel outbound identity・runtime secret・CLI auth設定はない。配備は未実施、実機URL／deployment IDは未発行。NEXUSで以下を引き継ぐ。
+今回の独立QAへの配備は承認済み。2026-12-14 JSTの環境再確認ではVercel APIに到達するが、`GET https://api.vercel.com/v2/user` が403 `The request is missing an authentication token`。環境にVercel outbound identity・runtime secret・CLI auth設定はない。配備は未実施、実機URL／deployment IDは未発行。NEXUSで以下を引き継ぐ。
 
 1. GitHubの本工程最終固定SHAをfetchしてdetached checkoutする。mainへ統合しない。
 2. **新規のQA専用Vercelプロジェクト**（例：`nyan-cube-mcp-product-qa`）を作成。Cube・Portal・GALAXYの既存プロジェクトや `.vercel` を使わない。

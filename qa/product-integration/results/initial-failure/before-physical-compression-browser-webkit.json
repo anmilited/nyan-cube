@@ -1,0 +1,116 @@
+{
+  "engine": "webkit",
+  "runtime": "v22.22.0",
+  "browser": "26.0",
+  "filter": null,
+  "origin": "https://mcp-product-qa.test",
+  "transport": "Playwright routes to local QA; not a deployment",
+  "physicalIPhone": false,
+  "unverified": [
+    "Physical Safari force termination/restart",
+    "Native touch pinch",
+    "Legal piece translation through Canvas; no puzzle solution injected"
+  ],
+  "forceOSRestart": "UNVERIFIED; automated restart is graceful browser-process closure",
+  "external": [],
+  "errors": [],
+  "unexpectedHTTP": [],
+  "results": [
+    {
+      "id": "pinned-product-loads-on-separate-https-origin",
+      "status": "PASS"
+    },
+    {
+      "id": "start-maou-through-real-product-buttons",
+      "status": "PASS"
+    },
+    {
+      "id": "real-product-rotation-selection-and-xray",
+      "status": "PASS"
+    },
+    {
+      "id": "pause-resume-retains-challenge-and-progress",
+      "status": "PASS"
+    },
+    {
+      "id": "verified-complete-fixture-read-only-with-no-ranking-send",
+      "status": "PASS"
+    },
+    {
+      "id": "clear-reload-and-real-product-history-navigation-preserve-original",
+      "status": "PASS"
+    },
+    {
+      "id": "three-region-mismatch-blocks-product-without-reversion",
+      "status": "PASS"
+    },
+    {
+      "id": "dedicated-product-recovery-screen-is-read-only-on-public-origin",
+      "status": "PASS"
+    },
+    {
+      "id": "recovery-plan-and-update-interruption-remain-durable",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: 停止: The quota has been exceeded.\n    at click (file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:9:154)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:28:97\n    at async test (file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:111)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:28:1"
+    },
+    {
+      "id": "new-challenge-refused-before-all-regions-verify",
+      "status": "PASS"
+    },
+    {
+      "id": "browser-process-close-and-restart-keeps-interrupted-recovery",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'PREPARED'\n- 'ARCHIVED'\n\n    at file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:31:371\n    at async test (file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:111)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:31:1"
+    },
+    {
+      "id": "resume-verifies-all-regions-and-keeps-original-history",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: 停止: The quota has been exceeded.\n    at click (file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:9:154)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:32:79\n    at async test (file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:111)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:32:1"
+    },
+    {
+      "id": "duplicate-resume-does-not-resend-mock-cloud",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: 停止: The quota has been exceeded.\n    at click (file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:9:154)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:33:178\n    at async test (file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:111)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:33:1"
+    },
+    {
+      "id": "new-challenge-starts-with-preserved-clear-history",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: 停止: RECOVERY_INCOMPLETE\n    at click (file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:9:154)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:35:74\n    at async test (file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:111)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:35:1"
+    },
+    {
+      "id": "new-challenge-reload-keeps-previous-history-and-no-wrong-send",
+      "status": "FAIL",
+      "error": "page.waitForFunction: Timeout 120000ms exceeded.\n    at /workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:36:185\n    at async test (/workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:8:111)\n    at async file:///workspace/nyan-cube/qa/product-integration/tests/browser.test.mjs:36:1"
+    },
+    {
+      "id": "result-json-export-contains-synthetic-evidence-and-scope",
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-width-320",
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-width-390",
+      "status": "PASS"
+    },
+    {
+      "id": "mobile-width-430",
+      "status": "PASS"
+    },
+    {
+      "id": "physical-storage-and-idb-are-qa-namespaced",
+      "status": "PASS"
+    },
+    {
+      "id": "reset-only-qa-and-retest",
+      "status": "PASS"
+    },
+    {
+      "id": "real-services-and-browser-errors-remain-zero",
+      "status": "PASS"
+    }
+  ],
+  "passed": 16,
+  "failed": 6
+}

@@ -1,0 +1,55 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+[MCP-QA] lock:start
+[MCP-QA] lock:acquired
+PASS pinned-product-loads-on-separate-https-origin
+PASS start-maou-through-real-product-buttons
+PASS real-product-rotation-selection-and-xray
+[MCP-QA] frame-stop:start
+[MCP-QA] frame-stop:done
+PASS pause-resume-retains-challenge-and-progress
+[MCP-QA] frame-stop:start
+[MCP-QA] frame-stop:done
+[MCP-QA] lock:start
+[MCP-QA] lock:acquired
+PASS verified-complete-fixture-read-only-with-no-ranking-send
+PASS clear-reload-and-real-product-history-navigation-preserve-original
+[MCP-QA] frame-stop:start
+[MCP-QA] frame-stop:done
+[MCP-QA] lock:start
+[MCP-QA] lock:acquired
+PASS three-region-mismatch-blocks-product-without-reversion
+[MCP-QA] frame-stop:start
+[MCP-QA] frame-stop:done
+PASS dedicated-product-recovery-screen-is-read-only-on-public-origin
+[MCP-QA] frame-stop:start
+[MCP-QA] frame-stop:done
+[MCP-QA] lock:start
+[MCP-QA] lock:acquired
+[MCP-QA] api:plan:start
+[MCP-QA] api:plan:done
+[MCP-QA] checkpoint:start
+[MCP-QA] checkpoint:done
+[MCP-QA] frame-stop:start
+[MCP-QA] frame-stop:done
+[MCP-QA] lock:start
+[MCP-QA] lock:acquired
+[MCP-QA] api:interrupt-legacy:start
+[MCP-QA] api:interrupt-legacy:done
+[MCP-QA] checkpoint:start
+[MCP-QA] checkpoint:done
+[MCP-QA] frame-stop:start
+[MCP-QA] frame-stop:done
+FAIL recovery-plan-and-update-interruption-remain-durable page.waitForFunction: Timeout 120000ms exceeded.
+FAIL new-challenge-refused-before-all-regions-verify page.evaluate: Target page, context or browser has been closed
+FAIL browser-process-close-and-restart-keeps-interrupted-recovery page.evaluate: Target page, context or browser has been closed
+FAIL resume-verifies-all-regions-and-keeps-original-history locator.click: Target page, context or browser has been closed
+FAIL duplicate-resume-does-not-resend-mock-cloud page.evaluate: Target page, context or browser has been closed
+FAIL new-challenge-starts-with-preserved-clear-history locator.click: Target page, context or browser has been closed
+FAIL new-challenge-reload-keeps-previous-history-and-no-wrong-send page.reload: Target page, context or browser has been closed
+FAIL result-json-export-contains-synthetic-evidence-and-scope locator.click: Target page, context or browser has been closed
+FAIL mobile-width-320 page.setViewportSize: Target page, context or browser has been closed
+FAIL mobile-width-390 page.setViewportSize: Target page, context or browser has been closed
+FAIL mobile-width-430 page.setViewportSize: Target page, context or browser has been closed
+FAIL physical-storage-and-idb-are-qa-namespaced page.evaluate: Target page, context or browser has been closed
+FAIL reset-only-qa-and-retest browserContext.addInitScript: Target page, context or browser has been closed
+PASS real-services-and-browser-errors-remain-zero

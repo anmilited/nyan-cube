@@ -23,7 +23,11 @@
       "status": "PASS"
     },
     {
-      "id": "qa-storage-cache-detects-other-context-and-retains-original-on-failed-write",
+      "id": "qa-realm-shutdown-saves-once-revokes-auth-and-only-releases-owned-leases",
+      "status": "PASS"
+    },
+    {
+      "id": "qa-storage-facade-detects-other-context-and-retains-original-on-failed-write",
       "status": "PASS"
     },
     {
@@ -35,6 +39,6 @@
       "status": "PASS"
     }
   ],
-  "passed": 8,
+  "passed": 9,
   "failed": 0
 }

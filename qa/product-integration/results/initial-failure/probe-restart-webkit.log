@@ -1,0 +1,181 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PROBE existing pages [ 'about:blank' ]
+[MCP-QA] lock:start
+[MCP-QA] lock:acquired
+[MCP-QA] frame-show:game
+[MCP-QA] task:finally:closed=false
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+PROBE action clear
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] frame-stop:start
+[MCP-QA] shutdown:/product/index.html:explicit
+[MCP-QA] frame-stop:done
+[MCP-QA] lock:start
+[MCP-QA] lock:acquired
+[MCP-QA] frame-show:game
+[MCP-QA] task:finally:closed=false
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+PROBE completed clear
+PROBE action mismatch
+[MCP-QA] frame-stop:start
+[MCP-QA] shutdown:/product/index.html:explicit
+[MCP-QA] frame-stop:done
+[MCP-QA] lock:start
+[MCP-QA] lock:acquired
+[MCP-QA] frame-show:game
+[MCP-QA] task:finally:closed=false
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+PROBE completed mismatch
+PROBE action plan
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] frame-stop:start
+[MCP-QA] shutdown:/product/index.html:explicit
+[MCP-QA] frame-stop:done
+[MCP-QA] lock:start
+[MCP-QA] lock:acquired
+[MCP-QA] api:plan:start
+[MCP-QA] api:plan:done
+[MCP-QA] checkpoint:start
+[MCP-QA] checkpoint:done
+[MCP-QA] frame-show:recovery
+[MCP-QA] task:finally:closed=false
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+PROBE completed plan
+PROBE action interrupt
+[MCP-QA] frame-stop:start
+[MCP-QA] shutdown:/product/maou-recovery.html:explicit
+[MCP-QA] frame-stop:done
+[MCP-QA] lock:start
+[MCP-QA] lock:acquired
+[MCP-QA] api:interrupt-legacy:start
+[MCP-QA] api:interrupt-legacy:done
+[MCP-QA] checkpoint:start
+[MCP-QA] checkpoint:done
+[MCP-QA] frame-show:recovery
+[MCP-QA] task:finally:closed=false
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+PROBE completed interrupt
+[MCP-QA] shutdown:/:pagehide
+[MCP-QA] frame-show:recovery
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+PROBE restart
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PROBE existing pages [ 'about:blank' ]
+[MCP-QA] frame-show:recovery
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+PROBE restarted pages [ 'about:blank', 'https://mcp-product-qa.test/' ]
+PROBE action resume
+[MCP-QA] frame-stop:start
+[MCP-QA] shutdown:/product/maou-recovery.html:explicit
+[MCP-QA] frame-stop:done
+[MCP-QA] lock:start
+[MCP-QA] lock:acquired
+[MCP-QA] api:resume:start
+[MCP-QA] api:resume:done
+[MCP-QA] checkpoint:start
+[MCP-QA] checkpoint:done
+[MCP-QA] frame-show:recovery
+[MCP-QA] task:finally:closed=false
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+PROBE completed resume
+PROBE action new-run
+[MCP-QA] frame-stop:start
+[MCP-QA] shutdown:/product/maou-recovery.html:explicit
+[MCP-QA] frame-stop:done
+[MCP-QA] lock:start
+[MCP-QA] lock:acquired
+[MCP-QA] api:new-run:start
+[MCP-QA] api:new-run:done
+[MCP-QA] checkpoint:start
+[MCP-QA] checkpoint:done
+[MCP-QA] frame-show:recovery
+[MCP-QA] task:finally:closed=false
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+PROBE completed new-run
+PROBE action game
+[MCP-QA] frame-stop:start
+[MCP-QA] shutdown:/product/maou-recovery.html:explicit
+[MCP-QA] frame-stop:done
+[MCP-QA] frame-show:game
+[MCP-QA] task:finally:closed=false
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+PROBE completed game
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+[MCP-QA] refresh:start
+[MCP-QA] refresh:summary
+[MCP-QA] refresh:done
+PROBE PASS NEW RUN AFTER RESTART

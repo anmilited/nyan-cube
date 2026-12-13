@@ -50,6 +50,97 @@
       "fix": "Exact-raw cache, invalidated on every native raw change; copy-before-write and commit cache only after native write succeeds. External-context changes and quota-failed writes covered by a new VM boundary test. Product code unchanged.",
       "evidence": "initial-failure/pre-cache/",
       "retest": "Node 8/8; Chromium full 22/22 after exact-raw cache. WebKit repeat pending."
+    },
+    {
+      "trial": "WebKit with monolithic snapshot after raw cache",
+      "status": "INCOMPLETE",
+      "completedChecks": 8,
+      "reason": "Repeated large raw snapshot reads remained expensive during recovery. No remaining steps credited as pass.",
+      "evidence": "initial-failure/webkit-monolithic-progress.json",
+      "fix": "QA-only per-key generation storage, prepared values and one atomic pointer switch. Product logical save values/guards unchanged."
+    },
+    {
+      "trial": "First generational-storage VM assertion",
+      "status": "FAIL",
+      "failed": 1,
+      "reason": "The old test incorrectly expected quota to reject a native deletion.",
+      "fix": "Keep failed-write original check and test interrupted preparation and pointer failure before activation; successful removal now follows native Storage semantics.",
+      "retest": "Node 8/8"
+    },
+    {
+      "trial": "WebKit with uncompressed staging generations",
+      "status": "FAIL",
+      "reason": "Staging a full next generation alongside current data exceeded WebKit localStorage quota. API/QA operation was refused; incomplete state was not falsely confirmed.",
+      "evidence": "initial-failure/before-physical-compression-browser-webkit.json",
+      "fix": "QA physical values now use reversible compression from the pinned product codec; logical product strings unchanged. Roundtrip/prefix/Unicode and atomic-pointer failure tests added."
+    },
+    {
+      "trial": "Pinned product codec used for QA physical values",
+      "status": "INCOMPLETE",
+      "reason": "Using the product codec again for large QA journal physical values did not complete the browser recovery step responsively. No remaining checks credited.",
+      "fix": "Use pinned MIT lz-string1.5.0 for QA-only UTF-16 physical compression, with length/checksum verification. Product logical codec and save strings remain unchanged.",
+      "evidence": "initial-failure/original-physical-codec-progress-*.json"
+    },
+    {
+      "trial": "WebKit final reset before explicit QA realm shutdown",
+      "status": "FAIL",
+      "passed": 21,
+      "failed": 1,
+      "reason": "Destroyed iframe retained its QA native lock callback; reset could not obtain the lock.",
+      "fix": "Save synchronous product pagehide once; revoke only closing realm mock auth/write/transport capabilities and reject only that realm native lease gates. Product guards unchanged. Added Node lifecycle regression.",
+      "evidence": "initial-failure/webkit-21-pass-reset-failure.log"
+    },
+    {
+      "trial": "First full WebKit after shutdown lifecycle",
+      "status": "INCOMPLETE_WITH_FAILURE",
+      "reason": "Recovery-screen click after interrupted-operation reload timed out. Run stopped; remaining checks not credited.",
+      "evidence": "initial-failure/shutdown-before-reload-fix-progress-webkit.json",
+      "retest": "Targeted pinned/mismatch/recovery/interrupt path passed; final full repeat recorded separately."
+    },
+    {
+      "trial": "Restart entry while recovery operation is pending",
+      "status": "QA_HOST_FIXED",
+      "fix": "QA host opens the pinned read-only recovery screen directly when an operation is not VERIFIED, instead of constructing a game screen first. No product logic or public recovery authorization change.",
+      "retest": "Full suites recorded in final browser JSON; previous environment-spanning incomplete run retained separately."
+    },
+    {
+      "trial": "Browser run interrupted across environment suspension and termination",
+      "status": "INCOMPLETE_NOT_ACCEPTED",
+      "reason": "A terminated Playwright run continued its shutdown handlers briefly and wrote to a previously opened log after a new run truncated the same path. The log contains null padding; overlapping run results are not accepted as final evidence.",
+      "fix": "Terminate only owned test roots/descendants completely before restart; final repeat uses a fresh log path. Catch screenshot is bounded to 5 seconds.",
+      "evidence": [
+        "initial-failure/before-environment-resume-progress-webkit.json",
+        "initial-failure/overlapped-old-shutdown-webkit-final-run.log"
+      ]
+    },
+    {
+      "trial": "WebKit new-run screen after cloned-iframe teardown",
+      "status": "FAIL",
+      "completedPasses": 13,
+      "reason": "New-run transition timed out; diagnostic frame URL remained about:blank after teardown. It was not accepted as game resume PASS.",
+      "fix": "After closing only the old QA realm, navigate the existing iframe to about:blank and wait for its load before using that same iframe for the next product screen. Avoid replacing the iframe browsing context. Native locks remain owned leases; no steal.",
+      "evidence": "initial-failure/new-run-blank-frame-progress-webkit.json"
+    },
+    {
+      "trial": "Same-frame navigation / direct child state read",
+      "status": "INCOMPLETE",
+      "reason": "A full run again stalled after a transition while short new-run and restart probes completed. No full PASS credited.",
+      "fix": "Use QA child asynchronous state messages for the side-panel mock flag, validated by source Window, origin and per-navigation nonce. Do not synchronously read child properties from periodic metrics during navigation. Unknown flag is not false. Product script/permissions unchanged.",
+      "evidence": [
+        "initial-failure/navigation-incomplete-progress-webkit.json",
+        "initial-failure/probe-webkit.log",
+        "initial-failure/probe-restart-webkit.log"
+      ]
+    },
+    {
+      "trial": "WebKit asynchronous child-state full run",
+      "status": "FAIL",
+      "passed": 21,
+      "failed": 1,
+      "reason": "All product/recovery/new-run paths passed. Reset assertion expected empty audit, but a temporary task-finally trace appended one audit row immediately after reset.",
+      "fix": "Remove temporary task-finally diagnostic phase; do not weaken reset assertion. Product code unchanged.",
+      "evidence": "initial-failure/webkit-post-reset-trace-failure.json"
     }
-  ]
+  ],
+  "lastUpdateJST": "2026-12-14"
 }

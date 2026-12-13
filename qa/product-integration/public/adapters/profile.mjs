@@ -1,4 +1,4 @@
-const qa=()=>{if(!globalThis.__PRODUCT_QA__)throw Error('QA_CAPABILITIES_REQUIRED');return globalThis.__PRODUCT_QA__};
+const qa=()=>{if(!globalThis.__PRODUCT_QA__)throw Error('QA_CAPABILITIES_REQUIRED');if(globalThis.__PRODUCT_QA__.isClosed())throw Error('QA_REALM_CLOSED');return globalThis.__PRODUCT_QA__};
 export const getPortalPlayer=async()=>({uid:qa().UID,nickname:'隔離QAプレイヤー'});
 export const getPortalSession=async()=>qa().session;
 export const assertPortalOwner=uid=>{if(uid!==qa().UID||qa().session.auth.currentUser.uid!==uid)throw Error('AUTH_CHANGED')};
