@@ -1,0 +1,573 @@
+{
+  "results": {
+    "delete-new": {
+      "id": "delete-new",
+      "scope": "fixed-product / isolated Node / memory only",
+      "status": "PASS",
+      "originalEqual": true,
+      "mockRequests": {
+        "read": 0,
+        "write": 0
+      },
+      "operationState": "DELETE_NOT_ALLOWED",
+      "events": [
+        "DELETE_NOT_ALLOWED"
+      ],
+      "at": "2026-12-13T11:50:26.781Z"
+    },
+    "delete-PREPARED": {
+      "id": "delete-PREPARED",
+      "scope": "fixed-product / isolated Node / memory only",
+      "status": "PASS",
+      "originalEqual": true,
+      "mockRequests": {
+        "read": 0,
+        "write": 0
+      },
+      "operationState": "DELETE_NOT_ALLOWED",
+      "events": [
+        "DELETE_NOT_ALLOWED"
+      ],
+      "at": "2026-12-13T11:50:26.823Z"
+    },
+    "delete-ARCHIVED": {
+      "id": "delete-ARCHIVED",
+      "scope": "fixed-product / isolated Node / memory only",
+      "status": "PASS",
+      "originalEqual": true,
+      "mockRequests": {
+        "read": 0,
+        "write": 0
+      },
+      "operationState": "DELETE_NOT_ALLOWED",
+      "events": [
+        "DELETE_NOT_ALLOWED"
+      ],
+      "at": "2026-12-13T11:50:26.850Z"
+    },
+    "delete-APPLIED": {
+      "id": "delete-APPLIED",
+      "scope": "fixed-product / isolated Node / memory only",
+      "status": "PASS",
+      "originalEqual": true,
+      "mockRequests": {
+        "read": 0,
+        "write": 0
+      },
+      "operationState": "DELETE_NOT_ALLOWED",
+      "events": [
+        "DELETE_NOT_ALLOWED"
+      ],
+      "at": "2026-12-13T11:50:26.875Z"
+    },
+    "delete-VERIFIED": {
+      "id": "delete-VERIFIED",
+      "scope": "fixed-product / isolated Node / memory only",
+      "status": "PASS",
+      "originalEqual": true,
+      "mockRequests": {
+        "read": 0,
+        "write": 0
+      },
+      "operationState": "DELETE_NOT_ALLOWED",
+      "events": [
+        "DELETE_NOT_ALLOWED"
+      ],
+      "at": "2026-12-13T11:50:26.905Z"
+    },
+    "rollback-created": {
+      "id": "rollback-created",
+      "scope": "fixed-product / isolated Node / memory only",
+      "status": "PASS",
+      "originalEqual": true,
+      "mockRequests": {
+        "read": 0,
+        "write": 0
+      },
+      "operationState": "ROLLED_BACK",
+      "events": [
+        "separate rollback; removal of newly created target only"
+      ],
+      "at": "2026-12-13T11:50:27.017Z"
+    },
+    "interrupt/journal:PREPARED": {
+      "id": "interrupt/journal:PREPARED",
+      "scope": "fixed-product / isolated Node / memory only",
+      "status": "PASS",
+      "originalEqual": true,
+      "mockRequests": {
+        "read": 14,
+        "write": 1
+      },
+      "operationState": "VERIFIED",
+      "events": [
+        "journal:PREPARED",
+        "restart:PREPARED"
+      ],
+      "perRegionWrites": {
+        "legacy": 1,
+        "scoped": 1,
+        "cloud": 1
+      },
+      "operationId": "mcp-qa-operation-001",
+      "historyCount": 1,
+      "newChallengeAllowed": true,
+      "at": "2026-12-13T11:50:28.558Z"
+    },
+    "interrupt/journal:ARCHIVED": {
+      "id": "interrupt/journal:ARCHIVED",
+      "scope": "fixed-product / isolated Node / memory only",
+      "status": "PASS",
+      "originalEqual": true,
+      "mockRequests": {
+        "read": 16,
+        "write": 1
+      },
+      "operationState": "VERIFIED",
+      "events": [
+        "journal:PREPARED",
+        "journal:ARCHIVED",
+        "restart:ARCHIVED"
+      ],
+      "perRegionWrites": {
+        "legacy": 1,
+        "scoped": 1,
+        "cloud": 1
+      },
+      "operationId": "mcp-qa-operation-001",
+      "historyCount": 1,
+      "newChallengeAllowed": true,
+      "at": "2026-12-13T11:50:30.271Z"
+    },
+    "interrupt/legacy:write": {
+      "id": "interrupt/legacy:write",
+      "scope": "fixed-product / isolated Node / memory only",
+      "status": "PASS",
+      "originalEqual": true,
+      "mockRequests": {
+        "read": 17,
+        "write": 1
+      },
+      "operationState": "VERIFIED",
+      "events": [
+        "journal:PREPARED",
+        "journal:ARCHIVED",
+        "legacy:write",
+        "restart:ARCHIVED"
+      ],
+      "perRegionWrites": {
+        "legacy": 1,
+        "scoped": 1,
+        "cloud": 1
+      },
+      "operationId": "mcp-qa-operation-001",
+      "historyCount": 1,
+      "newChallengeAllowed": true,
+      "at": "2026-12-13T11:50:31.988Z"
+    },
+    "interrupt/journal:LEGACY_APPLIED": {
+      "id": "interrupt/journal:LEGACY_APPLIED",
+      "scope": "fixed-product / isolated Node / memory only",
+      "status": "PASS",
+      "originalEqual": true,
+      "mockRequests": {
+        "read": 18,
+        "write": 1
+      },
+      "operationState": "VERIFIED",
+      "events": [
+        "journal:PREPARED",
+        "journal:ARCHIVED",
+        "legacy:write",
+        "journal:LEGACY_APPLIED",
+        "restart:LEGACY_APPLIED"
+      ],
+      "perRegionWrites": {
+        "legacy": 1,
+        "scoped": 1,
+        "cloud": 1
+      },
+      "operationId": "mcp-qa-operation-001",
+      "historyCount": 1,
+      "newChallengeAllowed": true,
+      "at": "2026-12-13T11:50:33.730Z"
+    },
+    "interrupt/scoped:write": {
+      "id": "interrupt/scoped:write",
+      "scope": "fixed-product / isolated Node / memory only",
+      "status": "PASS",
+      "originalEqual": true,
+      "mockRequests": {
+        "read": 19,
+        "write": 1
+      },
+      "operationState": "VERIFIED",
+      "events": [
+        "journal:PREPARED",
+        "journal:ARCHIVED",
+        "legacy:write",
+        "journal:LEGACY_APPLIED",
+        "scoped:write",
+        "restart:LEGACY_APPLIED"
+      ],
+      "perRegionWrites": {
+        "legacy": 1,
+        "scoped": 1,
+        "cloud": 1
+      },
+      "operationId": "mcp-qa-operation-001",
+      "historyCount": 1,
+      "newChallengeAllowed": true,
+      "at": "2026-12-13T11:50:35.102Z"
+    },
+    "interrupt/journal:SCOPED_APPLIED": {
+      "id": "interrupt/journal:SCOPED_APPLIED",
+      "scope": "fixed-product / isolated Node / memory only",
+      "status": "PASS",
+      "originalEqual": true,
+      "mockRequests": {
+        "read": 20,
+        "write": 1
+      },
+      "operationState": "VERIFIED",
+      "events": [
+        "journal:PREPARED",
+        "journal:ARCHIVED",
+        "legacy:write",
+        "journal:LEGACY_APPLIED",
+        "scoped:write",
+        "journal:SCOPED_APPLIED",
+        "restart:SCOPED_APPLIED"
+      ],
+      "perRegionWrites": {
+        "legacy": 1,
+        "scoped": 1,
+        "cloud": 1
+      },
+      "operationId": "mcp-qa-operation-001",
+      "historyCount": 1,
+      "newChallengeAllowed": true,
+      "at": "2026-12-13T11:50:36.812Z"
+    },
+    "interrupt/cloud:write": {
+      "id": "interrupt/cloud:write",
+      "scope": "fixed-product / isolated Node / memory only",
+      "status": "PASS",
+      "originalEqual": true,
+      "mockRequests": {
+        "read": 21,
+        "write": 1
+      },
+      "operationState": "VERIFIED",
+      "events": [
+        "journal:PREPARED",
+        "journal:ARCHIVED",
+        "legacy:write",
+        "journal:LEGACY_APPLIED",
+        "scoped:write",
+        "journal:SCOPED_APPLIED",
+        "cloud:write",
+        "restart:SCOPED_APPLIED"
+      ],
+      "perRegionWrites": {
+        "legacy": 1,
+        "scoped": 1,
+        "cloud": 1
+      },
+      "operationId": "mcp-qa-operation-001",
+      "historyCount": 1,
+      "newChallengeAllowed": true,
+      "at": "2026-12-13T11:50:38.459Z"
+    },
+    "interrupt/journal:CLOUD_APPLIED": {
+      "id": "interrupt/journal:CLOUD_APPLIED",
+      "scope": "fixed-product / isolated Node / memory only",
+      "status": "PASS",
+      "originalEqual": true,
+      "mockRequests": {
+        "read": 22,
+        "write": 1
+      },
+      "operationState": "VERIFIED",
+      "events": [
+        "journal:PREPARED",
+        "journal:ARCHIVED",
+        "legacy:write",
+        "journal:LEGACY_APPLIED",
+        "scoped:write",
+        "journal:SCOPED_APPLIED",
+        "cloud:write",
+        "journal:CLOUD_APPLIED",
+        "restart:CLOUD_APPLIED"
+      ],
+      "perRegionWrites": {
+        "legacy": 1,
+        "scoped": 1,
+        "cloud": 1
+      },
+      "operationId": "mcp-qa-operation-001",
+      "historyCount": 1,
+      "newChallengeAllowed": true,
+      "at": "2026-12-13T11:50:39.987Z"
+    },
+    "interrupt/journal:VERIFIED": {
+      "id": "interrupt/journal:VERIFIED",
+      "scope": "fixed-product / isolated Node / memory only",
+      "status": "PASS",
+      "originalEqual": true,
+      "mockRequests": {
+        "read": 16,
+        "write": 1
+      },
+      "operationState": "VERIFIED",
+      "events": [
+        "journal:PREPARED",
+        "journal:ARCHIVED",
+        "legacy:write",
+        "journal:LEGACY_APPLIED",
+        "scoped:write",
+        "journal:SCOPED_APPLIED",
+        "cloud:write",
+        "journal:CLOUD_APPLIED",
+        "journal:VERIFIED",
+        "restart:VERIFIED"
+      ],
+      "perRegionWrites": {
+        "legacy": 1,
+        "scoped": 1,
+        "cloud": 1
+      },
+      "operationId": "mcp-qa-operation-001",
+      "historyCount": 1,
+      "newChallengeAllowed": true,
+      "at": "2026-12-13T11:50:41.193Z"
+    },
+    "sdk-auth": {
+      "id": "sdk-auth",
+      "scope": "Safari/browser native IndexedDB + Web Locks / pinned SDK v2",
+      "status": "PASS",
+      "mockRequests": {
+        "read": 2,
+        "write": 0,
+        "blockedExternal": 1
+      },
+      "physical": {
+        "databases": [
+          "mcp-safari-qa:v1:01584009-c754-4043-b663-c1392c24e2b4:sdk-auth"
+        ],
+        "locks": [
+          "mcp-safari-qa:v1:01584009-c754-4043-b663-c1392c24e2b4:sdk-auth:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]",
+          "mcp-safari-qa:v1:01584009-c754-4043-b663-c1392c24e2b4:sdk-auth:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]",
+          "mcp-safari-qa:v1:01584009-c754-4043-b663-c1392c24e2b4:sdk-auth:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]"
+        ]
+      },
+      "originalEqual": true,
+      "outcome": {
+        "ok": false,
+        "error": "AUTH_CHANGED",
+        "errorName": "Error"
+      },
+      "operationState": "PENDING",
+      "operationId": "9903a5d4-1e57-465e-a7f3-4a525768116a",
+      "pending": true,
+      "safetyVersion": 2,
+      "at": "2026-12-13T11:50:41.310Z"
+    },
+    "sdk-lock": {
+      "id": "sdk-lock",
+      "scope": "Safari/browser native IndexedDB + Web Locks / pinned SDK v2",
+      "status": "PASS",
+      "mockRequests": {
+        "read": 2,
+        "write": 0,
+        "blockedExternal": 1
+      },
+      "physical": {
+        "databases": [
+          "mcp-safari-qa:v1:96f24d77-a896-49ea-ad3e-d125247ca264:sdk-lock"
+        ],
+        "locks": [
+          "mcp-safari-qa:v1:96f24d77-a896-49ea-ad3e-d125247ca264:sdk-lock:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]",
+          "mcp-safari-qa:v1:96f24d77-a896-49ea-ad3e-d125247ca264:sdk-lock:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]",
+          "mcp-safari-qa:v1:96f24d77-a896-49ea-ad3e-d125247ca264:sdk-lock:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]"
+        ]
+      },
+      "originalEqual": true,
+      "outcome": {
+        "ok": false,
+        "error": "LOCK_LOST",
+        "errorName": "Error"
+      },
+      "operationState": "PENDING",
+      "operationId": "6d0f91f0-3b0b-4dc4-8132-0eb7d3998f78",
+      "pending": true,
+      "safetyVersion": 2,
+      "at": "2026-12-13T11:50:41.395Z"
+    },
+    "sdk-native-lock": {
+      "id": "sdk-native-lock",
+      "scope": "Safari/browser native IndexedDB + Web Locks / pinned SDK v2",
+      "status": "PASS",
+      "mockRequests": {
+        "read": 2,
+        "write": 0,
+        "blockedExternal": 1
+      },
+      "physical": {
+        "databases": [
+          "mcp-safari-qa:v1:7bdbe5af-6d5d-4e59-9823-399c2057f376:sdk-native-lock"
+        ],
+        "locks": [
+          "mcp-safari-qa:v1:7bdbe5af-6d5d-4e59-9823-399c2057f376:sdk-native-lock:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]",
+          "mcp-safari-qa:v1:7bdbe5af-6d5d-4e59-9823-399c2057f376:sdk-native-lock:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]",
+          "mcp-safari-qa:v1:7bdbe5af-6d5d-4e59-9823-399c2057f376:sdk-native-lock:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]"
+        ]
+      },
+      "originalEqual": true,
+      "outcome": {
+        "ok": false,
+        "error": "Lock broken by another request with the 'steal' option.",
+        "errorName": "AbortError"
+      },
+      "operationState": "PENDING",
+      "operationId": "3694ad56-16f7-4367-9534-94e7c4b617e7",
+      "pending": true,
+      "safetyVersion": 2,
+      "at": "2026-12-13T11:50:41.480Z"
+    },
+    "sdk-data": {
+      "id": "sdk-data",
+      "scope": "Safari/browser native IndexedDB + Web Locks / pinned SDK v2",
+      "status": "PASS",
+      "mockRequests": {
+        "read": 2,
+        "write": 0,
+        "blockedExternal": 1
+      },
+      "physical": {
+        "databases": [
+          "mcp-safari-qa:v1:d4b96b2e-7d62-41fc-ab72-8ff238b97341:sdk-data"
+        ],
+        "locks": [
+          "mcp-safari-qa:v1:d4b96b2e-7d62-41fc-ab72-8ff238b97341:sdk-data:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]",
+          "mcp-safari-qa:v1:d4b96b2e-7d62-41fc-ab72-8ff238b97341:sdk-data:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]",
+          "mcp-safari-qa:v1:d4b96b2e-7d62-41fc-ab72-8ff238b97341:sdk-data:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]"
+        ]
+      },
+      "originalEqual": true,
+      "outcome": {
+        "ok": false,
+        "error": "LOCAL_STALE",
+        "errorName": "Error"
+      },
+      "operationState": "PENDING",
+      "operationId": "977b26e1-7115-4ea9-8c7d-b484cc8e24d5",
+      "pending": true,
+      "safetyVersion": 2,
+      "at": "2026-12-13T11:50:41.613Z"
+    },
+    "sdk-offline": {
+      "id": "sdk-offline",
+      "scope": "Safari/browser native IndexedDB + Web Locks / pinned SDK v2",
+      "status": "PASS",
+      "mockRequests": {
+        "read": 2,
+        "write": 0,
+        "blockedExternal": 1
+      },
+      "physical": {
+        "databases": [
+          "mcp-safari-qa:v1:5065e0ec-0c97-4829-951a-b7d27d881691:sdk-offline"
+        ],
+        "locks": [
+          "mcp-safari-qa:v1:5065e0ec-0c97-4829-951a-b7d27d881691:sdk-offline:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]",
+          "mcp-safari-qa:v1:5065e0ec-0c97-4829-951a-b7d27d881691:sdk-offline:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]",
+          "mcp-safari-qa:v1:5065e0ec-0c97-4829-951a-b7d27d881691:sdk-offline:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]"
+        ]
+      },
+      "originalEqual": true,
+      "operationState": "PENDING",
+      "operationId": "7e88646d-5550-4147-815a-c9b9967ed8dd",
+      "pending": true,
+      "safetyVersion": 2,
+      "outcome": {
+        "status": "offline"
+      },
+      "at": "2026-12-13T11:50:41.809Z"
+    },
+    "sdk-conflict": {
+      "id": "sdk-conflict",
+      "scope": "Safari/browser native IndexedDB + Web Locks / pinned SDK v2",
+      "status": "PASS",
+      "mockRequests": {
+        "read": 2,
+        "write": 0,
+        "blockedExternal": 1
+      },
+      "physical": {
+        "databases": [
+          "mcp-safari-qa:v1:fe295c5e-c188-4c86-98f5-af4e1bcac003:sdk-conflict"
+        ],
+        "locks": [
+          "mcp-safari-qa:v1:fe295c5e-c188-4c86-98f5-af4e1bcac003:sdk-conflict:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]",
+          "mcp-safari-qa:v1:fe295c5e-c188-4c86-98f5-af4e1bcac003:sdk-conflict:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]",
+          "mcp-safari-qa:v1:fe295c5e-c188-4c86-98f5-af4e1bcac003:sdk-conflict:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]"
+        ]
+      },
+      "originalEqual": true,
+      "operationState": "PENDING",
+      "operationId": "fb952186-0445-4e11-b7bd-50209688ed15",
+      "pending": true,
+      "safetyVersion": 2,
+      "outcome": {
+        "status": "conflict"
+      },
+      "at": "2026-12-13T11:50:41.917Z"
+    },
+    "sdk-lost-ack": {
+      "id": "sdk-lost-ack",
+      "scope": "Safari/browser native IndexedDB + Web Locks / pinned SDK v2",
+      "status": "PASS",
+      "mockRequests": {
+        "read": 4,
+        "write": 1,
+        "blockedExternal": 1
+      },
+      "physical": {
+        "databases": [
+          "mcp-safari-qa:v1:b4ac5b3b-5974-4312-8e02-90a90f7fd70c:sdk-lost-ack"
+        ],
+        "locks": [
+          "mcp-safari-qa:v1:b4ac5b3b-5974-4312-8e02-90a90f7fd70c:sdk-lost-ack:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]",
+          "mcp-safari-qa:v1:b4ac5b3b-5974-4312-8e02-90a90f7fd70c:sdk-lost-ack:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]",
+          "mcp-safari-qa:v1:b4ac5b3b-5974-4312-8e02-90a90f7fd70c:sdk-lost-ack:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]",
+          "mcp-safari-qa:v1:b4ac5b3b-5974-4312-8e02-90a90f7fd70c:sdk-lost-ack:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]"
+        ]
+      },
+      "originalEqual": true,
+      "operationState": "CONFIRMED",
+      "operationId": "f4becd7e-ee58-41b9-af1d-c049c94c1ab1",
+      "pending": false,
+      "safetyVersion": 2,
+      "outcome": {
+        "status": "synced"
+      },
+      "at": "2026-12-13T11:50:42.062Z"
+    },
+    "product-guard": {
+      "id": "product-guard",
+      "scope": "browser / exact pinned product guard",
+      "status": "PASS",
+      "error": "RECOVERY_WRITES_DISABLED",
+      "originalEqual": true,
+      "operationState": "RECOVERY_WRITES_DISABLED",
+      "mockRequests": {
+        "read": 0,
+        "write": 0
+      },
+      "mockFlagPresent": false,
+      "at": "2026-12-13T11:50:42.179Z"
+    }
+  },
+  "apiRequests": 15
+}

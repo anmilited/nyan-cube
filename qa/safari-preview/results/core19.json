@@ -1,0 +1,8 @@
+{
+  "cube": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+  "test": "node tests/maou-clear-vault.test.mjs",
+  "runtime": "Node22.22.0",
+  "exitCode": 0,
+  "stdout": "19 MCP core assertions passed",
+  "synthetic": true
+}

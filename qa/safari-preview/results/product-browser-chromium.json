@@ -1,0 +1,61 @@
+{
+  "browser": "156.0.8078.79",
+  "engine": "chromium",
+  "synthetic": true,
+  "external": [],
+  "errors": [],
+  "results": [
+    {
+      "id": "ANN-02",
+      "name": "UI termination at legacy resumes one three-region operation",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "UI termination at scoped resumes one three-region operation",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-02",
+      "name": "UI termination at cloud resumes one three-region operation",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "actual browser SDK stops auth change during PUT token await",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "actual browser SDK stops lock change during PUT token await",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "actual browser SDK stops native-lock change during PUT token await",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "actual browser SDK stops data change during PUT token await",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "actual browser SDK verifies response body and reuses operation after lost ACK",
+      "status": "PASS"
+    },
+    {
+      "id": "ISOLATION",
+      "name": "manual SDK probe refuses non-fixture owners and seeds before any communication",
+      "status": "PASS"
+    },
+    {
+      "id": "ISOLATION",
+      "name": "uncaught browser errors and external network attempts remain zero",
+      "status": "PASS"
+    }
+  ],
+  "passed": 10,
+  "failed": 0
+}

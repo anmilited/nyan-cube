@@ -1,0 +1,128 @@
+{
+  "build": "mcp-safari-qa-1",
+  "cube": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+  "portal": "b1507fefe8e4cc8dfe1f9aaea6df79350235cd6e",
+  "files": [
+    {
+      "repository": "anmilited/nyan-cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "cloud-advanced-preview.mjs",
+      "vendor": "vendor/cube/cloud-advanced-preview.mjs",
+      "sha256": "42e1acb935019519d24f6b33fabec03f1ac9a6fa238de35f13f8c0ec48184c66"
+    },
+    {
+      "repository": "anmilited/nyan-cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "cloud-save-slots.mjs",
+      "vendor": "vendor/cube/cloud-save-slots.mjs",
+      "sha256": "1d54f1a59e7335420c0cf013a280fcb7d81673023ae9fe111bfab25e0cf24f9b"
+    },
+    {
+      "repository": "anmilited/nyan-cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "generation-version.mjs",
+      "vendor": "vendor/cube/generation-version.mjs",
+      "sha256": "68d3582646b86a59081d151bfa89b04e1ead3db29b8c04e77d19f43994d14545"
+    },
+    {
+      "repository": "anmilited/nyan-cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-clear-vault.mjs",
+      "vendor": "vendor/cube/maou-clear-vault.mjs",
+      "sha256": "c07fd7e91ba73019451fb3a5d430b659acf01d281ec11e6d0a5fffceec04fe32"
+    },
+    {
+      "repository": "anmilited/nyan-cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-protection.mjs",
+      "vendor": "vendor/cube/maou-protection.mjs",
+      "sha256": "359b4b0db80b03c22a8ea5006a836ccefde6fdb621a774d3c65570b413fb1f54"
+    },
+    {
+      "repository": "anmilited/nyan-cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-reconcile.mjs",
+      "vendor": "vendor/cube/maou-reconcile.mjs",
+      "sha256": "74ec76bbcc5b36461d18ec3e7113889fd17935139580736ce332b3572b94c8a6"
+    },
+    {
+      "repository": "anmilited/nyan-cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-recovery-coordinator.mjs",
+      "vendor": "vendor/cube/maou-recovery-coordinator.mjs",
+      "sha256": "eb85835b5f24d70305fabcbabf4d336ab9c6568065d1f55767ca9952659a4b92"
+    },
+    {
+      "repository": "anmilited/nyan-cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-recovery-state.mjs",
+      "vendor": "vendor/cube/maou-recovery-state.mjs",
+      "sha256": "fa28a1db485f616d940dc3251bd31349227a4044209d456dbe7e02046b3b1813"
+    },
+    {
+      "repository": "anmilited/nyan-cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-recovery-transaction.mjs",
+      "vendor": "vendor/cube/maou-recovery-transaction.mjs",
+      "sha256": "e15caf3fcc7ddf06f33eae21df75a28ec0061435365960937d50bb78d29a494e"
+    },
+    {
+      "repository": "anmilited/nyan-cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou-save-validation.mjs",
+      "vendor": "vendor/cube/maou-save-validation.mjs",
+      "sha256": "3b0363f1f0c250fc0a98be3269962a60d01acb757442fac49a93b4b5fbe7f742"
+    },
+    {
+      "repository": "anmilited/nyan-cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "maou.mjs",
+      "vendor": "vendor/cube/maou.mjs",
+      "sha256": "5b92b13fec372478966b04330bb3cafd5296f04e1e204d83609e9fd7ce129149"
+    },
+    {
+      "repository": "anmilited/nyan-cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "miracle-paw.mjs",
+      "vendor": "vendor/cube/miracle-paw.mjs",
+      "sha256": "bb7ff7a04f91ca9c4c1c07063e49b4b8df5e2da7091dcbbb5059fa7cfff3f2df"
+    },
+    {
+      "repository": "anmilited/nyan-cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "picross-generation-v2.mjs",
+      "vendor": "vendor/cube/picross-generation-v2.mjs",
+      "sha256": "7607c9983e51ffd8ed45391138085e288930b9de7f0107f367c42b0847d8acb9"
+    },
+    {
+      "repository": "anmilited/nyan-cube",
+      "sha": "4c9ca3b3ac3aece78f77184653b6684cc86f02bc",
+      "path": "puzzle.mjs",
+      "vendor": "vendor/cube/puzzle.mjs",
+      "sha256": "fcba5cee3e4fcfe28ab89e2784d072e9edddead3eeb1e8817de82fc92a0ef47e"
+    },
+    {
+      "repository": "anmilited/nyan-portal",
+      "sha": "b1507fefe8e4cc8dfe1f9aaea6df79350235cd6e",
+      "path": "cloud-save-sdk.js",
+      "vendor": "public/vendor/portal/cloud-save-sdk.js",
+      "sha256": "cb3b8b0abd7149d4dbcf89dbb638e5f981d4c95df61ce466f9915dd048acc217"
+    },
+    {
+      "repository": "anmilited/nyan-portal",
+      "sha": "b1507fefe8e4cc8dfe1f9aaea6df79350235cd6e",
+      "path": "cloud-save-core.mjs",
+      "vendor": "public/vendor/portal/cloud-save-core.mjs",
+      "sha256": "5fff305d8786d4df1aae4aff9930146060ee77aa2a78b35a1df4e57d8831fdec"
+    },
+    {
+      "repository": "anmilited/nyan-portal",
+      "sha": "b1507fefe8e4cc8dfe1f9aaea6df79350235cd6e",
+      "path": "cloud-rescue-history.mjs",
+      "vendor": "public/vendor/portal/cloud-rescue-history.mjs",
+      "sha256": "1449a79cf7b3562e466f478499b9ad2d065d801193fbe9a7ce163ba5f13edf84"
+    }
+  ],
+  "fixtureSHA256": "08081fbcc54e15b83b0739fca82e66846fcc7835c3e33e281e34d9e6554f2ff6",
+  "profileAdapter": "QA mock; not product portal-sdk.js"
+}

@@ -1,0 +1,18 @@
+{
+  "dateJST": "2026-12-13",
+  "status": "NOT_DEPLOYED",
+  "deploymentURL": null,
+  "deploymentId": null,
+  "projectId": null,
+  "apiReachable": true,
+  "authProbe": {
+    "method": "GET",
+    "path": "https://api.vercel.com/v2/user",
+    "http": 403,
+    "code": "forbidden",
+    "message": "The request is missing an authentication token"
+  },
+  "configuredVercelConnection": false,
+  "handoff": "DEPLOY_HANDOFF.md",
+  "productionTouched": false
+}

@@ -1,0 +1,50 @@
+{
+  "dateJST": "2026-12-13",
+  "attempts": [
+    {
+      "test": "Firebase Rules Emulator original runner",
+      "outcome": "INCOMPLETE",
+      "reason": "Node Firebase WebSocket adapter ignored NO_PROXY; hung before assertions. Process terminated (143). Jar download succeeded. No pass credited."
+    },
+    {
+      "test": "Firebase Rules Emulator with loopback-only WS preload",
+      "outcome": "PASS",
+      "checks": 60,
+      "evidence": "emulator-retest.log",
+      "scope": "unchanged pinned portal rules/test; demo local emulator only; proxy/CA env unchanged"
+    },
+    {
+      "test": "WebKit package download",
+      "outcome": "PASS",
+      "version": "26.0 / Playwright build2248"
+    },
+    {
+      "test": "WebKit launches before user-area dependency setup",
+      "outcome": "NOT_RUN",
+      "reason": "Missing shared libraries; subsequent user-area Debian libraries installed. No pass credited."
+    },
+    {
+      "test": "WebKit host preflight after dependencies",
+      "outcome": "NOT_RUN",
+      "reason": "dlopen validation still reported libGLESv2; official bundle wrapper overwrites LD_LIBRARY_PATH. Added dependency symlinks in downloaded browser bundle; retry with host-preflight skip (real engine still must launch and pass assertions)."
+    },
+    {
+      "test": "Vercel authentication probe",
+      "outcome": "BLOCKED",
+      "http": 403,
+      "error": "forbidden / The request is missing an authentication token",
+      "networkReachable": true,
+      "environmentCredentialsConfigured": false,
+      "deploymentPerformed": false
+    },
+    {
+      "test": "First executable WebKit run",
+      "outcome": "FAIL",
+      "passedCases": 22,
+      "failedCases": 1,
+      "reason": "QA assertion recognized Chromium broken-lock message but not WebKit AbortError. Observed mock PUT=0; no product mutation. Evidence retained in first-webkit-attempt/.",
+      "fix": "QA-only: record DOMException.name and accept AbortError solely in native-lock scenario; still assert PUT0, pending retained, original payload equality. Product source unchanged.",
+      "retest": "WebKit all23 cases passed on loopback and separate synthetic HTTPS origin; final full retest follows."
+    }
+  ]
+}

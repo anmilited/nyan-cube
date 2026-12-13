@@ -1,0 +1,83 @@
+{
+  "node": "v22.22.0",
+  "results": [
+    {
+      "id": "delete-new",
+      "status": "PASS"
+    },
+    {
+      "id": "delete-PREPARED",
+      "status": "PASS"
+    },
+    {
+      "id": "delete-ARCHIVED",
+      "status": "PASS"
+    },
+    {
+      "id": "delete-APPLIED",
+      "status": "PASS"
+    },
+    {
+      "id": "delete-VERIFIED",
+      "status": "PASS"
+    },
+    {
+      "id": "rollback-created",
+      "status": "PASS"
+    },
+    {
+      "id": "interrupt/journal:PREPARED",
+      "status": "PASS"
+    },
+    {
+      "id": "interrupt/journal:ARCHIVED",
+      "status": "PASS"
+    },
+    {
+      "id": "interrupt/legacy:write",
+      "status": "PASS"
+    },
+    {
+      "id": "interrupt/journal:LEGACY_APPLIED",
+      "status": "PASS"
+    },
+    {
+      "id": "interrupt/scoped:write",
+      "status": "PASS"
+    },
+    {
+      "id": "interrupt/journal:SCOPED_APPLIED",
+      "status": "PASS"
+    },
+    {
+      "id": "interrupt/cloud:write",
+      "status": "PASS"
+    },
+    {
+      "id": "interrupt/journal:CLOUD_APPLIED",
+      "status": "PASS"
+    },
+    {
+      "id": "interrupt/journal:VERIFIED",
+      "status": "PASS"
+    },
+    {
+      "id": "pinned-vendor-integrity",
+      "status": "PASS"
+    },
+    {
+      "id": "api-refuses-user-data-and-unlisted-case",
+      "status": "PASS"
+    },
+    {
+      "id": "private-and-product-files-not-served",
+      "status": "PASS"
+    },
+    {
+      "id": "network-and-frame-policy",
+      "status": "PASS"
+    }
+  ],
+  "passed": 19,
+  "failed": 0
+}

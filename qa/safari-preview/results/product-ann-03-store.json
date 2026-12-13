@@ -1,0 +1,138 @@
+{
+  "node": "v22.22.0",
+  "synthetic": true,
+  "results": [
+    {
+      "id": "ANN-03",
+      "name": "auth change at cas:after does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "lock change at cas:after does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "scoped change at cas:after does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "legacy change at cas:after does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "auth change at meta does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "lock change at meta does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "scoped change at meta does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "legacy change at meta does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "auth change at write:before does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "lock change at write:before does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "scoped change at write:before does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "legacy change at write:before does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "auth change at write:after does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "lock change at write:after does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "scoped change at write:after does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "legacy change at write:after does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "auth change at body does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "lock change at body does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "scoped change at body does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "legacy change at body does not confirm or overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "legitimate own forward edits stay dirty when an older in-flight snapshot is acknowledged",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "transport offline preserves confirmation semantics",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "transport conflict preserves confirmation semantics",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "transport lost-ack preserves confirmation semantics",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "failed local token readback does not invoke remote PUT",
+      "status": "PASS"
+    },
+    {
+      "id": "ANN-03",
+      "name": "SDK without guarded atomic journal capability is rejected before hydration",
+      "status": "PASS"
+    }
+  ],
+  "passed": 26,
+  "failed": 0
+}

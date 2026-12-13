@@ -1,0 +1,85 @@
+PASS guest full player list denied
+PASS player full list denied
+PASS direct guest profile denied
+PASS unbounded name query denied
+PASS range query denied
+PASS no limit denied
+PASS ID query denied
+[2026-12-13T11:43:15.547Z]  @firebase/database: FIREBASE WARNING: set at /players/uid-a/nickname failed: permission_denied 
+PASS guest profile write denied
+PASS owner profile read
+PASS admin list preserved
+PASS owner initial revision
+PASS owner metadata
+PASS owner body
+PASS no broad slot read
+PASS no broad player read
+PASS other UID denied
+[2026-12-13T11:43:15.729Z]  @firebase/database: FIREBASE WARNING: set at /cloudSaves/v1/uid-a/jara/settings failed: permission_denied 
+PASS other UID cannot write
+PASS wrong email claim
+PASS guest denied
+[2026-12-13T11:43:15.795Z]  @firebase/database: FIREBASE WARNING: set at /cloudSaves/v1/uid-c/jara/settings failed: permission_denied 
+PASS unregistered owner denied
+[2026-12-13T11:43:15.803Z]  @firebase/database: FIREBASE WARNING: set at /cloudSaves/v1/uid-a/jara/settings failed: permission_denied 
+PASS stale revision denied
+[2026-12-13T11:43:15.811Z]  @firebase/database: FIREBASE WARNING: set at /cloudSaves/v1/uid-a/jara/settings failed: permission_denied 
+PASS revision skip denied
+[2026-12-13T11:43:15.844Z]  @firebase/database: FIREBASE WARNING: update at /cloudSaves/v1/uid-a/jara/settings/meta failed: permission_denied 
+PASS partial revision update denied
+[2026-12-13T11:43:15.857Z]  @firebase/database: FIREBASE WARNING: set at /cloudSaves/v1/uid-a/jara/settings failed: permission_denied 
+PASS unknown field denied
+[2026-12-13T11:43:15.861Z]  @firebase/database: FIREBASE WARNING: set at /cloudSaves/v1/uid-a/rhythm/settings failed: permission_denied 
+PASS excluded game denied
+[2026-12-13T11:43:15.866Z]  @firebase/database: FIREBASE WARNING: set at /cloudSaves/v1/uid-a/jara/unknown failed: permission_denied 
+PASS unknown slot denied
+[2026-12-13T11:43:15.887Z]  @firebase/database: FIREBASE WARNING: set at /cloudSaves/v1/uid-a/jara/settings failed: permission_denied 
+PASS size limit
+[2026-12-13T11:43:15.894Z]  @firebase/database: FIREBASE WARNING: set at /cloudSaves/v1/uid-a/jara/settings failed: permission_denied 
+PASS tombstone size limit
+[2026-12-13T11:43:15.911Z]  @firebase/database: FIREBASE WARNING: set at /cloudSaves/v1/uid-a/jara/settings failed: permission_denied 
+PASS delete denied
+PASS terminal revision allowed
+PASS demon_score min
+PASS demon_score max
+[2026-12-13T11:43:15.958Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_score/uid-a/test-rank-003 failed: permission_denied 
+PASS demon_score below min
+[2026-12-13T11:43:15.968Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_score/uid-a/test-rank-004 failed: permission_denied 
+PASS demon_score above max
+[2026-12-13T11:43:15.972Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_score/uid-a/test-rank-001 failed: permission_denied 
+PASS demon_score overwrite denied
+PASS demon_time min
+PASS demon_time max
+[2026-12-13T11:43:16.004Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_time/uid-a/test-rank-003 failed: permission_denied 
+PASS demon_time below min
+[2026-12-13T11:43:16.012Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_time/uid-a/test-rank-004 failed: permission_denied 
+PASS demon_time above max
+[2026-12-13T11:43:16.015Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_time/uid-a/test-rank-001 failed: permission_denied 
+PASS demon_time overwrite denied
+PASS demon_moves min
+PASS demon_moves max
+[2026-12-13T11:43:16.042Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_moves/uid-a/test-rank-003 failed: permission_denied 
+PASS demon_moves below min
+[2026-12-13T11:43:16.050Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_moves/uid-a/test-rank-004 failed: permission_denied 
+PASS demon_moves above max
+[2026-12-13T11:43:16.053Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_moves/uid-a/test-rank-001 failed: permission_denied 
+PASS demon_moves overwrite denied
+PASS demon_clears min
+PASS demon_clears max
+[2026-12-13T11:43:16.077Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_clears/uid-a/test-rank-003 failed: permission_denied 
+PASS demon_clears below min
+[2026-12-13T11:43:16.091Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_clears/uid-a/test-rank-004 failed: permission_denied 
+PASS demon_clears above max
+[2026-12-13T11:43:16.096Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_clears/uid-a/test-rank-001 failed: permission_denied 
+PASS demon_clears overwrite denied
+[2026-12-13T11:43:16.107Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_score/uid-a/test-rank-005 failed: permission_denied 
+PASS fraction denied
+[2026-12-13T11:43:16.111Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_score/uid-b/test-rank-006 failed: permission_denied 
+PASS other owner denied
+[2026-12-13T11:43:16.119Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_score/uid-a/test-rank-007 failed: permission_denied 
+PASS wrong nickname denied
+[2026-12-13T11:43:16.125Z]  @firebase/database: FIREBASE WARNING: set at /rankingEvents/hunt/demon_unknown/uid-a/test-rank-001 failed: permission_denied 
+PASS unknown metric denied
+PASS normal clears preserved
+PASS normal moves preserved
+PASS total 60

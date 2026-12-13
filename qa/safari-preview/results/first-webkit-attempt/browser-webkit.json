@@ -1,0 +1,63 @@
+{
+  "engine": "webkit",
+  "browser": "26.0",
+  "physicalIPhone": false,
+  "origin": "local isolated HTTP",
+  "external": [],
+  "errors": [],
+  "results": [
+    {
+      "id": "all-23-cases",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   [\n+     'sdk-native-lock',\n+     {\n+       at: '2026-12-13T11:46:45.856Z',\n+       error: 'WRONG_SAFETY_ERROR',\n+       id: 'sdk-native-lock',\n+       mockRequests: {\n+         blockedExternal: 1,\n+         read: 2,\n+         write: 0\n+       },\n+       originalEqual: false,\n+       physical: {\n+         databases: [\n+           'mcp-safari-qa:v1:33770fd0-e8f4-4f32-8831-c34df428615f:sdk-native-lock'\n+         ],\n+         locks: [\n+           'mcp-safari-qa:v1:33770fd0-e8f4-4f32-8831-c34df428615f:sdk-native-lock:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]',\n+           'mcp-safari-qa:v1:33770fd0-e8f4-4f32-8831-c34df428615f:sdk-native-lock:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]',\n+           'mcp-safari-qa:v1:33770fd0-e8f4-4f32-8831-c34df428615f:sdk-native-lock:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]'\n+         ]\n+       },\n+       scope: 'Safari/browser native IndexedDB + Web Locks / pinned SDK v2',\n+       status: 'FAIL'\n+     }\n+   ]\n+ ]\n- []\n\n    at file:///workspace/nyan-cube/qa/safari-preview/tests/browser.test.mjs:9:463\n    at async test (file:///workspace/nyan-cube/qa/safari-preview/tests/browser.test.mjs:5:32)\n    at async file:///workspace/nyan-cube/qa/safari-preview/tests/browser.test.mjs:9:1"
+    },
+    {
+      "id": "native-storage-namespace",
+      "status": "PASS"
+    },
+    {
+      "id": "json-export",
+      "status": "PASS"
+    },
+    {
+      "id": "reload-keeps-results-and-query-does-not-enable-recovery",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /PASS 23/. Input:\n\n'PASS 22 / FAIL 1 / 未検証 0 / 未実行 0'\n\n    at file:///workspace/nyan-cube/qa/safari-preview/tests/browser.test.mjs:12:229\n    at async test (file:///workspace/nyan-cube/qa/safari-preview/tests/browser.test.mjs:5:32)\n    at async file:///workspace/nyan-cube/qa/safari-preview/tests/browser.test.mjs:12:1"
+    },
+    {
+      "id": "viewport-320",
+      "status": "PASS"
+    },
+    {
+      "id": "viewport-375",
+      "status": "PASS"
+    },
+    {
+      "id": "viewport-390",
+      "status": "PASS"
+    },
+    {
+      "id": "viewport-430",
+      "status": "PASS"
+    },
+    {
+      "id": "viewport-768",
+      "status": "PASS"
+    },
+    {
+      "id": "reset-only-own-namespace-and-retest",
+      "status": "PASS"
+    },
+    {
+      "id": "zero-external-requests-or-page-errors",
+      "status": "PASS"
+    },
+    {
+      "id": "separate-https-origin-all-cases-and-unchanged-product-guard",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     at: '2026-12-13T11:47:05.972Z',\n+     error: 'WRONG_SAFETY_ERROR',\n+     id: 'sdk-native-lock',\n+     mockRequests: {\n+       blockedExternal: 1,\n+       read: 2,\n+       write: 0\n+     },\n+     originalEqual: false,\n+     physical: {\n+       databases: [\n+         'mcp-safari-qa:v1:e706543c-217f-44c8-9c53-36c6cd191f5d:sdk-native-lock'\n+       ],\n+       locks: [\n+         'mcp-safari-qa:v1:e706543c-217f-44c8-9c53-36c6cd191f5d:sdk-native-lock:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]',\n+         'mcp-safari-qa:v1:e706543c-217f-44c8-9c53-36c6cd191f5d:sdk-native-lock:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]',\n+         'mcp-safari-qa:v1:e706543c-217f-44c8-9c53-36c6cd191f5d:sdk-native-lock:nyan-cloud-save-v1:[\"mcp-synthetic-owner\",\"cube\",\"maou\"]'\n+       ]\n+     },\n+     scope: 'Safari/browser native IndexedDB + Web Locks / pinned SDK v2',\n+     status: 'FAIL'\n+   }\n+ ]\n- []\n\n    at file:///workspace/nyan-cube/qa/safari-preview/tests/browser.test.mjs:20:741\n    at async test (file:///workspace/nyan-cube/qa/safari-preview/tests/browser.test.mjs:5:32)\n    at async file:///workspace/nyan-cube/qa/safari-preview/tests/browser.test.mjs:17:1"
+    }
+  ],
+  "passed": 9,
+  "failed": 3
+}
