@@ -15,8 +15,8 @@ export function forwardMaou(a,b){
  return a.pos.every((p,i)=>p!==null||b.pos[i]===null);
 }
 export function createClearVault({storage,uid,validate,prefix='nyan-cube-clear-v1:'}){
- if(typeof validate!=='function'||!uid)fail('VAULT_OWNER_REQUIRED');
- const base=prefix+encodeURIComponent(uid)+':';
+ if(typeof validate!=='function'||(uid!==null&&(typeof uid!=='string'||!uid)))fail('VAULT_OWNER_REQUIRED');
+ const base=prefix+(uid===null?'guest':'uid:'+encodeURIComponent(uid))+':';
  function check(raw){const s=JSON.parse(raw);if(!idOK(s.resultId)||s.uid!==uid||s.stage!==6||s.done!==true||s.failed!==false||s.floor!==5||!Array.isArray(s.pos)||!s.pos.length||!s.pos.every(p=>p===null)||!validate(s))fail('INVALID_CLEAR');return s}
  function preserve(raw){const s=check(raw),key=base+s.resultId,old=storage.getItem(key);
  if(old!==null&&old!==raw)fail('CLEAR_HISTORY_CONFLICT');
@@ -33,4 +33,20 @@ export function compareMaouCandidates(candidates,{uid,validate}){
  const rows=candidates.filter(x=>x.raw!==null).map(x=>{const s=JSON.parse(x.raw);if(s.uid!==uid||!idOK(s.resultId)||!validate(s))fail('INVALID_CANDIDATE');return {...x,state:s}});
  const groups=new Map();for(const row of rows){const s=row.state,group=groups.get(s.resultId)??[];if(group.some(x=>x.state.seed!==s.seed||gen(x.state)!==gen(s)))fail('IDENTITY_CONFLICT');group.push(row);groups.set(s.resultId,group)}
  return [...groups].map(([id,group])=>{const clears=group.filter(x=>x.state.done);if(clears.some(x=>x.raw!==clears[0].raw))fail('CLEAR_HISTORY_CONFLICT');return {id,clear:clears[0]??null,candidates:group}})
+}
+
+// Recovery writes only an independent history entry. Active save and network are not dependencies.
+export function recoverClear({vault,candidates,uid,validate,id}){
+ const group=compareMaouCandidates(candidates,{uid,validate}).find(g=>g.id===id);
+ if(!group?.clear)fail('NO_CLEAR_CANDIDATE');
+ vault.preserve(group.clear.raw);
+ return vault.read(id);
+}
+// Durable pre-change snapshot with compare-and-swap rollback; no cloud side effects.
+export function createRecoveryCheckpoint({storage,key,uid,readActive,writeActive}){
+ if(!uid||typeof key!=='string'||!key)fail('CHECKPOINT_SCOPE');
+ function load(){const raw=storage.getItem(key);if(raw===null)fail('CHECKPOINT_MISSING');const x=JSON.parse(raw);if(x.version!==1||x.uid!==uid||typeof x.before!=='string'||typeof x.after!=='string')fail('CHECKPOINT_INVALID');return x}
+ function prepare(before,after){if(typeof before!=='string'||typeof after!=='string'||readActive()!==before)fail('ACTIVE_CHANGED');const raw=JSON.stringify({version:1,uid,before,after});const old=storage.getItem(key);if(old!==null&&old!==raw)fail('CHECKPOINT_EXISTS');storage.setItem(key,raw);if(storage.getItem(key)!==raw)fail('CHECKPOINT_UNCONFIRMED')}
+ function rollback(){const x=load(),actual=readActive();if(actual===x.before)return true;if(actual!==x.after)fail('ACTIVE_CHANGED');writeActive(x.before);if(readActive()!==x.before)fail('ROLLBACK_UNCONFIRMED');return true}
+ return {prepare,rollback};
 }
