@@ -93,26 +93,28 @@ export function createAdvancedStore({game,uid,client,slots,storage,localOnly=[],
  function advance(old,s){if(old===s.token)return true;try{const [rev,base,pending]=JSON.parse(old);const [rr,rb]=JSON.parse(s.token);return !!pending&&!s.pending&&rr===rev+1&&rb===pending}catch{return false}}
  async function hydrate(slot,{importLegacy=false,acceptRemote=false}={}){
   if(acceptRemote&&states.get(slot)!=='conflict')return true;
-  assertOwner();let local=read(slot),s;
+  assertOwner();let local=read(slot),s,preflightGuard=null,checkRecord=null;
   if(maou&&slot==='maou'){
-   maouReady=false;if(!hasMaouLock()||typeof client.inspect!=='function')throw Error('MAOU_PREFLIGHT_REQUIRED');
+   maouReady=false;if(!hasMaouLock()||typeof client.inspect!=='function'||client.safetyVersion!==2)throw Error('MAOU_PREFLIGHT_REQUIRED');
    cache.delete(slot);local=read(slot);const snapshot=snapshotMaou({storage,uid});maouExpected=snapshot.scoped;maouLegacyExpected=snapshot.legacy;preserveSnapshot({storage,snapshot});
-   const remote=await client.inspect(slot);assertOwner();preserveSnapshot({storage,snapshot:{...snapshot,journal:remote}});
+   preflightGuard=()=>{maouProtection.assertSettled();assertOwner();if(suspended||!hasMaouLock())throw Object.assign(Error('LOCK_LOST'),{safety:true});assertSnapshot({storage,snapshot})};
+   checkRecord=record=>inspectMaou({uid,storage,local,remote:{status:'checked',record,pending:false},decode:payload=>validate(slot,decode(slot,payload)),validate:validator.validate,prepare:validator.prepare,snapshot});
+   const remote=await client.inspect(slot,{guard:preflightGuard});preflightGuard();preserveSnapshot({storage,snapshot:{...snapshot,journal:remote}});
    const ok=await inspectMaou({uid,storage,local,remote,decode:payload=>validate(slot,decode(slot,payload)),validate:validator.validate,prepare:validator.prepare,snapshot});
    assertSnapshot({storage,snapshot});if(!ok){mark(slot,'conflict');return false}
    // hydrate may confirm and clear SDK pending: it runs only after durable backup
    // and a read-only, confirmed-remote comparison. Check the result again.
-   s=await client.hydrate(slot);assertOwner();assertSnapshot({storage,snapshot});
+   s=await client.hydrate(slot,{guard:preflightGuard,validateRecord:checkRecord});preflightGuard();assertSnapshot({storage,snapshot});
    if(!await inspectMaou({uid,storage,local,remote:s,decode:payload=>validate(slot,decode(slot,payload)),validate:validator.validate,prepare:validator.prepare,snapshot})){mark(slot,'conflict');return false}
    maouReady=true;
   }else s=await client.hydrate(slot);
-  if(beforeHydrate&&slot==='maou'&&game==='cube'){const ok=await beforeHydrate({uid,storage,local,remote:s,decode:payload=>validate(slot,decode(slot,payload))});if(!ok){maouReady=false;mark(slot,'conflict');return false}}
+  if(beforeHydrate&&slot==='maou'&&game==='cube'){const ok=await beforeHydrate({uid,storage,local,remote:s,decode:payload=>validate(slot,decode(slot,payload))});if(preflightGuard)preflightGuard();if(!ok){maouReady=false;mark(slot,'conflict');return false}}
   if(['offline','unavailable','changed_retry'].includes(s.status)){mark(slot,s.status);return false}
-  if(acceptRemote){if(slots[slot].forward&&!slots[slot].forward(local.data,s.record?validate(slot,decode(slot,s.record.payload)):{})){mark(slot,'conflict');return false}if(local.dirty)storage.setItem(prefix+'archive:'+slot+':'+uuid(),packLocalEnvelope(local));s=await client.acceptRemote(slot,s.token);if(maou&&slot==='maou'&&!await inspectMaou({uid,storage,local,remote:s,decode:payload=>validate(slot,decode(slot,payload)),validate:validator.validate,prepare:validator.prepare})){mark(slot,'conflict');return false}if(s.status!=='synced'){mark(slot,s.status);return false}}
+  if(acceptRemote){if(slots[slot].forward&&!slots[slot].forward(local.data,s.record?validate(slot,decode(slot,s.record.payload)):{})){mark(slot,'conflict');return false}if(local.dirty)storage.setItem(prefix+'archive:'+slot+':'+uuid(),packLocalEnvelope(local));s=await client.acceptRemote(slot,s.token,{guard:preflightGuard??undefined,validateRecord:checkRecord??undefined});if(preflightGuard)preflightGuard();if(maou&&slot==='maou'&&!await inspectMaou({uid,storage,local,remote:s,decode:payload=>validate(slot,decode(slot,payload)),validate:validator.validate,prepare:validator.prepare})){mark(slot,'conflict');return false}if(s.status!=='synced'){mark(slot,s.status);return false}}
   else if(s.status==='conflict'&&(!slots[slot].merge||!local.dirty)){mark(slot,'conflict');return false}
   if(!acceptRemote&&local.dirty&&slots[slot].merge&&(s.status==='conflict'||local.token!==s.token&&!advance(local.token,s)&&s.record)){
    try{
-    if(s.status==='conflict'){s=await client.acceptRemote(slot,s.token);if(s.status!=='synced'||!s.record){mark(slot,'conflict');return false}}
+    if(s.status==='conflict'){s=await client.acceptRemote(slot,s.token,{guard:preflightGuard??undefined,validateRecord:checkRecord??undefined});if(preflightGuard)preflightGuard();if(s.status!=='synced'||!s.record){mark(slot,'conflict');return false}}
     const data=validate(slot,slots[slot].merge(local.data,validate(slot,decode(slot,s.record.payload))));
     local={...local,data,token:s.token,stamp:uuid(),dirty:true};put(slot,local);mark(slot,'pending');return true;
    }catch(e){mark(slot,'conflict');return false}
@@ -140,24 +142,34 @@ export function createAdvancedStore({game,uid,client,slots,storage,localOnly=[],
    if(states.get(slot)==='conflict')return;
    if(local.token===null){mark(slot,'unavailable');return}
    const barrier=local.barriers?.[0],target=barrier?.data??local.data,before=barrier?.stamp??local.stamp;
-   let s;try{s=await client.stage(slot,{expectedToken:local.token,payload:encode(slot,target),status:statusOf(slot,target)})}catch(e){
+   const guard=()=>{
+    assertOwner();if(suspended)throw Object.assign(Error('SYNC_SUSPENDED'),{safety:true});
+    if(maou&&slot==='maou'){
+     maouProtection.assertSettled();
+     if(!maouReady||!hasMaouLock())throw Object.assign(Error('LOCK_LOST'),{safety:true});
+     if(storage.getItem(prefix+slot)!==maouExpected||storage.getItem(slots.maou.keys[0])!==maouLegacyExpected)throw Object.assign(Error('LOCAL_STALE'),{safety:true});
+     const current=read(slot).data,k=slots.maou.keys[0],a=target[k]?JSON.parse(target[k]):null,b=current[k]?JSON.parse(current[k]):null;
+     if(!b||!validator.validate(b)||a&&(a.resultId!==b.resultId||!slots.maou.forward(target,current)))throw Object.assign(Error('LOCAL_STALE'),{safety:true});
+    }
+   };
+   let s;try{guard();s=await client.stage(slot,{expectedToken:local.token,payload:encode(slot,target),status:statusOf(slot,target),guard});guard()}catch(e){
     if(e.message!=='TERMINAL_PENDING')throw e;
-    s=await client.flush(slot,{critical:true});const latest=read(slot);put(slot,{...latest,token:s.token});
+    guard();s=await client.flush(slot,{critical:true,guard});guard();const latest=read(slot);put(slot,{...latest,token:s.token});
     mark(slot,s.status);if(['synced','unchanged'].includes(s.status))schedule(slot);return;
    }
-   let latest=read(slot);put(slot,{...latest,token:s.token});
-   s=await client.flush(slot,{critical:critical||!!barrier});latest=read(slot);
+   let latest=read(slot);guard();put(slot,{...latest,token:s.token});
+   guard();s=await client.flush(slot,{critical:critical||!!barrier,guard});guard();latest=read(slot);
    const confirmed=['synced','unchanged'].includes(s.status);
    const remaining=confirmed&&barrier? (latest.barriers??[]).filter(x=>x.stamp!==barrier.stamp):latest.barriers??[];
    const dirty=!confirmed||latest.stamp!==before||remaining.length>0;
-   put(slot,{...latest,token:s.token,dirty,barriers:remaining});
+   guard();put(slot,{...latest,token:s.token,dirty,barriers:remaining});
    mark(slot,confirmed&&dirty?'pending':s.status);
    if(s.status==='deferred'||confirmed&&dirty)schedule(slot);
-  }catch(e){mark(slot,e.message==='LOCAL_STALE'?'conflict':'local_error')}})();
+  }catch(e){mark(slot,e.safety||['LOCAL_STALE','ACTIVE_CHANGED','AUTH_CHANGED','LOCK_LOST','JOURNAL_STALE','REMOTE_REJECTED'].includes(e.message)?'conflict':'local_error')}})();
   tasks.set(slot,job);try{await job}finally{if(tasks.get(slot)===job)tasks.delete(slot)}
  }
  async function prepare(options={}){if(suspended)return false;let ok=true;for(let i=0;i<names.length;i+=3){await Promise.all(names.slice(i,i+3).map(async slot=>{try{if(!await hydrate(slot,options))ok=false}catch{mark(slot,'local_error');ok=false}}))}if(ok)for(const slot of names)if(read(slot).dirty)schedule(slot);return ok}
- return {uid,suspend:()=>{if(tasks.size)return false;suspended=true;for(const timer of timers.values())timerClear(timer);timers.clear();return true},maouValidator:validator,authorizeMaouReplacement:(before,next)=>{if(!maouReady)throw Error('MAOU_PREFLIGHT_REQUIRED');maouProtection.authorize(before,next)},getItem:k=>keys.has(k)?read(keys.get(k)).data[k]??null:storage.getItem(localOnly.includes(k)?prefix+'local:'+k:k),setItem:(k,v)=>edit(k,String(v)),removeItem:k=>edit(k,null),prepare,flushAll:async(critical=false)=>{for(const slot of names)await flush(slot,critical);return Object.fromEntries(states)},flushSlot:async slot=>{for(let i=0;i<3;i++){await flush(slot,true);if(!read(slot).dirty)return ['synced','unchanged'].includes(states.get(slot));if(!['pending','deferred'].includes(states.get(slot)))return false}return false},isConfirmed:slot=>!read(slot).dirty&&['synced','unchanged'].includes(states.get(slot)),exportData:()=>Object.fromEntries(names.map(slot=>[slot,read(slot).data])),get states(){return Object.fromEntries(states)}};
+ return {uid,suspend:()=>{if(tasks.size)return false;suspended=true;for(const timer of timers.values())timerClear(timer);timers.clear();return true},maouValidator:validator,authorizeMaouReplacement:(before,next)=>{if(!maouReady||read('maou').dirty||!['synced','unchanged'].includes(states.get('maou')))throw Error('MAOU_PREFLIGHT_REQUIRED');maouProtection.authorize(before,next)},getItem:k=>keys.has(k)?read(keys.get(k)).data[k]??null:storage.getItem(localOnly.includes(k)?prefix+'local:'+k:k),setItem:(k,v)=>edit(k,String(v)),removeItem:k=>edit(k,null),prepare,flushAll:async(critical=false)=>{for(const slot of names)await flush(slot,critical);return Object.fromEntries(states)},flushSlot:async slot=>{for(let i=0;i<3;i++){await flush(slot,true);if(!read(slot).dirty)return ['synced','unchanged'].includes(states.get(slot));if(!['pending','deferred'].includes(states.get(slot)))return false}return false},isConfirmed:slot=>!read(slot).dirty&&['synced','unchanged'].includes(states.get(slot)),exportData:()=>Object.fromEntries(names.map(slot=>[slot,read(slot).data])),get states(){return Object.fromEntries(states)}};
 }
 export async function openAdvancedPreview({game,slots,anchor,localOnly=[],legacyAllowed=true,beforeHydrate=null}){
  if(new URLSearchParams(location.search).get('cloud-sync-preview')!=='1')return null;
@@ -165,7 +177,7 @@ export async function openAdvancedPreview({game,slots,anchor,localOnly=[],legacy
  const status=document.createElement('span');status.setAttribute('role','status');root.append(status);status.textContent='クラウド同期：認証・保存確認中';
  let client;try{const sdk=await import('https://anmilited.github.io/nyan-portal/cloud-save-sdk.js');client=await sdk.openCloudSave({game})}catch{status.textContent='クラウド基盤未公開または接続できません。通常版の保存は変更していません。';throw Error('CLOUD_NOT_READY')}
  if(!client){status.textContent='クラウド同期には既存の共通IDが必要です。';throw Error('共通IDでログインしてください。')}
- let release;const lock=await new Promise((resolve,reject)=>navigator.locks.request('nyan-advanced-preview:'+game+':'+client.uid,{ifAvailable:true},async l=>{if(!l){resolve(false);return}resolve(true);await new Promise(r=>release=r)}).catch(reject));
+ let release;const lock=await new Promise((resolve,reject)=>navigator.locks.request('nyan-advanced-preview:'+game+':'+client.uid,{ifAvailable:true},async l=>{if(!l){resolve(false);return}resolve(true);try{await new Promise(r=>release=r)}finally{release=null}}).catch(e=>{release=null;client.close();reject(e)}));
  if(!lock){client.close();throw Error('同じIDで別タブが起動しています。')}
  const store=createAdvancedStore({game,uid:client.uid,client,slots,localOnly,beforeHydrate,storage:localStorage,hasMaouLock:()=>!!release&&!!globalThis.__nyanMaouLock,assertOwner:()=>{client.assertOwner?.();if(client.uid!==store.uid)throw Error('AUTH_CHANGED')},onStatus:({states})=>{const v=Object.values(states);status.textContent=v.includes('conflict')?'クラウド同期：競合・端末データ保持中':v.some(x=>['offline','unavailable','local_error'].includes(x))?'クラウド同期：未確認・端末保存':v.some(x=>['pending','deferred','changed_retry'].includes(x))?'クラウド同期：送信待ち':'クラウド同期：確認済み'}});
  const btn=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;root.append(b);return b};
