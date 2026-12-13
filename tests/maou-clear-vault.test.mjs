@@ -1,0 +1,26 @@
+import {createClearVault,forwardMaou,compareMaouCandidates} from '../maou-clear-vault.mjs';
+import assert from 'node:assert/strict';
+const uid='synthetic-owner',old={uid,resultId:'synthetic-run',seed:'TEST1234',generator:1,stage:6,floor:1,moves:10,ms:100,done:false,failed:false,pos:[null,[0,0,0]]},clear={...old,floor:5,moves:20,ms:200,done:true,pos:[null,null]};
+const raw=JSON.stringify(clear),map=new Map(),storage={get length(){return map.size},key:i=>[...map.keys()][i],getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};
+const validate=s=>s.stage===6, vault=()=>createClearVault({storage,uid,validate});
+let count=0;function test(fn){fn();count++}
+test(()=>assert.equal(forwardMaou(clear,old),false));
+test(()=>assert.equal(forwardMaou(old,clear),true));
+test(()=>assert.equal(forwardMaou(old,{...old,moves:9}),false));
+test(()=>assert.equal(forwardMaou(old,{...old,pos:[[0,0,0],[0,0,0]]}),false));
+test(()=>assert.equal(forwardMaou(clear,null),false));
+test(()=>assert.equal(forwardMaou(clear,{...clear,ms:201}),false));
+test(()=>assert.equal(vault().preserve(raw),clear.resultId));
+test(()=>assert.deepEqual(vault().read(clear.resultId),clear));
+test(()=>{vault().preserve(raw);assert.equal(map.size,1)});
+test(()=>assert.throws(()=>vault().preserve(JSON.stringify({...clear,moves:21})),/CONFLICT/));
+test(()=>assert.throws(()=>vault().preserve(JSON.stringify({...clear,uid:'other'})),/INVALID_CLEAR/));
+test(()=>assert.throws(()=>vault().preserve(JSON.stringify(old)),/INVALID_CLEAR/));
+test(()=>assert.equal(vault().list().length,1));
+test(()=>assert.equal(vault().authorizeReplacement(raw),true));
+test(()=>{const s={...storage,getItem:()=>null,setItem:()=>{throw Error('quota')}};assert.throws(()=>createClearVault({storage:s,uid,validate}).authorizeReplacement(raw),/quota/);assert.equal(vault().read(clear.resultId).done,true)});
+test(()=>{const s={...storage,getItem:()=>null,setItem:()=>{}};assert.throws(()=>createClearVault({storage:s,uid,validate}).authorizeReplacement(raw),/UNCONFIRMED/)});
+test(()=>{const groups=compareMaouCandidates([{source:'legacy',raw},{source:'cloud',raw:JSON.stringify(old)}],{uid,validate});assert.equal(groups[0].clear.source,'legacy')});
+test(()=>assert.throws(()=>compareMaouCandidates([{raw},{raw:JSON.stringify({...clear,ms:201})}],{uid,validate}),/CONFLICT/));
+test(()=>assert.throws(()=>compareMaouCandidates([{raw},{raw:JSON.stringify({...old,seed:'DIFFERENT'})}],{uid,validate}),/IDENTITY_CONFLICT/));
+console.log(count+' MCP core assertions passed');
