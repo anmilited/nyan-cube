@@ -3240,10 +3240,26 @@ function createWorkshop(){
   }
   tick(start);
  }
- toggle.onclick=e=>{
-  const i=keys.indexOf(e.target.closest('[data-axis]')?.dataset.axis);
+ // Touch compatibility clicks can be suppressed just after a canvas swipe.
+ let axisTap=null,lastTouch=-Infinity;
+ function chooseAxis(i){
   if(i>=0){align(i);return}
   options.hidden=!options.hidden;toggle.setAttribute('aria-expanded',String(!options.hidden));
+ }
+ const hitAxis=e=>keys.indexOf(e.target.closest('[data-axis]')?.dataset.axis);
+ toggle.addEventListener('pointerdown',e=>{
+  axisTap=e.pointerType==='touch'&&e.isPrimary&&!pointers.size?
+   {id:e.pointerId,x:e.clientX,y:e.clientY,axis:hitAxis(e)}:null;
+ });
+ toggle.addEventListener('pointercancel',()=>{axisTap=null});
+ toggle.addEventListener('pointerup',e=>{
+  const t=axisTap;axisTap=null;
+  if(!t||t.id!==e.pointerId||pointers.size||Math.hypot(t.x-e.clientX,t.y-e.clientY)>12)return;
+  lastTouch=performance.now();chooseAxis(t.axis);
+ });
+ toggle.onclick=e=>{
+  if(e.detail>0&&performance.now()-lastTouch<650&&(e.pointerType==='touch'||!e.pointerType||e.sourceCapabilities?.firesTouchEvents))return;
+  chooseAxis(hitAxis(e));
  };
  for(const [i,key] of keys.entries()){
   const el=button(key.replace('-','−'),()=>align(i));el.dataset.axis=key;
