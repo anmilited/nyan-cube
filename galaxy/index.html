@@ -3248,17 +3248,22 @@ function createWorkshop(){
  }
  const hitAxis=e=>keys.indexOf(e.target.closest('[data-axis]')?.dataset.axis);
  toggle.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch')lastTouch=performance.now();
   axisTap=e.pointerType==='touch'&&e.isPrimary&&!pointers.size?
    {id:e.pointerId,x:e.clientX,y:e.clientY,axis:hitAxis(e)}:null;
  });
- toggle.addEventListener('pointercancel',()=>{axisTap=null});
+ toggle.addEventListener('pointercancel',e=>{if(e.pointerType==='touch')lastTouch=performance.now();axisTap=null});
+ toggle.addEventListener('pointermove',e=>{
+  if(axisTap&&e.pointerId===axisTap.id&&Math.hypot(axisTap.x-e.clientX,axisTap.y-e.clientY)>12)axisTap=null;
+ });
  toggle.addEventListener('pointerup',e=>{
+  if(e.pointerType==='touch')lastTouch=performance.now();
   const t=axisTap;axisTap=null;
   if(!t||t.id!==e.pointerId||pointers.size||Math.hypot(t.x-e.clientX,t.y-e.clientY)>12)return;
-  lastTouch=performance.now();chooseAxis(t.axis);
+  chooseAxis(t.axis);
  });
  toggle.onclick=e=>{
-  if(e.detail>0&&performance.now()-lastTouch<650&&(e.pointerType==='touch'||!e.pointerType||e.sourceCapabilities?.firesTouchEvents))return;
+  if(e.detail>0&&(e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents||(!e.pointerType&&performance.now()-lastTouch<650)))return;
   chooseAxis(hitAxis(e));
  };
  for(const [i,key] of keys.entries()){

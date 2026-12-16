@@ -15,3 +15,7 @@ Cube 正式サイト GitHub Pages の /nyan-cube/galaxy/ に独立モードと�
 R2 6bd83d95de87181f806a78c42fe7cb8311abb86b で正式版 Chromium の既存38件、旧キー保持・破損時の原本保持・試遊データ非取込が成功。一方、連続回転直後の中央タップで pointerdown と pointerup は届いても click が来ないケースを記録。タッチのみ短距離の pointerup でも軸選択を受け、同じ操作の互換 click の二重処理を防止。マウスとキーボードは従来の click。移動・判定とセーブは変更なし。正式配布物で再試験し、レビューを更新するまで公開しない。
 
 再現方法：上記の自由回転 SHA のクリーンなローカルコピーで node scripts/build-world.mjs --debug-web を実行。Cube リポジトリ上で node tests/verify-galaxy-release.mjs /実パス/debug-build/world.cjs /基点Cubeの実パス/index.html により、Pages 用の全5ファイルを読み取り照合できる。基点 Cube は R1 記載の ba3d243。認証用の情報やデバッグ配布物を公開ブランチに含めない。
+
+## R4 / 互換クリックの誤操作対策
+
+R3 336e9800eba383855d8d9de0efd213d5bac1b507 はモバイル Chromium 38/38、54ストロークと軸6方向、保存隔離の再試験に合格。独立レビューで、しきい値超えのドラッグを棄却した後の互換クリックで軸メニューが開くケースを再現。R4 はタッチ由来のクリック、タッチ直後の旧式互換クリックを除外し、途中で12px超の移動も不成立とする。キーボード・マウスは保持。再試験および再レビュー待ち。未公開。
