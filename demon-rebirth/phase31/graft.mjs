@@ -1,0 +1,11 @@
+import{VoxWorld,DIR}from './occupancy.mjs';import{sweep,pairConflicts}from './transfer.mjs';import{replayGlobal}from './certify.mjs';
+export function graft(z,reg,ng,r){let w=new VoxWorld(z.board),seen=new Set,opts=[],par=Array.from({length:ng},(_,i)=>i),find=i=>i===par[i]?i:(par[i]=find(par[i])),union=(a,b)=>{a=find(a);b=find(b);if(a!==b)par[b]=a},key=c=>c.join(','),num=c=>(c[0]*32768+c[1])*32768+c[2],links=new Map;
+function edge(a,b){return [Math.min(a,b),Math.max(a,b)].join('-')}
+for(let i=0;i<w.n;i++)for(let c of w.cs[i]){let g=reg(c);if(g===undefined)continue;for(let d of DIR){let p=c.map((x,a)=>x+d[a]),h=reg(p);if(h===undefined||h===g)continue;let j=w.occ.get(num(p));if(j===i){union(g,h);let s=edge(g,h);links.set(s,1);continue}if(j!==undefined)continue;let tag=i+':'+key(p);if(seen.has(tag))continue;seen.add(tag);
+let ct=0;for(let v of DIR){let x=p.map((u,a)=>u+v[a]),f=w.occ.get(num(x));if(f!==undefined&&f!==i&&reg(x)===h)ct++}if(ct>=2)opts.push({i,j:-1,kind:'growth',seam:true,q:[p],a:g,b:h,rank:r()})}}
+let valid=sweep(z.board,z.alternate,sweep(z.board,z.ops,opts)),c1=pairConflicts(z.board,z.sequence,valid),c2=pairConflicts(z.board,z.sequenceB,valid),order=valid.map((_,i)=>i).sort((i,j)=>valid[i].rank-valid[j].rank);
+let applied=new Set,used=new Set;
+function add(id){let o=valid[id],p=o.q[0],tag=key(p);if(used.has(tag)||[...c1[id],...c2[id]].some(i=>applied.has(i)))return false;used.add(tag);applied.add(id);links.set(edge(o.a,o.b),1);union(o.a,o.b);return true}
+for(let id of order){let o=valid[id];if(find(o.a)!==find(o.b))add(id)}for(let id of order){let o=valid[id];if(!links.has(edge(o.a,o.b)))add(id)}
+let chosen=[...applied],kept=[],res=z,tests=0;function replay(ids){let cs=z.board.cells.map(q=>q.slice());for(let i of ids)cs[valid[i].i].push(valid[i].q[0]);let b={...z.board,cells:cs},a=replayGlobal(b,z.sequence),c=a.clear?replayGlobal(b,z.sequenceB):{};tests++;if(!c.clear)return false;res={...z,board:b,ops:a.ops,alternate:c.ops,stats:{a:a.stats,b:c.stats}};return true}
+function apply(ids){if(!ids.length)return;if(replay([...kept,...ids])){kept.push(...ids);return}if(ids.length>1){let k=ids.length>>1;apply(ids.slice(0,k));apply(ids.slice(k))}}apply(chosen);return{...res,graft:{tested:opts.length,safe:valid.length,accepted:kept.map(i=>[valid[i].i,valid[i].q[0],valid[i].a,valid[i].b]),transactions:tests}}}
