@@ -85,7 +85,7 @@ function updateMap(){
  const g=globalStats();$('map-progress').textContent=g.gone.toLocaleString()+' / '+g.count.toLocaleString()+' 材　'+(100*g.gone/g.count).toFixed(1)+'%　('+g.cleared+'/16区域)';
  $('map-total-stats').textContent=g.moves.toLocaleString()+' 手 ｜ '+duration(g.ms);
  for(const q of REGIONS){const a=game.region(q.id),n=count(a),r=removed(a),card=mapUI.cards.get(q.id);card.p.textContent=r.toLocaleString()+'/'+n.toLocaleString()+' 材　'+(100*r/n).toFixed(1)+'%'+(r===n?' ✓':'');card.b.classList.toggle('complete',r===n);card.b.classList.toggle('visited',(game.shared.visited??[]).includes(q.id))}
- $('original').disabled=slotKey==='default'||actionBlocked();$('seed').disabled=actionBlocked();$('gen-region').disabled=actionBlocked();const list=$('saved-seeds');list.replaceChildren(new Option('既定探索','default'));for(const e of store.state.slots.filter(s=>s.key!=='default'))list.append(new Option(e.key.slice(5),e.key));list.value=slotKey;$('resume-seed').disabled=actionBlocked();updateCityClear();
+ $('original').disabled=slotKey==='default'||actionBlocked();$('seed').disabled=actionBlocked();$('gen-region').disabled=actionBlocked();const list=$('saved-seeds');list.replaceChildren(new Option('既定探索','default'));for(const e of store.state.slots.filter(s=>s.key!=='default'))list.append(new Option(e.key.startsWith('seed:C:')?e.key.slice(7):e.key.slice(7).replace(':',' / '),e.key));list.value=slotKey;$('resume-seed').disabled=actionBlocked();updateCityClear();
 }
 async function enter(key){
  if(actionBlocked()||!REGIONS.some(x=>x.id===key))return;
@@ -222,8 +222,9 @@ $('diag-export').onclick=()=>{if(!game)return;const url=URL.createObjectURL(new 
 $('journal').addEventListener('close',()=>{$('diag-seed').checked=false;$('diag-history').checked=false});
 function finishGeneration(t){if(generationWorker)generationWorker.terminate();generationWorker=null;clearTimeout(generationTimeout);$('cancel-generate').hidden=true;$('generate').disabled=failed||!writable;$('gen-status').textContent=t??''}
 $('cancel-generate').onclick=()=>finishGeneration('中止しました。現在の探索は保全されました。');
-$('generate').onclick=async()=>{if(actionBlocked())return;const seed=$('seed').value.trim()||'royal-'+Array.from(crypto.getRandomValues(new Uint32Array(2)),x=>x.toString(36)).join(''),region=$('gen-region').value,key='seed:'+(region?region+'/':'')+seed;
+$('generate').onclick=async()=>{if(actionBlocked())return;const seed=$('seed').value.trim()||'royal-'+Array.from(crypto.getRandomValues(new Uint32Array(2)),x=>x.toString(36)).join(''),region=$('gen-region').value,key=region?'seed:R:'+region+':'+seed:'seed:C:'+seed;
  if(store.state.slots.some(s=>s.key===key)){void openSlot(key);return}
+ if(store.state.slots.length>=24){$('gen-status').textContent='保存枠は24件までです。既存の探索は引き続き遊べます。';return}
  transition=true;
  try{if(!await persist()||!await flushSaves())return;
  let w=new Worker('./gen-worker.mjs',{type:'module'});generationWorker=w;$('generate').disabled=true;$('cancel-generate').hidden=false;$('gen-status').textContent=(region?areaName[region]:'全16区域')+'を生成・解放経路を検証中…';generationTimeout=setTimeout(()=>{$('gen-status').textContent='品質検査を継続しています（時間のかかる端末があります）。中止しても元の探索はそのままです。'},180000);
