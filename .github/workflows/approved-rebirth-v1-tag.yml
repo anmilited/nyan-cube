@@ -1,0 +1,24 @@
+name: Create approved Demon Lord Rebirth v1.0.0 tag
+on:
+  push:
+    branches:
+      - release/tag-demon-rebirth-v1.0.0
+permissions:
+  contents: read
+jobs:
+  tag:
+    if: github.repository == 'anmilited/nyan-cube' && github.ref == 'refs/heads/release/tag-demon-rebirth-v1.0.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: write
+    steps:
+      - name: Create immutable tag for approved release commit only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --method POST repos/anmilited/nyan-cube/git/refs -f ref=refs/tags/demon-rebirth-v1.0.0 -f sha=8be1be0fc666a8f8d61cd961f94de15deeabcb49 --jq '.ref'
+          actual="$(gh api repos/anmilited/nyan-cube/git/ref/tags/demon-rebirth-v1.0.0 --jq '.object.sha')"
+          test "$actual" = '8be1be0fc666a8f8d61cd961f94de15deeabcb49'
+          printf 'Verified exact approved tag target %s\n' "$actual"
